@@ -5,19 +5,23 @@ import numpy as np
 from meteorscatter import fmhunt
 
 
-def write_scan(path, n=1200, seed=1, hop_gain=(0, 0)):
-    """Synthetic rtl_power CSV, 88.0-92.0 MHz in two hops of 10 kHz bins, one sweep per second."""
+def write_scan(path, n=1200, seed=1, hop_gain=(0,), rolloff=0.0):
+    """Synthetic rtl_power CSV, 88.0-96.0 MHz in eight 1 MHz hops of 10 kHz bins, one sweep per second.
+
+    hop_gain is repeated over the hops; rolloff is the dB lost at the hop edges (RTL filter shape).
+    """
     rng = np.random.default_rng(seed)
     t0 = dt.datetime(2026, 12, 13, 2, 0, 0)
     bursts = set()
     for start in range(30, n, 60):              # 20 meteor pings of 1-2 s on 90.5 MHz
         bursts.update(range(start, start + 1 + start % 2))
+    x = np.linspace(-1, 1, 100)
     with open(path, "w") as fh:
         for k in range(n):
             t = t0 + dt.timedelta(seconds=k)
-            for lo, g in zip((88_000_000, 90_000_000), hop_gain):
-                f = lo + 10_000 * np.arange(200)
-                db = -40 + g + rng.normal(0, 0.7, f.size)
+            for h, lo in enumerate(range(88_000_000, 96_000_000, 1_000_000)):
+                f = lo + 10_000 * np.arange(100)
+                db = -40 + hop_gain[h % len(hop_gain)] - rolloff * x ** 2 + rng.normal(0, 0.7, f.size)
                 db[np.abs(f - 89_100_000) <= 60_000] += 30          # local station
                 db[np.abs(f - 91_300_000) <= 60_000] += 5           # weak steady station
                 if k in bursts:
@@ -25,7 +29,7 @@ def write_scan(path, n=1200, seed=1, hop_gain=(0, 0)):
                 if 600 <= k < 640:
                     db[np.abs(f - 88_300_000) <= 20_000] += 12      # 40 s aircraft/tropo lift
                 cells = ", ".join(f"{v:.2f}" for v in db)
-                fh.write(f"{t:%Y-%m-%d}, {t:%H:%M:%S}, {lo}, {lo + 2_000_000}, 10000, 100, {cells}\n")
+                fh.write(f"{t:%Y-%m-%d}, {t:%H:%M:%S}, {lo}, {lo + 1_000_000}, 10000, 100, {cells}\n")
 
 
 def by_mhz(result):
@@ -50,12 +54,30 @@ def test_classifies_channels(tmp_path):
 
 def test_hop_gain_difference_is_not_a_station(tmp_path):
     p = tmp_path / "scan.csv"
-    write_scan(p, hop_gain=(0, -7))
+    write_scan(p, hop_gain=(0, -7, 3))
     res = by_mhz(fmhunt.analyze(*fmhunt.read_channels(p)))
-    quiet = [res[m] for m in (88.5, 88.9, 89.5, 90.1, 90.9, 91.5, 91.9)]
+    quiet = [res[m] for m in (88.5, 88.9, 89.5, 90.1, 90.9, 91.5, 91.9, 93.3, 95.9)]
     assert all(r["kind"] == "vazio" for r in quiet)
     assert all(abs(r["occupancy_db"]) < 2 for r in quiet)
     assert res[90.5]["kind"] == "candidato" and res[91.3]["kind"] == "fraco"
+
+
+def test_filter_rolloff_across_the_hop_is_not_a_station(tmp_path):
+    p = tmp_path / "scan.csv"
+    write_scan(p, n=300, hop_gain=(0, -4, 2), rolloff=6.0)
+    res = by_mhz(fmhunt.analyze(*fmhunt.read_channels(p)))
+    quiet = [m for m in res if m not in (89.1, 91.3, 90.5, 88.3)]
+    assert all(res[m]["kind"] == "vazio" for m in quiet), [(m, res[m]["occupancy_db"]) for m in quiet]
+    assert res[89.1]["kind"] == "local" and res[91.3]["kind"] == "fraco"
+
+
+def test_truncated_last_line_is_skipped(tmp_path):
+    p = tmp_path / "scan.csv"
+    write_scan(p, n=20)
+    with open(p, "a") as fh:
+        fh.write("2026-12-13, 02:00:20, 88000000, 89000000, 10000, 100, -40.1, -")
+    times, _ = fmhunt.read_channels(p)          # rtl_power killed mid-line: no crash
+    assert len(times) == 20
 
 
 def test_single_noise_blip_is_not_a_candidate(tmp_path):
@@ -71,7 +93,7 @@ def test_only_covered_channels(tmp_path):
     write_scan(p, n=50)
     _, power = fmhunt.read_channels(p)
     covered = fmhunt.CENTERS[~np.all(np.isnan(power), axis=0)] / 1e6
-    assert covered.min() == 88.1 and covered.max() == 91.9
+    assert covered.min() == 88.1 and covered.max() == 95.9
 
 
 def test_report_and_plot(tmp_path):

@@ -34,34 +34,55 @@ def rtl_power_cmd(out, hours, interval=1, gain=49.6, device="00000100", lo="76M"
             "-g", str(gain), "-c", "0.2", "-e", f"{int(hours * 3600)}s", out]
 
 
-def read_channels(path):
-    """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
-
-    Power of a channel in one sweep is the strongest bin within +/-75 kHz of its centre,
-    relative to the median bin of the same hop: each rtl_power hop has its own gain, and
-    the hop median is the noise level as long as less than half of the hop is occupied.
-    Channels never covered stay NaN.
-    """
-    rows = {}
+def _rows(path):
+    """Yield (timestamp, first_hz, step_hz, dB array) for each complete rtl_power line."""
     with open(path, newline="") as fh:
         for rec in csv.reader(fh):
             if len(rec) < 7:
                 continue
-            stamp = dt.datetime.strptime(f"{rec[0].strip()} {rec[1].strip()}", "%Y-%m-%d %H:%M:%S")
-            lo, step = float(rec[2]), float(rec[4])
-            db = np.array([float(v) for v in rec[6:]])
-            freqs = lo + step * np.arange(len(db))
-            idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
-            ok = (idx >= 0) & (idx < len(CENTERS))
-            ok &= np.abs(freqs - CENTERS[np.clip(idx, 0, len(CENTERS) - 1)]) <= CH_HALF
-            ok &= np.isfinite(db)
-            if not ok.any():
-                continue
-            db = db - np.nanmedian(db)
-            if not ok.any():
-                continue
-            row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
-            np.maximum.at(row, idx[ok], db[ok])
+            try:
+                stamp = dt.datetime.strptime(f"{rec[0].strip()} {rec[1].strip()}", "%Y-%m-%d %H:%M:%S")
+                db = np.array([float(v) for v in rec[6:]])
+            except ValueError:
+                continue                    # truncated last line
+            yield stamp, float(rec[2]), float(rec[4]), db
+
+
+def hop_response(path, max_rows=3000):
+    """Receiver shape across one hop, in dB, keyed by the hop's bin count.
+
+    Every rtl_power hop has the same layout, so the median of each bin position over many
+    hops (minus each hop's median) is the RTL-SDR filter ripple and roll-off; stations
+    sit at different positions in different hops and drop out of the median.
+    """
+    acc = {}
+    for i, (_, _, _, db) in enumerate(_rows(path)):
+        if i >= max_rows:
+            break
+        acc.setdefault(len(db), []).append(db - np.nanmedian(db))
+    return {n: np.nanmedian(np.array(v), axis=0) for n, v in acc.items() if len(v) >= 5}
+
+
+def read_channels(path):
+    """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
+
+    Each bin is first corrected for the hop's own gain (hop median) and for the receiver's
+    shape across the hop (hop_response). Power of a channel in one sweep is then the
+    strongest bin within +/-75 kHz of its centre. Channels never covered stay NaN.
+    """
+    resp = hop_response(path)
+    rows = {}
+    for stamp, lo, step, db in _rows(path):
+        freqs = lo + step * np.arange(len(db))
+        idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
+        ok = (idx >= 0) & (idx < len(CENTERS))
+        ok &= np.abs(freqs - CENTERS[np.clip(idx, 0, len(CENTERS) - 1)]) <= CH_HALF
+        ok &= np.isfinite(db)
+        if not ok.any():
+            continue
+        db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
+        row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
+        np.maximum.at(row, idx[ok], db[ok])
     times = sorted(rows)
     power = np.array([rows[t] for t in times]) if times else np.empty((0, len(CENTERS)))
     power[np.isneginf(power)] = np.nan
