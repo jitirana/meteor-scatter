@@ -37,7 +37,9 @@ def rtl_power_cmd(out, hours, interval=1, gain=49.6, device="00000100", lo="76M"
 def read_channels(path):
     """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
 
-    Power of a channel in one sweep is the strongest bin within +/-75 kHz of its centre.
+    Power of a channel in one sweep is the strongest bin within +/-75 kHz of its centre,
+    relative to the median bin of the same hop: each rtl_power hop has its own gain, and
+    the hop median is the noise level as long as less than half of the hop is occupied.
     Channels never covered stay NaN.
     """
     rows = {}
@@ -55,6 +57,9 @@ def read_channels(path):
             ok &= np.isfinite(db)
             if not ok.any():
                 continue
+            db = db - np.nanmedian(db)
+            if not ok.any():
+                continue
             row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
             np.maximum.at(row, idx[ok], db[ok])
     times = sorted(rows)
@@ -64,9 +69,14 @@ def read_channels(path):
 
 
 def events(series, threshold_db):
-    """Return (start, length) of runs where series exceeds its median by threshold_db."""
+    """Return (start, length) of runs where series rises above its median.
+
+    The threshold is threshold_db or 5 robust standard deviations of the channel,
+    whichever is larger, so noisy channels do not count their own flicker as echoes.
+    """
     med = np.nanmedian(series)
-    above = np.nan_to_num(series - med, nan=-1e9) > threshold_db
+    sigma = 1.4826 * np.nanmedian(np.abs(series - med))
+    above = np.nan_to_num(series - med, nan=-1e9) > max(threshold_db, 5 * sigma)
     out, start = [], None
     for i, a in enumerate(above):
         if a and start is None:
@@ -99,19 +109,24 @@ def analyze(times, power, threshold_db=6.0, max_burst_s=8.0):
         by_hour = [0] * 24
         for s, _ in short:
             by_hour[times[s].hour] += 1
-        if occ >= 10:
-            kind = "local"
-        elif occ >= 3:
-            kind = "fraco"
-        elif short:
-            kind = "candidato"
-        else:
-            kind = "vazio"
         result.append({
             "mhz": CENTERS[ci] / 1e6, "occupancy_db": round(occ, 1), "bursts": len(short),
             "per_hour": round(len(short) / hours, 1), "long": long_,
-            "peak_db": round(float(np.nanmax(series)) - med, 1), "kind": kind, "by_hour": by_hour,
+            "peak_db": round(float(np.nanmax(series)) - med, 1), "by_hour": by_hour,
         })
+    # False-echo rate: what noise alone produces, measured on the quiet channels.
+    quiet = [r["per_hour"] for r in result if r["occupancy_db"] < 3]
+    baseline = float(np.median(quiet)) if quiet else 0.0
+    for r in result:
+        r["baseline"] = baseline
+        if r["occupancy_db"] >= 10:
+            r["kind"] = "local"
+        elif r["occupancy_db"] >= 3:
+            r["kind"] = "fraco"
+        elif r["bursts"] >= 2 and r["per_hour"] > 2 * baseline:
+            r["kind"] = "candidato"
+        else:
+            r["kind"] = "vazio"
     order = {"candidato": 0, "fraco": 1, "vazio": 2, "local": 3}
     result.sort(key=lambda r: (order[r["kind"]], -r["per_hour"], r["occupancy_db"]))
     return result
@@ -128,6 +143,9 @@ def report(result, times, top=15):
                      f"  {r['per_hour']:6.1f}  {r['long']:6d}  {r['peak_db']:7.1f}")
     counts = {k: sum(r["kind"] == k for r in result) for k in ("candidato", "fraco", "vazio", "local")}
     lines += ["", "Canais: " + ", ".join(f"{v} {k}" for k, v in counts.items())]
+    if result:
+        lines.append(f"Ecos falsos (ruído, canais vazios): {result[0]['baseline']:.1f} por hora. "
+                     "Candidato precisa de pelo menos o dobro.")
     best = [r for r in result if r["kind"] == "candidato"][:3]
     if best:
         lines += ["", "Ecos por hora do dia (hora local do arquivo), melhores candidatos:"]

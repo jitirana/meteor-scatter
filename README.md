@@ -48,10 +48,14 @@ O relatório classifica cada canal:
 
 | tipo | significado |
 |---|---|
-| **candidato** | vazio aqui (menos de 3 dB acima do piso), mas com ecos curtos (até 8 s) |
+| **candidato** | vazio aqui (menos de 3 dB acima do piso), mas com ecos curtos (até 8 s), pelo menos 2 e mais que o dobro da taxa de ecos falsos |
 | fraco | sinal contínuo de 3-10 dB: estação distante sempre presente |
 | local | estação forte da região |
 | vazio | nada |
+
+Cada salto do `rtl_power` (~2 MHz) tem um ganho diferente; a análise mede cada canal contra o ruído
+do próprio salto. O ruído sozinho também produz "ecos" de vez em quando: o relatório mostra essa taxa
+de ecos falsos, medida nos canais vazios, e só chama de candidato o canal que passa do dobro dela.
 
 Ecos de meteoros de verdade aumentam de madrugada, com pico perto das 6 h; o relatório mostra os ecos
 por hora dos melhores candidatos. Ecos longos (mais de 8 s) aparecem em separado: costumam ser aviões
