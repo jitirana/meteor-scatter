@@ -1,0 +1,189 @@
+"""Hunt for FM broadcast channels that are useful for meteor forward scatter.
+
+A good channel is *empty* at our site most of the time (no local or regional station)
+but shows short bursts (0.1-8 s) when a meteor trail reflects a distant transmitter.
+
+    python3 -m meteorscatter.fmhunt scan --hours 8 hunt.csv     # wraps rtl_power
+    python3 -m meteorscatter.fmhunt analyze hunt.csv            # ranks the channels
+
+The analysis streams the rtl_power CSV and keeps only one value per FM channel per sweep,
+so a whole night fits easily in a Raspberry Pi's memory.
+"""
+import argparse
+import csv
+import datetime as dt
+import subprocess
+import sys
+
+import numpy as np
+
+# Brazilian FM raster: odd tenths, 200 kHz apart. 76.1-87.9 MHz is the extended band (eFM).
+CH_FIRST = 76_100_000
+CH_LAST = 107_900_000
+CH_STEP = 200_000
+CH_HALF = 75_000          # half the width we look at around each channel centre
+CENTERS = np.arange(CH_FIRST, CH_LAST + 1, CH_STEP)
+
+
+def rtl_power_cmd(out, hours, interval=1, gain=49.6, device=0, lo="76M", hi="108M", bin_hz="10k"):
+    """Build the rtl_power command line for a hunt."""
+    return ["rtl_power", "-d", str(device), "-f", f"{lo}:{hi}:{bin_hz}", "-i", str(interval),
+            "-g", str(gain), "-c", "0.2", "-e", f"{int(hours * 3600)}s", out]
+
+
+def read_channels(path):
+    """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
+
+    Power of a channel in one sweep is the strongest bin within +/-75 kHz of its centre.
+    Channels never covered stay NaN.
+    """
+    rows = {}
+    with open(path, newline="") as fh:
+        for rec in csv.reader(fh):
+            if len(rec) < 7:
+                continue
+            stamp = dt.datetime.strptime(f"{rec[0].strip()} {rec[1].strip()}", "%Y-%m-%d %H:%M:%S")
+            lo, step = float(rec[2]), float(rec[4])
+            db = np.array([float(v) for v in rec[6:]])
+            freqs = lo + step * np.arange(len(db))
+            idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
+            ok = (idx >= 0) & (idx < len(CENTERS))
+            ok &= np.abs(freqs - CENTERS[np.clip(idx, 0, len(CENTERS) - 1)]) <= CH_HALF
+            ok &= np.isfinite(db)
+            if not ok.any():
+                continue
+            row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
+            np.maximum.at(row, idx[ok], db[ok])
+    times = sorted(rows)
+    power = np.array([rows[t] for t in times]) if times else np.empty((0, len(CENTERS)))
+    power[np.isneginf(power)] = np.nan
+    return times, power
+
+
+def events(series, threshold_db):
+    """Return (start, length) of runs where series exceeds its median by threshold_db."""
+    med = np.nanmedian(series)
+    above = np.nan_to_num(series - med, nan=-1e9) > threshold_db
+    out, start = [], None
+    for i, a in enumerate(above):
+        if a and start is None:
+            start = i
+        elif not a and start is not None:
+            out.append((start, i - start))
+            start = None
+    if start is not None:
+        out.append((start, len(above) - start))
+    return out
+
+
+def analyze(times, power, threshold_db=6.0, max_burst_s=8.0):
+    """Return a list of dicts, one per covered channel, ranked best candidate first."""
+    if len(times) < 2:
+        raise ValueError("need at least two sweeps")
+    dt_s = float(np.median(np.diff([t.timestamp() for t in times])))
+    hours = len(times) * dt_s / 3600
+    covered = ~np.all(np.isnan(power), axis=0)
+    medians = np.nanmedian(power[:, covered], axis=0)
+    floor = float(np.percentile(medians, 25))
+    result = []
+    for ci in np.flatnonzero(covered):
+        series = power[:, ci]
+        med = float(np.nanmedian(series))
+        occ = med - floor
+        ev = events(series, threshold_db)
+        short = [e for e in ev if e[1] * dt_s <= max_burst_s]
+        long_ = len(ev) - len(short)
+        by_hour = [0] * 24
+        for s, _ in short:
+            by_hour[times[s].hour] += 1
+        if occ >= 10:
+            kind = "local"
+        elif occ >= 3:
+            kind = "fraco"
+        elif short:
+            kind = "candidato"
+        else:
+            kind = "vazio"
+        result.append({
+            "mhz": CENTERS[ci] / 1e6, "occupancy_db": round(occ, 1), "bursts": len(short),
+            "per_hour": round(len(short) / hours, 1), "long": long_,
+            "peak_db": round(float(np.nanmax(series)) - med, 1), "kind": kind, "by_hour": by_hour,
+        })
+    order = {"candidato": 0, "fraco": 1, "vazio": 2, "local": 3}
+    result.sort(key=lambda r: (order[r["kind"]], -r["per_hour"], r["occupancy_db"]))
+    return result
+
+
+def report(result, times, top=15):
+    """Plain-text report in Portuguese."""
+    lines = [f"Varredura: {times[0]:%Y-%m-%d %H:%M} a {times[-1]:%H:%M} ({len(times)} varreduras)",
+             "",
+             "  MHz    tipo        ocup.dB  ecos  ecos/h  longos  pico dB",
+             "  -----  ----------  -------  ----  ------  ------  -------"]
+    for r in result[:top]:
+        lines.append(f"  {r['mhz']:5.1f}  {r['kind']:<10}  {r['occupancy_db']:7.1f}  {r['bursts']:4d}"
+                     f"  {r['per_hour']:6.1f}  {r['long']:6d}  {r['peak_db']:7.1f}")
+    counts = {k: sum(r["kind"] == k for r in result) for k in ("candidato", "fraco", "vazio", "local")}
+    lines += ["", "Canais: " + ", ".join(f"{v} {k}" for k, v in counts.items())]
+    best = [r for r in result if r["kind"] == "candidato"][:3]
+    if best:
+        lines += ["", "Ecos por hora do dia (hora local do arquivo), melhores candidatos:"]
+        for r in best:
+            lines.append(f"  {r['mhz']:5.1f}  " + " ".join(f"{n:2d}" for n in r["by_hour"]))
+        lines.append("         " + " ".join(f"{h:2d}" for h in range(24)))
+        lines.append("Meteoros de verdade aumentam de madrugada (pico perto das 6 h).")
+    return "\n".join(lines)
+
+
+def plot(result, out_png):
+    """Bar chart of occupancy and burst rate per channel."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    res = sorted(result, key=lambda r: r["mhz"])
+    mhz = [r["mhz"] for r in res]
+    colors = {"candidato": "#2f7d4f", "fraco": "#c98a00", "vazio": "#9aa3ad", "local": "#d62728"}
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 6), sharex=True)
+    a1.bar(mhz, [r["occupancy_db"] for r in res], width=0.15, color=[colors[r["kind"]] for r in res])
+    a1.set_ylabel("ocupação (dB acima do piso)")
+    a1.axhline(3, color="#888", lw=0.8, ls="--")
+    a2.bar(mhz, [r["per_hour"] for r in res], width=0.15, color=[colors[r["kind"]] for r in res])
+    a2.set_ylabel("ecos curtos por hora")
+    a2.set_xlabel("MHz")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colors.values()]
+    a1.legend(handles, colors.keys(), loc="upper right", ncol=4, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out_png, dpi=110)
+    plt.close(fig)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("scan", help="run rtl_power over the FM band")
+    s.add_argument("out")
+    s.add_argument("--hours", type=float, default=8)
+    s.add_argument("--gain", type=float, default=49.6)
+    s.add_argument("--device", type=int, default=0)
+    s.add_argument("--interval", type=int, default=1)
+    a = sub.add_parser("analyze", help="rank the channels of a finished scan")
+    a.add_argument("csv")
+    a.add_argument("--threshold", type=float, default=6.0, help="dB above the channel median")
+    a.add_argument("--max-burst", type=float, default=8.0, help="longest burst counted, seconds")
+    a.add_argument("--top", type=int, default=15)
+    a.add_argument("--png", help="also write a bar chart")
+    args = ap.parse_args(argv)
+    if args.cmd == "scan":
+        cmd = rtl_power_cmd(args.out, args.hours, args.interval, args.gain, args.device)
+        print(" ".join(cmd), flush=True)
+        return subprocess.call(cmd)
+    times, power = read_channels(args.csv)
+    result = analyze(times, power, args.threshold, args.max_burst)
+    print(report(result, times, args.top))
+    if args.png:
+        plot(result, args.png)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

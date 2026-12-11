@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<title>Antena FM para meteoros</title>
+<rect width="1400" height="980" fill="#ffffff"/>
+<text x="700.0" y="40" font-size="21" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Antena para caçar ecos de meteoros na faixa FM (88-108 MHz): dipolo horizontal de fio</text>
+<text x="700.0" y="64" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Meia onda em 98 MHz: 1,45 m no total.  Impedância ~73 Ω, liga direto no RG-6 (75 Ω) sem balun casador, só um choke.</text>
+<rect x="30" y="85" width="1340" height="380" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Dipolo</text>
+<text x="50" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fio flexível 1,5 mm² (o mesmo do dipolo do radio-shams) esticado num tubo de PVC</text>
+<rect x="377.5244897959184" y="221" width="644.9510204081632" height="18" rx="6" fill="#eef1f4" stroke="#9aa3ad"/>
+<text x="371.5244897959184" y="235" font-size="12" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">PVC 3/4" 1,6 m</text>
+<path d="M417.5244897959184 230 H690" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M710 230 H982.4755102040816" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="412.5244897959184" y="218" width="10" height="24" rx="2" fill="#55606e"/>
+<rect x="977.4755102040816" y="218" width="10" height="24" rx="2" fill="#55606e"/>
+<rect x="662" y="204" width="76" height="52" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="700" y="198" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">caixinha / condulete</text>
+<circle cx="690" cy="230" r="5" fill="#222"/><circle cx="710" cy="230" r="5" fill="#222"/>
+<path d="M417.5244897959184 160 H690" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M417.5244897959184 154 V166 M690 154 V166" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<text x="553.7622448979591" y="153" font-size="12.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">72 cm</text>
+<path d="M710 160 H982.4755102040816" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M710 154 V166 M982.4755102040816 154 V166" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<text x="846.2377551020409" y="153" font-size="12.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">72 cm</text>
+<path d="M417.5244897959184 300 H982.4755102040816" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<path d="M417.5244897959184 294 V306 M982.4755102040816 294 V306" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+<text x="558.7622448979591" y="293" font-size="12.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">total 145 cm (vão central 2 cm)</text>
+<text x="417.5244897959184" y="260" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">ponta presa com abraçadeira</text>
+<path d="M690 230 V244 H696 V270" stroke="#222" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M710 230 V244 H704 V270" stroke="#222" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M700 270 V330" stroke="#111" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<ellipse cx="700" cy="342" rx="34" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="700" cy="351" rx="34" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="700" cy="360" rx="34" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="700" cy="369" rx="34" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="700" cy="378" rx="34" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="700" cy="387" rx="34" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<path d="M700 395 V445" stroke="#111" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<text x="750" y="355" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">choke: 6 voltas do próprio RG-6</text>
+<text x="750" y="372" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">em ~10 cm de diâmetro, logo abaixo da caixinha</text>
+<text x="750" y="430" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">RG-6 até o RTL-SDR (conector F → adaptador SMA)</text>
+<text x="650" y="342" font-size="11.5" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">malha → um braço</text>
+<text x="650" y="358" font-size="11.5" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">vivo → outro braço</text>
+<text x="1360" y="140" font-size="12" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ajuste: não precisa.</text>
+<text x="1360" y="157" font-size="12" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">É só recepção e o dipolo</text>
+<text x="1360" y="174" font-size="12" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">cobre 88-108 MHz bem.</text>
+<rect x="30" y="485" width="660" height="470" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50" y="513" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. Instalação e direção</text>
+<path d="M60 900 H660" stroke="#8a6d1a" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M170 900 V570" stroke="#55606e" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<text x="154" y="730" font-size="12" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">mastro ≥ 4 m</text>
+<path d="M100 570 H240" stroke="#d62728" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="170" y="555" font-size="12" text-anchor="middle" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">dipolo deitado</text>
+<text x="270" y="560" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Horizontal: a maioria das FM transmite com</text>
+<text x="270" y="582" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">polarização horizontal ou mista.</text>
+<text x="270" y="604" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="270" y="626" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">O dipolo recebe melhor de frente (90° do fio)</text>
+<text x="270" y="648" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">e mal pelas pontas. Para a caça, deixe o fio</text>
+<text x="270" y="670" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">no sentido Leste-Oeste: escuta Norte e Sul.</text>
+<text x="270" y="692" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Depois de achar a estação, gire o fio para</text>
+<text x="270" y="714" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">ficar de frente para ela.</text>
+<text x="270" y="736" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="270" y="758" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Longe de telhado de metal, fiação e</text>
+<text x="270" y="780" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">da antena de TX da estação VHF.</text>
+<text x="270" y="802" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Use o RTL-SDR sem o SpyVerter</text>
+<text x="270" y="824" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">(o SpyVerter é só para HF).</text>
+<ellipse cx="560" cy="725" rx="34" ry="45" fill="#dce9f7" stroke="#1f5fa8"/>
+<ellipse cx="560" cy="815" rx="34" ry="45" fill="#dce9f7" stroke="#1f5fa8"/>
+<path d="M510 770 H610" stroke="#d62728" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="560" y="674" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">N</text>
+<text x="560" y="878" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">S</text>
+<text x="500" y="774" font-size="12" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">O</text>
+<text x="620" y="774" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L</text>
+<rect x="710" y="485" width="660" height="470" rx="8" fill="#eef7ee" stroke="#9cc5a6" stroke-width="1.5"/>
+<text x="730" y="513" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">3. Como caçar a estação</text>
+<text x="730" y="551" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Uma noite inteira de varredura:</text>
+<rect x="728" y="559" width="626" height="20" rx="3" fill="#ffffff" stroke="#c9ced6"/>
+<text x="736" y="574" font-size="12" text-anchor="start" fill="#1a3d5c" stroke="#ffffff" stroke-width="4" paint-order="stroke">python3 -m meteorscatter.fmhunt scan --hours 10 hunt.csv</text>
+<text x="730" y="597" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Comece às 21 h; o pico de meteoros é de madrugada.</text>
+<text x="730" y="620" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="730" y="643" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">De manhã:</text>
+<rect x="728" y="651" width="626" height="20" rx="3" fill="#ffffff" stroke="#c9ced6"/>
+<text x="736" y="666" font-size="12" text-anchor="start" fill="#1a3d5c" stroke="#ffffff" stroke-width="4" paint-order="stroke">python3 -m meteorscatter.fmhunt analyze hunt.csv --png hunt.png</text>
+<text x="730" y="689" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="730" y="712" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">O que procurar:</text>
+<text x="730" y="735" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">candidato = canal vazio aqui, mas com ecos curtos</text>
+<text x="730" y="758" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">(0,1 a 8 s) que aumentam perto das 6 h.</text>
+<text x="730" y="781" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">local = estação forte da região: não serve.</text>
+<text x="730" y="804" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">fraco = sinal contínuo de longe: também não serve.</text>
+<text x="730" y="827" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="730" y="850" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Boa hora: Geminídeas, pico na noite de 13 para 14/dez,</text>
+<text x="730" y="873" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">com radiante alto a noite inteira.</text>
+<text x="730" y="896" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="730" y="919" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Fio de 1,5 mm² + PVC + RG-6 que já tem: ~R$ 30.</text>
+</svg>
