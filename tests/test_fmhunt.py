@@ -69,5 +69,6 @@ def test_report_and_plot(tmp_path):
 
 def test_rtl_power_cmd():
     cmd = fmhunt.rtl_power_cmd("x.csv", 8)
-    assert cmd[:5] == ["rtl_power", "-d", "0", "-f", "76M:108M:10k"]
+    assert cmd[:5] == ["rtl_power", "-d", "00000100", "-f", "76M:108M:10k"]
+    assert fmhunt.rtl_power_cmd("x.csv", 1, device=1)[2] == "1"
     assert "28800s" in cmd and cmd[-1] == "x.csv"

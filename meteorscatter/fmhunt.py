@@ -25,8 +25,11 @@ CH_HALF = 75_000          # half the width we look at around each channel centre
 CENTERS = np.arange(CH_FIRST, CH_LAST + 1, CH_STEP)
 
 
-def rtl_power_cmd(out, hours, interval=1, gain=49.6, device=0, lo="76M", hi="108M", bin_hz="10k"):
-    """Build the rtl_power command line for a hunt."""
+def rtl_power_cmd(out, hours, interval=1, gain=49.6, device="00000100", lo="76M", hi="108M", bin_hz="10k"):
+    """Build the rtl_power command line for a hunt.
+
+    device is the dongle's serial number (or index); 00000100 is the FM dongle in this project.
+    """
     return ["rtl_power", "-d", str(device), "-f", f"{lo}:{hi}:{bin_hz}", "-i", str(interval),
             "-g", str(gain), "-c", "0.2", "-e", f"{int(hours * 3600)}s", out]
 
@@ -164,7 +167,7 @@ def main(argv=None):
     s.add_argument("out")
     s.add_argument("--hours", type=float, default=8)
     s.add_argument("--gain", type=float, default=49.6)
-    s.add_argument("--device", type=int, default=0)
+    s.add_argument("--device", default="00000100", help="RTL-SDR serial number or index")
     s.add_argument("--interval", type=int, default=1)
     a = sub.add_parser("analyze", help="rank the channels of a finished scan")
     a.add_argument("csv")

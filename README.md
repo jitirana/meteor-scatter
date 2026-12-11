@@ -18,6 +18,19 @@ aparece por um instante no receptor: um "eco" ou "ping".
 Dipolo horizontal de meia onda em 98 MHz: 2 × 72 cm de fio de 1,5 mm², RG-6 direto com choke de 6 voltas.
 Use o RTL-SDR **sem** o SpyVerter. Desenho: `python3 docs/antena_fm.py docs/antena-fm.svg`.
 
+## Dois RTL-SDR no mesmo Pi
+O Pi do radio-shams pode rodar os dois. Cada dongle precisa de um número de série próprio, gravado
+com só ele plugado (depois desplugue e plugue de novo):
+
+| dongle | serial | uso |
+|---|---|---|
+| radio-shams (com SpyVerter) | `00000020` | `device = "00000020"` no `config.toml` do radio-shams |
+| FM / meteoros | `00000100` | padrão do `fmhunt` (`--device` muda) |
+
+```bash
+rtl_eeprom -d 0 -s 00000100
+```
+
 ## Caçar a estação FM
 Uma noite inteira de varredura de 76 a 108 MHz (faixa FM estendida + normal), canais de 200 kHz:
 
