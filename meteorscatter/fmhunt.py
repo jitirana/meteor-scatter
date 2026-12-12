@@ -254,7 +254,13 @@ def main(argv=None):
     if args.cmd == "scan":
         cmd = rtl_power_cmd(args.out, args.hours, args.interval, args.gain, args.device)
         print(" ".join(cmd), flush=True)
-        return subprocess.call(cmd)
+        proc = subprocess.Popen(cmd)
+        try:
+            return proc.wait()
+        except KeyboardInterrupt:          # Ctrl+C: rtl_power finishes its pass and closes the file
+            proc.wait()
+            print("varredura interrompida; o CSV até aqui pode ser analisado", flush=True)
+            return 0
     if args.cmd == "detail":
         print(detail(args.csv, args.mhz, args.span))
         return 0
