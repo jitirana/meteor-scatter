@@ -26,6 +26,9 @@ def write_scan(path, n=1200, seed=1, hop_gain=(0,), rolloff=0.0):
                 db[np.abs(f - 91_300_000) <= 60_000] += 5           # weak steady station
                 if k in bursts:
                     db[np.abs(f - 90_500_000) <= 20_000] += 15      # meteor ping
+                db[np.abs(f - 93_300_000) <= 4_000] += 10           # narrow spur (one bin)
+                for sp in (94_060_000, 94_100_000, 94_130_000):     # a comb of strong spurs
+                    db[np.abs(f - sp) <= 4_000] += 15
                 if 600 <= k < 640:
                     db[np.abs(f - 88_300_000) <= 20_000] += 12      # 40 s aircraft/tropo lift
                 cells = ", ".join(f"{v:.2f}" for v in db)
@@ -80,12 +83,43 @@ def test_truncated_last_line_is_skipped(tmp_path):
     assert len(times) == 20
 
 
+def test_nan_rows_from_a_failing_dongle_are_skipped(tmp_path):
+    p = tmp_path / "scan.csv"
+    write_scan(p, n=20)
+    with open(p, "a") as fh:
+        for k in range(5):
+            fh.write(f"2026-12-13, 02:01:0{k}, 88000000, 89000000, 10000, 100, " + ", ".join(["nan"] * 100) + "\n")
+    times, power = fmhunt.read_channels(p)
+    assert len(times) == 20
+    assert "ATENÇÃO" in fmhunt.report(fmhunt.analyze(times, power), times)
+
+
 def test_single_noise_blip_is_not_a_candidate(tmp_path):
     p = tmp_path / "scan.csv"
     write_scan(p, n=180)
     res = fmhunt.analyze(*fmhunt.read_channels(p))
     assert all(r["kind"] != "candidato" or r["bursts"] >= 2 for r in res)
     assert "Ecos falsos" in fmhunt.report(res, fmhunt.read_channels(p)[0])
+
+
+def test_narrow_spur_is_not_a_station(tmp_path):
+    p = tmp_path / "scan.csv"
+    write_scan(p, n=120)
+    res = by_mhz(fmhunt.analyze(*fmhunt.read_channels(p)))
+    assert res[93.3]["kind"] == "vazio" and res[93.3]["occupancy_db"] < 3
+    assert res[94.1]["kind"] == "vazio" and res[94.1]["occupancy_db"] < 3   # comb of 3 spurs
+
+
+def test_detail_shows_wide_station_and_narrow_spur(tmp_path):
+    p = tmp_path / "scan.csv"
+    write_scan(p, n=60)
+    station = [l.split() for l in fmhunt.detail(p, 89.1, 100).splitlines()[1:]]
+    assert sum(float(r[1]) > 20 for r in station) >= 11      # ~120 kHz wide hump
+    spur = fmhunt.detail(p, 93.3, 50)
+    rows = [l.split() for l in spur.splitlines()[1:]]
+    high = [float(r[1]) for r in rows if float(r[1]) > 5]
+    assert len(high) == 1                                   # one bin only
+    assert "não está" in fmhunt.detail(p, 105.1)
 
 
 def test_only_covered_channels(tmp_path):

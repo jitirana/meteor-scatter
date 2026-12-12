@@ -45,6 +45,8 @@ def _rows(path):
                 db = np.array([float(v) for v in rec[6:]])
             except ValueError:
                 continue                    # truncated last line
+            if not np.isfinite(db).any():
+                continue                    # rtl_power wrote nan: the dongle stopped answering
             yield stamp, float(rec[2]), float(rec[4]), db
 
 
@@ -63,16 +65,43 @@ def hop_response(path, max_rows=3000):
     return {n: np.nanmedian(np.array(v), axis=0) for n, v in acc.items() if len(v) >= 5}
 
 
+CH_PCT = 75   # percentile of the channel's bins used as its power
+
+
+def _channel_values(bins):
+    """Power of one channel from its bins (dB): the 75th percentile.
+
+    An FM station fills most of the +/-75 kHz and lifts it; narrow spurs from the Pi or the
+    dongles, even several of them, hit only a few bins and leave it at the noise level.
+    """
+    return float(np.percentile(bins, CH_PCT))
+
+
 def read_channels(path):
     """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
 
     Each bin is first corrected for the hop's own gain (hop median) and for the receiver's
-    shape across the hop (hop_response). Power of a channel in one sweep is then the
-    strongest bin within +/-75 kHz of its centre. Channels never covered stay NaN.
+    shape across the hop (hop_response). The channel power in one sweep is then
+    _channel_values() of the bins within +/-75 kHz of its centre (hops of the same sweep
+    are joined first). Channels never covered stay NaN.
     """
     resp = hop_response(path)
-    rows = {}
+    times, out = [], []
+    cur_stamp, cur = None, {}
+
+    def flush():
+        if cur_stamp is None or not cur:
+            return
+        row = np.full(len(CENTERS), np.nan)
+        for ci, parts in cur.items():
+            row[ci] = _channel_values(np.concatenate(parts))
+        times.append(cur_stamp)
+        out.append(row)
+
     for stamp, lo, step, db in _rows(path):
+        if stamp != cur_stamp:
+            flush()
+            cur_stamp, cur = stamp, {}
         freqs = lo + step * np.arange(len(db))
         idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
         ok = (idx >= 0) & (idx < len(CENTERS))
@@ -81,11 +110,12 @@ def read_channels(path):
         if not ok.any():
             continue
         db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
-        row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
-        np.maximum.at(row, idx[ok], db[ok])
-    times = sorted(rows)
-    power = np.array([rows[t] for t in times]) if times else np.empty((0, len(CENTERS)))
-    power[np.isneginf(power)] = np.nan
+        for ci in np.unique(idx[ok]):
+            cur.setdefault(int(ci), []).append(db[ok & (idx == ci)])
+    flush()
+    order = np.argsort(times)
+    times = [times[i] for i in order]
+    power = np.array(out)[order] if out else np.empty((0, len(CENTERS)))
     return times, power
 
 
@@ -155,8 +185,10 @@ def analyze(times, power, threshold_db=6.0, max_burst_s=8.0):
 
 def report(result, times, top=15):
     """Plain-text report in Portuguese."""
-    lines = [f"Varredura: {times[0]:%Y-%m-%d %H:%M} a {times[-1]:%H:%M} ({len(times)} varreduras)",
-             "",
+    lines = [f"Varredura: {times[0]:%Y-%m-%d %H:%M} a {times[-1]:%H:%M} ({len(times)} varreduras)"]
+    if len(times) < 60:
+        lines.append("ATENÇÃO: poucas varreduras válidas; o dongle pode ter falhado (veja os erros do rtl_power).")
+    lines += ["",
              "  MHz    tipo        ocup.dB  ecos  ecos/h  longos  pico dB",
              "  -----  ----------  -------  ----  ------  ------  -------"]
     for r in result[:top]:
@@ -199,6 +231,32 @@ def plot(result, out_png):
     plt.close(fig)
 
 
+def detail(path, mhz, span_khz=250):
+    """Median spectrum around one frequency, as text bars (dB above the hop noise).
+
+    A broadcast station is a wide hump (~150-200 kHz); a spur is one or two bins.
+    """
+    resp = hop_response(path)
+    centre = mhz * 1e6
+    acc = {}
+    for _, lo, step, db in _rows(path):
+        freqs = lo + step * np.arange(len(db))
+        near = np.abs(freqs - centre) <= span_khz * 1e3
+        if not near.any():
+            continue
+        db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
+        for f, v in zip(freqs[near], db[near]):
+            acc.setdefault(round(f / 1e3), []).append(v)
+    if not acc:
+        return f"{mhz} MHz não está na varredura."
+    lines = [f"Espectro mediano em volta de {mhz:.1f} MHz (dB acima do ruído do salto):"]
+    for k in sorted(acc):
+        v = float(np.median(acc[k]))
+        mark = " <" if abs(k - centre / 1e3) < 3 else ""
+        lines.append(f"  {k / 1e3:8.3f}  {v:5.1f}  " + "#" * max(0, int(round(v * 2))) + mark)
+    return "\n".join(lines)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -214,11 +272,24 @@ def main(argv=None):
     a.add_argument("--max-burst", type=float, default=8.0, help="longest burst counted, seconds")
     a.add_argument("--top", type=int, default=15)
     a.add_argument("--png", help="also write a bar chart")
+    d = sub.add_parser("detail", help="median spectrum around one channel (station or spur?)")
+    d.add_argument("csv")
+    d.add_argument("mhz", type=float)
+    d.add_argument("--span", type=float, default=250, help="kHz each side")
     args = ap.parse_args(argv)
     if args.cmd == "scan":
         cmd = rtl_power_cmd(args.out, args.hours, args.interval, args.gain, args.device)
         print(" ".join(cmd), flush=True)
-        return subprocess.call(cmd)
+        proc = subprocess.Popen(cmd)
+        try:
+            return proc.wait()
+        except KeyboardInterrupt:          # Ctrl+C: rtl_power finishes its pass and closes the file
+            proc.wait()
+            print("varredura interrompida; o CSV até aqui pode ser analisado", flush=True)
+            return 0
+    if args.cmd == "detail":
+        print(detail(args.csv, args.mhz, args.span))
+        return 0
     times, power = read_channels(args.csv)
     result = analyze(times, power, args.threshold, args.max_burst)
     print(report(result, times, args.top))
