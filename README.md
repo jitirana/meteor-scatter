@@ -18,6 +18,12 @@ aparece por um instante no receptor: um "eco" ou "ping".
 Dipolo horizontal de meia onda em 98 MHz: 2 × 72 cm de fio de 1,5 mm², RG-6 direto com choke de 6 voltas.
 Use o RTL-SDR **sem** o SpyVerter. Desenho: `python3 docs/antena_fm.py docs/antena-fm.svg`.
 
+### Fixação no mastro
+![Dipolo FM no mastro](docs/antena-fm-mastro.png)
+
+Tubo de ¾" (25 mm) atravessando um tê de 25 mm, bucha de redução 60 × 25 mm e mastro de PVC de 2" (60 mm),
+preso em dois pontos. Desenho: `python3 docs/antena_fm_mastro.py docs/antena-fm-mastro.svg`.
+
 ## Dois RTL-SDR no mesmo Pi
 O Pi do radio-shams pode rodar os dois. Cada dongle precisa de um número de série próprio, gravado
 com só ele plugado (depois desplugue e plugue de novo):
