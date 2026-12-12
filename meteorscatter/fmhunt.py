@@ -25,35 +25,64 @@ CH_HALF = 75_000          # half the width we look at around each channel centre
 CENTERS = np.arange(CH_FIRST, CH_LAST + 1, CH_STEP)
 
 
-def rtl_power_cmd(out, hours, interval=1, gain=49.6, device=0, lo="76M", hi="108M", bin_hz="10k"):
-    """Build the rtl_power command line for a hunt."""
+def rtl_power_cmd(out, hours, interval=1, gain=49.6, device="00000100", lo="76M", hi="108M", bin_hz="10k"):
+    """Build the rtl_power command line for a hunt.
+
+    device is the dongle's serial number (or index); 00000100 is the FM dongle in this project.
+    """
     return ["rtl_power", "-d", str(device), "-f", f"{lo}:{hi}:{bin_hz}", "-i", str(interval),
             "-g", str(gain), "-c", "0.2", "-e", f"{int(hours * 3600)}s", out]
+
+
+def _rows(path):
+    """Yield (timestamp, first_hz, step_hz, dB array) for each complete rtl_power line."""
+    with open(path, newline="") as fh:
+        for rec in csv.reader(fh):
+            if len(rec) < 7:
+                continue
+            try:
+                stamp = dt.datetime.strptime(f"{rec[0].strip()} {rec[1].strip()}", "%Y-%m-%d %H:%M:%S")
+                db = np.array([float(v) for v in rec[6:]])
+            except ValueError:
+                continue                    # truncated last line
+            yield stamp, float(rec[2]), float(rec[4]), db
+
+
+def hop_response(path, max_rows=3000):
+    """Receiver shape across one hop, in dB, keyed by the hop's bin count.
+
+    Every rtl_power hop has the same layout, so the median of each bin position over many
+    hops (minus each hop's median) is the RTL-SDR filter ripple and roll-off; stations
+    sit at different positions in different hops and drop out of the median.
+    """
+    acc = {}
+    for i, (_, _, _, db) in enumerate(_rows(path)):
+        if i >= max_rows:
+            break
+        acc.setdefault(len(db), []).append(db - np.nanmedian(db))
+    return {n: np.nanmedian(np.array(v), axis=0) for n, v in acc.items() if len(v) >= 5}
 
 
 def read_channels(path):
     """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
 
-    Power of a channel in one sweep is the strongest bin within +/-75 kHz of its centre.
-    Channels never covered stay NaN.
+    Each bin is first corrected for the hop's own gain (hop median) and for the receiver's
+    shape across the hop (hop_response). Power of a channel in one sweep is then the
+    strongest bin within +/-75 kHz of its centre. Channels never covered stay NaN.
     """
+    resp = hop_response(path)
     rows = {}
-    with open(path, newline="") as fh:
-        for rec in csv.reader(fh):
-            if len(rec) < 7:
-                continue
-            stamp = dt.datetime.strptime(f"{rec[0].strip()} {rec[1].strip()}", "%Y-%m-%d %H:%M:%S")
-            lo, step = float(rec[2]), float(rec[4])
-            db = np.array([float(v) for v in rec[6:]])
-            freqs = lo + step * np.arange(len(db))
-            idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
-            ok = (idx >= 0) & (idx < len(CENTERS))
-            ok &= np.abs(freqs - CENTERS[np.clip(idx, 0, len(CENTERS) - 1)]) <= CH_HALF
-            ok &= np.isfinite(db)
-            if not ok.any():
-                continue
-            row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
-            np.maximum.at(row, idx[ok], db[ok])
+    for stamp, lo, step, db in _rows(path):
+        freqs = lo + step * np.arange(len(db))
+        idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
+        ok = (idx >= 0) & (idx < len(CENTERS))
+        ok &= np.abs(freqs - CENTERS[np.clip(idx, 0, len(CENTERS) - 1)]) <= CH_HALF
+        ok &= np.isfinite(db)
+        if not ok.any():
+            continue
+        db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
+        row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
+        np.maximum.at(row, idx[ok], db[ok])
     times = sorted(rows)
     power = np.array([rows[t] for t in times]) if times else np.empty((0, len(CENTERS)))
     power[np.isneginf(power)] = np.nan
@@ -61,9 +90,14 @@ def read_channels(path):
 
 
 def events(series, threshold_db):
-    """Return (start, length) of runs where series exceeds its median by threshold_db."""
+    """Return (start, length) of runs where series rises above its median.
+
+    The threshold is threshold_db or 5 robust standard deviations of the channel,
+    whichever is larger, so noisy channels do not count their own flicker as echoes.
+    """
     med = np.nanmedian(series)
-    above = np.nan_to_num(series - med, nan=-1e9) > threshold_db
+    sigma = 1.4826 * np.nanmedian(np.abs(series - med))
+    above = np.nan_to_num(series - med, nan=-1e9) > max(threshold_db, 5 * sigma)
     out, start = [], None
     for i, a in enumerate(above):
         if a and start is None:
@@ -96,19 +130,24 @@ def analyze(times, power, threshold_db=6.0, max_burst_s=8.0):
         by_hour = [0] * 24
         for s, _ in short:
             by_hour[times[s].hour] += 1
-        if occ >= 10:
-            kind = "local"
-        elif occ >= 3:
-            kind = "fraco"
-        elif short:
-            kind = "candidato"
-        else:
-            kind = "vazio"
         result.append({
             "mhz": CENTERS[ci] / 1e6, "occupancy_db": round(occ, 1), "bursts": len(short),
             "per_hour": round(len(short) / hours, 1), "long": long_,
-            "peak_db": round(float(np.nanmax(series)) - med, 1), "kind": kind, "by_hour": by_hour,
+            "peak_db": round(float(np.nanmax(series)) - med, 1), "by_hour": by_hour,
         })
+    # False-echo rate: what noise alone produces, measured on the quiet channels.
+    quiet = [r["per_hour"] for r in result if r["occupancy_db"] < 3]
+    baseline = float(np.median(quiet)) if quiet else 0.0
+    for r in result:
+        r["baseline"] = baseline
+        if r["occupancy_db"] >= 10:
+            r["kind"] = "local"
+        elif r["occupancy_db"] >= 3:
+            r["kind"] = "fraco"
+        elif r["bursts"] >= 2 and r["per_hour"] > 2 * baseline:
+            r["kind"] = "candidato"
+        else:
+            r["kind"] = "vazio"
     order = {"candidato": 0, "fraco": 1, "vazio": 2, "local": 3}
     result.sort(key=lambda r: (order[r["kind"]], -r["per_hour"], r["occupancy_db"]))
     return result
@@ -125,6 +164,9 @@ def report(result, times, top=15):
                      f"  {r['per_hour']:6.1f}  {r['long']:6d}  {r['peak_db']:7.1f}")
     counts = {k: sum(r["kind"] == k for r in result) for k in ("candidato", "fraco", "vazio", "local")}
     lines += ["", "Canais: " + ", ".join(f"{v} {k}" for k, v in counts.items())]
+    if result:
+        lines.append(f"Ecos falsos (ruído, canais vazios): {result[0]['baseline']:.1f} por hora. "
+                     "Candidato precisa de pelo menos o dobro.")
     best = [r for r in result if r["kind"] == "candidato"][:3]
     if best:
         lines += ["", "Ecos por hora do dia (hora local do arquivo), melhores candidatos:"]
@@ -164,7 +206,7 @@ def main(argv=None):
     s.add_argument("out")
     s.add_argument("--hours", type=float, default=8)
     s.add_argument("--gain", type=float, default=49.6)
-    s.add_argument("--device", type=int, default=0)
+    s.add_argument("--device", default="00000100", help="RTL-SDR serial number or index")
     s.add_argument("--interval", type=int, default=1)
     a = sub.add_parser("analyze", help="rank the channels of a finished scan")
     a.add_argument("csv")
