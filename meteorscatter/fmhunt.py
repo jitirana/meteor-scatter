@@ -68,7 +68,9 @@ def read_channels(path):
 
     Each bin is first corrected for the hop's own gain (hop median) and for the receiver's
     shape across the hop (hop_response). Power of a channel in one sweep is then the
-    strongest bin within +/-75 kHz of its centre. Channels never covered stay NaN.
+    mean power (linear) of the bins within +/-75 kHz of its centre: an FM station fills the
+    channel, while a narrow spur from the Pi or the dongle raises only one or two bins and
+    barely moves the mean. Channels never covered stay NaN.
     """
     resp = hop_response(path)
     rows = {}
@@ -81,11 +83,15 @@ def read_channels(path):
         if not ok.any():
             continue
         db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
-        row = rows.setdefault(stamp, np.full(len(CENTERS), -np.inf))
-        np.maximum.at(row, idx[ok], db[ok])
+        acc = rows.setdefault(stamp, [np.zeros(len(CENTERS)), np.zeros(len(CENTERS))])
+        np.add.at(acc[0], idx[ok], 10 ** (db[ok] / 10))
+        np.add.at(acc[1], idx[ok], 1)
     times = sorted(rows)
-    power = np.array([rows[t] for t in times]) if times else np.empty((0, len(CENTERS)))
-    power[np.isneginf(power)] = np.nan
+    power = np.full((len(times), len(CENTERS)), np.nan)
+    for i, t in enumerate(times):
+        lin, n = rows[t]
+        has = n > 0
+        power[i, has] = 10 * np.log10(lin[has] / n[has])
     return times, power
 
 
@@ -199,6 +205,32 @@ def plot(result, out_png):
     plt.close(fig)
 
 
+def detail(path, mhz, span_khz=250):
+    """Median spectrum around one frequency, as text bars (dB above the hop noise).
+
+    A broadcast station is a wide hump (~150-200 kHz); a spur is one or two bins.
+    """
+    resp = hop_response(path)
+    centre = mhz * 1e6
+    acc = {}
+    for _, lo, step, db in _rows(path):
+        freqs = lo + step * np.arange(len(db))
+        near = np.abs(freqs - centre) <= span_khz * 1e3
+        if not near.any():
+            continue
+        db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
+        for f, v in zip(freqs[near], db[near]):
+            acc.setdefault(round(f / 1e3), []).append(v)
+    if not acc:
+        return f"{mhz} MHz não está na varredura."
+    lines = [f"Espectro mediano em volta de {mhz:.1f} MHz (dB acima do ruído do salto):"]
+    for k in sorted(acc):
+        v = float(np.median(acc[k]))
+        mark = " <" if abs(k - centre / 1e3) < 3 else ""
+        lines.append(f"  {k / 1e3:8.3f}  {v:5.1f}  " + "#" * max(0, int(round(v * 2))) + mark)
+    return "\n".join(lines)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -214,11 +246,18 @@ def main(argv=None):
     a.add_argument("--max-burst", type=float, default=8.0, help="longest burst counted, seconds")
     a.add_argument("--top", type=int, default=15)
     a.add_argument("--png", help="also write a bar chart")
+    d = sub.add_parser("detail", help="median spectrum around one channel (station or spur?)")
+    d.add_argument("csv")
+    d.add_argument("mhz", type=float)
+    d.add_argument("--span", type=float, default=250, help="kHz each side")
     args = ap.parse_args(argv)
     if args.cmd == "scan":
         cmd = rtl_power_cmd(args.out, args.hours, args.interval, args.gain, args.device)
         print(" ".join(cmd), flush=True)
         return subprocess.call(cmd)
+    if args.cmd == "detail":
+        print(detail(args.csv, args.mhz, args.span))
+        return 0
     times, power = read_channels(args.csv)
     result = analyze(times, power, args.threshold, args.max_burst)
     print(report(result, times, args.top))

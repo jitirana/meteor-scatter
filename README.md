@@ -61,6 +61,17 @@ Ecos de meteoros de verdade aumentam de madrugada, com pico perto das 6 h; o rel
 por hora dos melhores candidatos. Ecos longos (mais de 8 s) aparecem em separado: costumam ser aviões
 ou propagação troposférica.
 
+A potência de cada canal é a média dos ±75 kHz em volta do centro: uma rádio FM ocupa o canal todo,
+enquanto uma interferência estreita (spur do Pi ou do dongle) levanta só um ou dois bins.
+Para tirar a dúvida num canal, veja o espectro dele:
+
+```bash
+python3 -m meteorscatter.fmhunt detail hunt.csv 92.7
+```
+
+Estação = um morro largo de ~150-200 kHz; spur = uma linha só. Ganho alto demais (com rádios locais
+fortes) cria estações "fantasmas" por intermodulação: compare uma varredura curta com `--gain 30`.
+
 Limitação: o `rtl_power` percorre a faixa em saltos de ~2 MHz, então cada canal só é observado uma fração
 do tempo. Serve para comparar canais; depois de escolher o canal, o registro definitivo será contínuo
 num canal só.
