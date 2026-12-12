@@ -1,0 +1,18 @@
+# meteor-scatter configuration. Copy to config.toml and edit (config.toml is not in git).
+
+[station]
+name = "Cedro-CE"          # also the ID in the RMOB files
+latitude = -6.60           # degrees, south negative
+longitude = -39.06         # degrees, west negative
+elevation_m = 260
+timezone = "America/Fortaleza"
+
+[watch]
+mhz = 0.0                  # the FM channel chosen with fmhunt, e.g. 90.5
+device = "00000100"        # RTL-SDR serial number
+gain = 30.0
+threshold_db = 6.0         # echo = this many dB (or 5 sigma) above the 60 s baseline
+baseline_s = 60.0
+max_meteor_s = 8.0         # longer echoes are logged as "longo" (aircraft, troposphere)
+data_dir = "~/meteor-data"
+source = "FM"

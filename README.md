@@ -83,5 +83,57 @@ Limitação: o `rtl_power` percorre a faixa em saltos de ~2 MHz, então cada can
 do tempo. Serve para comparar canais; depois de escolher o canal, o registro definitivo será contínuo
 num canal só.
 
+## Registro contínuo de meteoros (`fmwatch`)
+Depois que a caça escolher o canal, o `fmwatch` fica escutando **só esse canal**, 24 h por dia:
+
+- o `rtl_sdr` entrega o sinal a 250 kS/s centrado no canal;
+- a cada 0,1 s a potência do canal (percentil 75 dos ±75 kHz, imune aos spurs) é comparada com a linha
+  de base dos últimos 60 s;
+- passou do limiar (6 dB ou 5 desvios, o que for maior): começa um **eco**; até 8 s é **meteoro**,
+  mais que isso é **longo** (avião, troposfera);
+- cada eco vai para o log diário e tem o espectrograma salvo (`.npz`, ~20-60 kB).
+
+Código próprio; as ideias e o formato RMOB seguem os detectores de meteoros por rádio usuais
+(como o MeteorRadio, de rabssm), sem copiar código.
+
+```bash
+cp config.example.toml config.toml        # edite watch.mhz com o canal escolhido
+python3 -m meteorscatter.fmwatch run      # Ctrl+C para parar
+```
+
+Para rodar sempre, também depois de reiniciar:
+
+```bash
+sudo cp systemd/fmwatch.service /etc/systemd/system/ && sudo systemctl daemon-reload
+```
+
+```bash
+sudo systemctl enable --now fmwatch
+```
+
+Dados em `~/meteor-data`:
+
+| arquivo | conteúdo |
+|---|---|
+| `logs/fmwatch_AAAAMMDD.csv` | todos os ecos (UTC): duração, pico em dB, desvio de frequência, tipo |
+| `logs/RAAAAMMDD_Cedro-CE.csv` | só os meteoros, no formato **RMOB** (rede mundial de observadores) |
+| `AAAAMMDD/AAAAMMDD_HHMMSS_d.npz` | espectrograma de cada eco (2 s antes até 1 s depois) |
+
+Ver um eco e o resumo por hora (hora local):
+
+```bash
+python3 -m meteorscatter.fmwatch plot ~/meteor-data/20261214/20261214_063005_2.npz
+```
+
+```bash
+python3 -m meteorscatter.fmwatch report --day 2026-12-14 --png dia.png
+```
+
+Instale o `chrony` para a hora do Pi ficar exata (os registros usam o relógio do sistema):
+
+```bash
+sudo apt install -y chrony
+```
+
 ## Testes
 `python3 -m pytest -q` (não precisa de rádio).
