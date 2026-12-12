@@ -45,6 +45,8 @@ def _rows(path):
                 db = np.array([float(v) for v in rec[6:]])
             except ValueError:
                 continue                    # truncated last line
+            if not np.isfinite(db).any():
+                continue                    # rtl_power wrote nan: the dongle stopped answering
             yield stamp, float(rec[2]), float(rec[4]), db
 
 
@@ -183,8 +185,10 @@ def analyze(times, power, threshold_db=6.0, max_burst_s=8.0):
 
 def report(result, times, top=15):
     """Plain-text report in Portuguese."""
-    lines = [f"Varredura: {times[0]:%Y-%m-%d %H:%M} a {times[-1]:%H:%M} ({len(times)} varreduras)",
-             "",
+    lines = [f"Varredura: {times[0]:%Y-%m-%d %H:%M} a {times[-1]:%H:%M} ({len(times)} varreduras)"]
+    if len(times) < 60:
+        lines.append("ATENÇÃO: poucas varreduras válidas; o dongle pode ter falhado (veja os erros do rtl_power).")
+    lines += ["",
              "  MHz    tipo        ocup.dB  ecos  ecos/h  longos  pico dB",
              "  -----  ----------  -------  ----  ------  ------  -------"]
     for r in result[:top]:

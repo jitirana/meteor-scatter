@@ -83,6 +83,17 @@ def test_truncated_last_line_is_skipped(tmp_path):
     assert len(times) == 20
 
 
+def test_nan_rows_from_a_failing_dongle_are_skipped(tmp_path):
+    p = tmp_path / "scan.csv"
+    write_scan(p, n=20)
+    with open(p, "a") as fh:
+        for k in range(5):
+            fh.write(f"2026-12-13, 02:01:0{k}, 88000000, 89000000, 10000, 100, " + ", ".join(["nan"] * 100) + "\n")
+    times, power = fmhunt.read_channels(p)
+    assert len(times) == 20
+    assert "ATENÇÃO" in fmhunt.report(fmhunt.analyze(times, power), times)
+
+
 def test_single_noise_blip_is_not_a_candidate(tmp_path):
     p = tmp_path / "scan.csv"
     write_scan(p, n=180)
