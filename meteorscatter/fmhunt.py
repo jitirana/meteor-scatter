@@ -63,18 +63,43 @@ def hop_response(path, max_rows=3000):
     return {n: np.nanmedian(np.array(v), axis=0) for n, v in acc.items() if len(v) >= 5}
 
 
+CH_PCT = 75   # percentile of the channel's bins used as its power
+
+
+def _channel_values(bins):
+    """Power of one channel from its bins (dB): the 75th percentile.
+
+    An FM station fills most of the +/-75 kHz and lifts it; narrow spurs from the Pi or the
+    dongles, even several of them, hit only a few bins and leave it at the noise level.
+    """
+    return float(np.percentile(bins, CH_PCT))
+
+
 def read_channels(path):
     """Read an rtl_power CSV and return (times, power) with power[sweep, channel] in dB.
 
     Each bin is first corrected for the hop's own gain (hop median) and for the receiver's
-    shape across the hop (hop_response). Power of a channel in one sweep is then the
-    mean power (linear) of the bins within +/-75 kHz of its centre: an FM station fills the
-    channel, while a narrow spur from the Pi or the dongle raises only one or two bins and
-    barely moves the mean. Channels never covered stay NaN.
+    shape across the hop (hop_response). The channel power in one sweep is then
+    _channel_values() of the bins within +/-75 kHz of its centre (hops of the same sweep
+    are joined first). Channels never covered stay NaN.
     """
     resp = hop_response(path)
-    rows = {}
+    times, out = [], []
+    cur_stamp, cur = None, {}
+
+    def flush():
+        if cur_stamp is None or not cur:
+            return
+        row = np.full(len(CENTERS), np.nan)
+        for ci, parts in cur.items():
+            row[ci] = _channel_values(np.concatenate(parts))
+        times.append(cur_stamp)
+        out.append(row)
+
     for stamp, lo, step, db in _rows(path):
+        if stamp != cur_stamp:
+            flush()
+            cur_stamp, cur = stamp, {}
         freqs = lo + step * np.arange(len(db))
         idx = np.rint((freqs - CH_FIRST) / CH_STEP).astype(int)
         ok = (idx >= 0) & (idx < len(CENTERS))
@@ -83,15 +108,12 @@ def read_channels(path):
         if not ok.any():
             continue
         db = db - np.nanmedian(db) - resp.get(len(db), 0.0)
-        acc = rows.setdefault(stamp, [np.zeros(len(CENTERS)), np.zeros(len(CENTERS))])
-        np.add.at(acc[0], idx[ok], 10 ** (db[ok] / 10))
-        np.add.at(acc[1], idx[ok], 1)
-    times = sorted(rows)
-    power = np.full((len(times), len(CENTERS)), np.nan)
-    for i, t in enumerate(times):
-        lin, n = rows[t]
-        has = n > 0
-        power[i, has] = 10 * np.log10(lin[has] / n[has])
+        for ci in np.unique(idx[ok]):
+            cur.setdefault(int(ci), []).append(db[ok & (idx == ci)])
+    flush()
+    order = np.argsort(times)
+    times = [times[i] for i in order]
+    power = np.array(out)[order] if out else np.empty((0, len(CENTERS)))
     return times, power
 
 

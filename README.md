@@ -61,8 +61,9 @@ Ecos de meteoros de verdade aumentam de madrugada, com pico perto das 6 h; o rel
 por hora dos melhores candidatos. Ecos longos (mais de 8 s) aparecem em separado: costumam ser aviões
 ou propagação troposférica.
 
-A potência de cada canal é a média dos ±75 kHz em volta do centro: uma rádio FM ocupa o canal todo,
-enquanto uma interferência estreita (spur do Pi ou do dongle) levanta só um ou dois bins.
+A potência de cada canal é o percentil 75 dos bins nos ±75 kHz em volta do centro: uma rádio FM ocupa
+a maior parte do canal e levanta esse valor, enquanto interferências estreitas (spurs do Pi, da USB ou do
+outro dongle), mesmo várias, ocupam poucos bins e não levantam.
 Para tirar a dúvida num canal, veja o espectro dele:
 
 ```bash

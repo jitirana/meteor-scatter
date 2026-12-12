@@ -27,6 +27,8 @@ def write_scan(path, n=1200, seed=1, hop_gain=(0,), rolloff=0.0):
                 if k in bursts:
                     db[np.abs(f - 90_500_000) <= 20_000] += 15      # meteor ping
                 db[np.abs(f - 93_300_000) <= 4_000] += 10           # narrow spur (one bin)
+                for sp in (94_060_000, 94_100_000, 94_130_000):     # a comb of strong spurs
+                    db[np.abs(f - sp) <= 4_000] += 15
                 if 600 <= k < 640:
                     db[np.abs(f - 88_300_000) <= 20_000] += 12      # 40 s aircraft/tropo lift
                 cells = ", ".join(f"{v:.2f}" for v in db)
@@ -94,6 +96,7 @@ def test_narrow_spur_is_not_a_station(tmp_path):
     write_scan(p, n=120)
     res = by_mhz(fmhunt.analyze(*fmhunt.read_channels(p)))
     assert res[93.3]["kind"] == "vazio" and res[93.3]["occupancy_db"] < 3
+    assert res[94.1]["kind"] == "vazio" and res[94.1]["occupancy_db"] < 3   # comb of 3 spurs
 
 
 def test_detail_shows_wide_station_and_narrow_spur(tmp_path):
