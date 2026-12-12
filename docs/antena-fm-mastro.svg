@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1060" width="1400" height="1060" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<title>Dipolo FM no mastro</title>
+<rect width="1400" height="1060" fill="#ffffff"/>
+<text x="700.0" y="40" font-size="21" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Dipolo FM: tubo de ¾" (25 mm) da antena no mastro de PVC de 2" (60 mm)</text>
+<text x="700.0" y="64" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Tudo em PVC soldável marrom. O tê fica no centro do dipolo; a caixinha com a ligação do cabo fica em cima do tê; o RG-6 desce pelo mastro.</text>
+<rect x="30" y="85" width="800" height="960" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Vista de frente</text>
+<text x="50" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fora de escala na vertical; medidas da antena em escala</text>
+<rect x="190.0" y="322" width="218.0" height="16" rx="2" fill="#e6e9ed" stroke="#9aa3ad" stroke-width="1.5"/>
+<rect x="452" y="322" width="218.0" height="16" rx="2" fill="#e6e9ed" stroke="#9aa3ad" stroke-width="1.5"/>
+<rect x="184.0" y="320" width="8" height="20" rx="2" fill="#d4d9de" stroke="#9aa3ad" stroke-width="1.5"/>
+<rect x="668.0" y="320" width="8" height="20" rx="2" fill="#d4d9de" stroke="#9aa3ad" stroke-width="1.5"/>
+<rect x="404" y="318" width="52" height="24" rx="4" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="417" y="342" width="26" height="28" rx="3" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<path d="M416 370 L444 370 L454 410 L406 410 Z" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="406" y="410" width="48" height="14" rx="2" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="410" y="424" width="40" height="576" rx="2" fill="#e6e9ed" stroke="#9aa3ad" stroke-width="1.5"/>
+<rect x="400" y="270" width="60" height="44" rx="5" fill="#ffffff" stroke="#222" stroke-width="2"/>
+<circle cx="418" cy="292" r="4" fill="#222"/><circle cx="442" cy="292" r="4" fill="#222"/>
+<rect x="409" y="301" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="445" y="301" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<path d="M418 292 H396 V320 H192.0" stroke="#d62728" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M442 292 H464 V320 H668.0" stroke="#d62728" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="325.68" y="313" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="528.32" y="313" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="258.36" y="313" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="595.64" y="313" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="199.0" y="313" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="655.0" y="313" width="6" height="26" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<path d="M460 302 H464 V480" stroke="#111" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="466" cy="495" rx="30" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="466" cy="505" rx="30" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="466" cy="515" rx="30" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="466" cy="525" rx="30" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="466" cy="535" rx="30" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<ellipse cx="466" cy="545" rx="30" ry="9" fill="none" stroke="#111" stroke-width="5"/>
+<path d="M464 550 V990" stroke="#111" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="423" y="587" width="26" height="6" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="423" y="677" width="26" height="6" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="423" y="767" width="26" height="6" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="423" y="857" width="26" height="6" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="423" y="947" width="26" height="6" rx="1" fill="#111" stroke="#111" stroke-width="1.5"/>
+<rect x="360" y="700" width="140" height="16" rx="3" fill="#c9b38a" stroke="#8a6d1a" stroke-width="1.5"/>
+<text x="354" y="712" font-size="12" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">abraçadeira / suporte na parede</text>
+<rect x="360" y="900" width="140" height="16" rx="3" fill="#c9b38a" stroke="#8a6d1a" stroke-width="1.5"/>
+<text x="354" y="912" font-size="12" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2º ponto de fixação</text>
+<path d="M188.0 210 H672.0" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M188.0 204 V216 M672.0 204 V216 M430 204 V216" stroke="#1f5fa8" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310.0" y="203" font-size="12.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">80 cm</text>
+<text x="550.0" y="203" font-size="12.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">80 cm</text>
+<path d="M396 370 H192.0" stroke="#d62728" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="294.0" y="386" font-size="12" text-anchor="middle" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">fio 72 cm</text>
+<path d="M464 370 H668.0" stroke="#d62728" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="566.0" y="386" font-size="12" text-anchor="middle" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">fio 72 cm</text>
+<path d="M192.0 340 L70 420" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="192.0" cy="340" r="3" fill="#55606e"/>
+<text x="74" y="416" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">tampão 25 mm</text>
+<text x="74" y="432" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">nas duas pontas</text>
+<path d="M404 330 L290 460" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="404" cy="330" r="3" fill="#55606e"/>
+<text x="286" y="456" font-size="12.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">tê soldável 25 mm</text>
+<text x="286" y="472" font-size="11.5" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">o tubo da antena atravessa</text>
+<path d="M412 390 L290 515" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="412" cy="390" r="3" fill="#55606e"/>
+<text x="286" y="511" font-size="12.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">bucha de redução</text>
+<text x="286" y="527" font-size="11.5" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">60 × 25 mm (ou 60×50 + 50×25)</text>
+<path d="M410 660 L290 630" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="410" cy="660" r="3" fill="#55606e"/>
+<text x="286" y="626" font-size="12.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">mastro PVC 2" (60 mm)</text>
+<text x="286" y="642" font-size="11.5" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">até ~4 m acima da 1ª fixação</text>
+<path d="M494 515 L554 515" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="494" cy="515" r="3" fill="#55606e"/>
+<text x="558" y="511" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">choke: 6 voltas do RG-6</text>
+<text x="558" y="527" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ø ~10 cm, presas com abraçadeira</text>
+<path d="M464 730 L554 730" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="464" cy="730" r="3" fill="#55606e"/>
+<text x="558" y="726" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">RG-6 preso ao mastro</text>
+<text x="558" y="742" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">abraçadeira preta a cada ~1 m</text>
+<path d="M460 280 L550 240" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="460" cy="280" r="3" fill="#55606e"/>
+<text x="554" y="236" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">caixinha de passagem</text>
+<text x="554" y="252" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">malha num braço, vivo no outro</text>
+<rect x="850" y="85" width="520" height="470" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="870" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. As peças do centro, separadas</text>
+<rect x="970" y="185" width="60" height="40" rx="5" fill="#ffffff" stroke="#222" stroke-width="2"/>
+<rect x="974" y="270" width="52" height="24" rx="4" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="987" y="294" width="26" height="18" rx="3" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="930" y="276" width="40" height="12" rx="2" fill="#e6e9ed" stroke="#9aa3ad" stroke-width="1.5"/>
+<rect x="1030" y="276" width="40" height="12" rx="2" fill="#e6e9ed" stroke="#9aa3ad" stroke-width="1.5"/>
+<path d="M986 350 L1014 350 L1024 385 L976 385 Z" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="976" y="385" width="48" height="12" rx="2" fill="#d4d9de" stroke="#7f8c99" stroke-width="1.5"/>
+<rect x="980" y="435" width="40" height="100" rx="2" fill="#e6e9ed" stroke="#9aa3ad" stroke-width="1.5"/>
+<path d="M1000 225 V245" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="1090" y="223" font-size="13" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">caixinha de passagem</text>
+<text x="1090" y="240" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">~5 × 5 cm, presa no tê com 2 abraçadeiras</text>
+<path d="M1000 285 V325" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="1090" y="303" font-size="13" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">tê soldável 25 mm (¾")</text>
+<text x="1090" y="320" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">os dois tubos de 80 cm entram nas laterais</text>
+<path d="M1000 375 V415" stroke="#55606e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="1090" y="393" font-size="13" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">bucha de redução soldável</text>
+<text x="1090" y="410" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">60 × 25 mm; se não achar: 60×50 + 50×25</text>
+<text x="1090" y="493" font-size="13" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">mastro PVC soldável 60 mm (2")</text>
+<text x="1090" y="510" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">ou cano galvanizado de 1"</text>
+<text x="1000" y="550" font-size="1" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<rect x="850" y="575" width="520" height="470" rx="8" fill="#eef7ee" stroke="#9cc5a6" stroke-width="1.5"/>
+<text x="870" y="603" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">3. Material e dicas</text>
+<text x="870" y="630" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Material (PVC soldável marrom):</text>
+<text x="870" y="653" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">tubo 25 mm: 1,6 m (dois pedaços de 80 cm)</text>
+<text x="870" y="676" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">tê 25 mm, 2 tampões 25 mm, bucha de redução 60×25</text>
+<text x="870" y="699" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">mastro 60 mm no comprimento que precisar</text>
+<text x="870" y="722" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">caixinha de passagem pequena + 2 bornes de sindal</text>
+<text x="870" y="745" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">abraçadeiras de nylon PRETAS, cola de PVC, silicone</text>
+<text x="870" y="768" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="870" y="791" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Dicas:</text>
+<text x="870" y="814" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Cole a bucha no mastro e o tê na bucha. Os tubos</text>
+<text x="870" y="837" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">da antena podem só encaixar no tê (fácil de tirar).</text>
+<text x="870" y="860" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Antes de subir, gire o mastro até o fio ficar</text>
+<text x="870" y="883" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Leste-Oeste; depois aperte as fixações.</text>
+<text x="870" y="906" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Furo pequeno no fundo da caixinha para a água sair;</text>
+<text x="870" y="929" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">vede com silicone os furos por onde passam os fios.</text>
+<text x="870" y="952" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">O fio corre por cima do tubo; os 72 cm contam</text>
+<text x="870" y="975" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">da saída da caixinha até a ponta.</text>
+<text x="870" y="998" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Mastro preso em 2 pontos (ou estaiado com corda).</text>
+</svg>
