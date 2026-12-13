@@ -1,0 +1,14 @@
+[Unit]
+Description=meteor-scatter: watch one FM channel for meteor echoes
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/meteor-scatter
+ExecStart=/usr/bin/python3 -u -m meteorscatter.fmwatch run
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
