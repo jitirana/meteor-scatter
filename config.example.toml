@@ -16,3 +16,5 @@ baseline_s = 60.0
 max_meteor_s = 8.0         # longer echoes are logged as "longo" (aircraft, troposphere)
 data_dir = "~/meteor-data"
 source = "FM"
+save_iq = true             # keep the raw IQ of each meteor (~1-2 MB each) for "fmwatch audio"
+iq_days = 14               # delete IQ files older than this (0 = never); spectrograms stay
