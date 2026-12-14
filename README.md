@@ -158,6 +158,10 @@ Fica no segmento de beacons (50,060-50,080 MHz), fora das frequências de QSO em
 
 ![Beacon 6 m](docs/beacon-6m.png)
 
+Ligações pino a pino (Nano, Si5351, DS3231, atenuador, módulo, alimentação):
+
+![Ligações do beacon](docs/beacon-wiring.png)
+
 - **Firmware:** `beacon/PU7NOW_Beacon/PU7NOW_Beacon.ino` (Arduino IDE; usa só `Wire` e `SoftwareSerial`,
   driver próprio do Si5351). Configuração no topo do sketch: frequência, `XTAL_HZ` (calibração),
   velocidade, janela de horário (local) e pinos.
@@ -185,7 +189,7 @@ Fica no segmento de beacons (50,060-50,080 MHz), fora das frequências de QSO em
 - **Receptor:** precisa ficar longe do beacon (500-1500 km). Teste do firmware: `sh beacon/tests/run.sh`
   (também roda dentro do `pytest`).
 
-Desenho: `python3 docs/beacon_6m.py docs/beacon-6m.svg`.
+Desenhos: `python3 docs/beacon_6m.py docs/beacon-6m.svg` e `python3 docs/beacon_wiring.py docs/beacon-wiring.svg`.
 
 ## Testes
 `python3 -m pytest -q` (não precisa de rádio).
