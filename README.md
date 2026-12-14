@@ -164,16 +164,22 @@ Fica no segmento de beacons (50,060-50,080 MHz), fora das frequências de QSO em
 - **Ciclo** (alinhado ao UTC, a cada 2 min): 0,5 s sem portadora, `VVV DE PU7NOW/B HI03LJ` a 12 WPM
   (~25 s), 0,5 s sem portadora, depois **portadora contínua** até o próximo ciclo (~78 % do tempo).
   É a portadora que o receptor distante mede; o meteoro a reflete por 0,1 a alguns segundos.
-- **Horário:** 00-08 h local por padrão (o pico dos meteoros é de madrugada). Sem hora do GPS não
-  transmite; se o GPS cair, segue o relógio por 1 h e depois para.
+- **Relógio (`TIME_SOURCE` no topo do sketch):**
+  - `TIME_RTC` (padrão): módulo **DS3231** na mesma I2C do Si5351 (VCC 5 V, GND, SDA → A4, SCL → A5).
+    Acerte uma vez pelo monitor serial (115200, "Nova linha"): `T 03:15:00` = hora **UTC** (local + 3).
+    A bateria de botão guarda a hora; se o relógio parar ou sumir, o beacon não transmite.
+  - `TIME_GPS`: GPS NEO-6M (TX do GPS → D4); se o GPS cair, segue o relógio por 1 h e depois para.
+  - `TIME_NONE`: sem relógio; transmite sempre que estiver ligado (limite o horário com um timer
+    de tomada na fonte).
+- **Horário:** 00-08 h local por padrão (o pico dos meteoros é de madrugada), com `TIME_RTC` ou `TIME_GPS`.
+- **Arduino:** Nano ou Uno, mesmo sketch e mesmos pinos.
 - **Saídas do Nano:** D6 `KEY` (chaveamento suave da alimentação do módulo de 2 W: sem cliques) e
   D7 `PTT` (amplificador linear: liga 50 ms antes da RF e solta 50 ms depois).
 - **Fase 2a:** Si5351 → atenuador 10 dB → módulo de 2 W → filtro passa-baixa 6 m → antena.
   **Fase 2b:** + amplificador linear de 6 m comprado (PTT pelo D7), rodando bem abaixo do máximo
   (portadora contínua aquece).
-- **Teste em bancada:** `REQUIRE_GPS 0` e `WINDOW_START_H == WINDOW_END_H` (24 h) numa carga fantasma
-  de 50 Ω; meça a frequência e calibre `XTAL_HZ_novo = XTAL_HZ × (medida / TX_HZ)`.
-  Nunca deixe `REQUIRE_GPS 0` no ar.
+- **Teste em bancada:** `TIME_NONE` (transmite assim que liga) numa carga fantasma de 50 Ω; meça a
+  frequência e calibre `XTAL_HZ_novo = XTAL_HZ × (medida / TX_HZ)`.
 - **Cuidado com o próprio receptor FM:** a 2ª harmônica (100,13 MHz) cai na faixa FM; o filtro é
   obrigatório e o canal do `fmwatch` deve ficar longe de 100,1 MHz.
 - **Receptor:** precisa ficar longe do beacon (500-1500 km). Teste do firmware: `sh beacon/tests/run.sh`

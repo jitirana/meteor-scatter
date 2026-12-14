@@ -2,14 +2,15 @@
 <title>Beacon 6 m PU7NOW/B</title>
 <rect width="1400" height="1180" fill="#ffffff"/>
 <text x="700.0" y="40" font-size="21" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Beacon 6 m PU7NOW/B — 50,067 MHz (depois 50,069) — CW, até 100 W na saída</text>
-<text x="700.0" y="64" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Nano + GPS dão a hora e a identificação; o Si5351 gera a portadora; o chaveamento suave evita cliques; o filtro tira as harmônicas (a 2ª cai em 100 MHz, no FM).</text>
+<text x="700.0" y="64" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Nano + relógio DS3231 dão a hora e a identificação; o Si5351 gera a portadora; o chaveamento suave evita cliques; o filtro tira as harmônicas (a 2ª cai em 100 MHz, no FM).</text>
 <rect x="30" y="85" width="1340" height="300" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="50" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Cadeia do transmissor</text>
 <text x="50" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fase 2a: até o módulo de 2 W (sem linear)   ·   fase 2b: com amplificador linear comprado (PTT)</text>
 <rect x="50" y="160" width="150" height="82" rx="6" fill="#f4f6f8" stroke="#55606e" stroke-width="1.8"/>
-<text x="125.0" y="182" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">GPS NEO-6M</text>
-<text x="125.0" y="201" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">só a hora (RMC)</text>
-<text x="125.0" y="217" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">TX GPS → D4</text>
+<text x="125.0" y="182" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Relógio DS3231</text>
+<text x="125.0" y="201" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">I2C: A4/A5 (0x68)</text>
+<text x="125.0" y="217" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">ou GPS, ou nenhum</text>
+<text x="125.0" y="233" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">(TIME_SOURCE)</text>
 <rect x="250" y="160" width="160" height="82" rx="6" fill="#f4f6f8" stroke="#55606e" stroke-width="1.8"/>
 <text x="330.0" y="182" font-size="13.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Arduino Nano</text>
 <text x="330.0" y="201" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">ID + horário</text>
@@ -163,9 +164,9 @@
 <text x="50" y="958" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">4. Montagem e cuidados</text>
 <text x="50" y="980" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Licença PU7NOW (classe C, beacon): 6 m, CW, até 100 W na saída do TX. Segmento de beacons 50,060–50,080 MHz.</text>
 <text x="50" y="1003" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ID automática a cada 2 min (UTC): "VVV DE PU7NOW/B HI03LJ" a 12 WPM (~25 s), depois portadora contínua.</text>
-<text x="50" y="1026" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Horário: 00–08 h local por padrão (WINDOW_START_H / WINDOW_END_H no sketch). Sem hora do GPS não transmite.</text>
+<text x="50" y="1026" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Horário: 00–08 h local por padrão (WINDOW_START_H / WINDOW_END_H no sketch). Sem hora válida não transmite.</text>
 <text x="50" y="1049" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Si5351 em CLK0_DRIVE 0 (2 mA) + atenuador de 10 dB: a entrada do módulo fica abaixo de 0 dBm. Suba o drive só medindo.</text>
-<text x="50" y="1072" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Teste primeiro numa carga fantasma de 50 Ω (com REQUIRE_GPS 0 no banco). Meça a frequência e calibre XTAL_HZ.</text>
+<text x="50" y="1072" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Teste primeiro numa carga fantasma de 50 Ω (TIME_NONE transmite assim que liga). Meça a frequência e calibre XTAL_HZ.</text>
 <text x="50" y="1095" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• O beacon e o receptor de FM (fmwatch) na mesma casa: escolha um canal FM longe de 100,13 MHz e afaste as antenas.</text>
 <text x="50" y="1118" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Linear comprado: rode bem abaixo do máximo (portadora contínua aquece); ventilação; fonte de 13,8 V com folga.</text>
 </svg>
