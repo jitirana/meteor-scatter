@@ -118,6 +118,8 @@ Dados em `~/meteor-data`:
 | `logs/fmwatch_AAAAMMDD.csv` | todos os ecos (UTC): duração, pico em dB, desvio de frequência, tipo |
 | `logs/RAAAAMMDD_Cedro-CE.csv` | só os meteoros, no formato **RMOB** (rede mundial de observadores) |
 | `AAAAMMDD/AAAAMMDD_HHMMSS_d.npz` | espectrograma de cada eco (2 s antes até 1 s depois) |
+| `AAAAMMDD/AAAAMMDD_HHMMSS_d_iq.npz` | IQ bruto de cada meteoro (0,5 s antes até 1 s depois, ~1–2 MB), para ouvir a estação; apagado após `iq_days` (14 dias) |
+| `logs/cobertura_AAAAMMDD.csv` | segundos realmente observados em cada hora (UTC), para o mapa mensal separar "zero meteoros" de "Pi desligado" |
 
 Ver um eco e o resumo por hora (hora local):
 
@@ -127,6 +129,19 @@ python3 -m meteorscatter.fmwatch plot ~/meteor-data/20261214/20261214_063005_2.n
 
 ```bash
 python3 -m meteorscatter.fmwatch report --day 2026-12-14 --png dia.png
+```
+
+Ouvir a estação que refletiu no meteoro (demodula o FM do IQ gravado e gera um WAV, 25 kHz mono).
+Uma vinheta ou a voz do locutor dizem qual estação — e de qual cidade — o meteoro iluminou:
+
+```bash
+python3 -m meteorscatter.fmwatch audio ~/meteor-data/20261214/20261214_063005_2.npz
+```
+
+Mapa mensal (dias × horas, o "colorgramme" do RMOB); horas sem observação ficam em cinza hachurado:
+
+```bash
+python3 -m meteorscatter.fmwatch month 2026-12 --png dezembro.png
 ```
 
 Instale o `chrony` para a hora do Pi ficar exata (os registros usam o relógio do sistema):

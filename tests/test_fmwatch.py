@@ -64,7 +64,7 @@ def test_recorder_logs_and_tools(tmp_path):
     cfg["watch"]["data_dir"] = str(tmp_path / "data")
     rec = fmwatch.Recorder(cfg)
     echoes = detect(synthetic())
-    paths = [rec.save(e, 90.5) for e in echoes]
+    paths = [rec.save(e, 90.5, RATE) for e in echoes]
     logs = tmp_path / "data" / "logs"
     rows = fmwatch.read_logs(tmp_path / "data")
     assert [r["tipo"] for r in rows] == ["meteoro"] * 3 + ["longo"]
@@ -99,3 +99,81 @@ def test_example_config_matches_defaults():
     cfg = fmwatch.load_config(Path(__file__).resolve().parent.parent / "config.example.toml")
     for sec, vals in fmwatch.DEFAULTS.items():
         assert set(vals) <= set(cfg[sec])
+
+
+def fm_station_echo(seconds=40, at=25.0, dur=1.0, tone=1_000, seed=5):
+    """Noise + an FM 'station' (1 kHz tone, 5 kHz deviation) heard only during a meteor."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    x = 0.05 * (rng.normal(size=n) + 1j * rng.normal(size=n))
+    a, b = int(at * RATE), int((at + dur) * RATE)
+    phase = 5_000 / tone * np.sin(2 * np.pi * tone * t[a:b])
+    x[a:b] += 0.5 * np.exp(1j * phase)
+    return x.astype(np.complex64)
+
+
+def test_echo_iq_gives_audio_of_the_station(tmp_path):
+    import wave
+    echoes = detect(fm_station_echo())
+    assert len(echoes) == 1
+    e = echoes[0]
+    assert e.iq is not None and abs(len(e.iq) / RATE - (0.5 + 1.0 + 1.0)) < 0.3
+    cfg = fmwatch.load_config(tmp_path / "none.toml")
+    cfg["watch"]["data_dir"] = str(tmp_path / "data")
+    npz = fmwatch.Recorder(cfg).save(e, 90.5, RATE)
+    iqf = fmwatch.iq_name(npz)
+    assert np.load(iqf)["iq"].dtype == np.int8 and "iq" not in np.load(npz)
+    wav = fmwatch.audio(npz)
+    assert wav == iqf.replace("_iq.npz", ".wav")
+    with wave.open(wav) as w:
+        rate = w.getframerate()
+        y = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float)
+    start = (e.start - e.iq_t0).total_seconds()
+    seg = y[int((start + 0.2) * rate): int((start + 0.8) * rate)]
+    f = np.fft.rfftfreq(len(seg), 1 / rate)
+    peak = f[np.argmax(np.abs(np.fft.rfft(seg * np.hanning(len(seg)))))]
+    assert abs(peak - 1_000) < 20, peak
+
+
+def test_no_iq_when_disabled(tmp_path):
+    det = fmwatch.Detector(RATE, baseline_s=20, half_bw=7_500, keep_iq=False)
+    x, echoes = fm_station_echo(), []
+    for i in range(0, len(x), RATE // 10):
+        echoes += det.feed(x[i:i + RATE // 10], T0 + dt.timedelta(seconds=i / RATE))
+    assert len(echoes) == 1 and echoes[0].iq is None
+
+
+def test_monthly_map_with_coverage(tmp_path):
+    cfg = fmwatch.load_config(tmp_path / "none.toml")
+    cfg["watch"]["data_dir"] = str(tmp_path / "data")
+    rec = fmwatch.Recorder(cfg)
+    for e in detect(synthetic()):
+        rec.save(e, 90.5, RATE)
+    for h in (5, 6, 7):                                      # watched 02-04 h local on the 14th
+        rec.coverage(dt.datetime(2026, 12, 14, h, tzinfo=dt.timezone.utc), 3600)
+    rec.coverage(dt.datetime(2026, 12, 14, 8, tzinfo=dt.timezone.utc), 600)   # 05 h: too little
+    grid = fmwatch.monthly(tmp_path / "data", "2026-12", "America/Fortaleza")
+    assert grid.shape == (31, 24)
+    assert grid[13, 3] == 3 and grid[13, 2] == 0 and grid[13, 4] == 0
+    assert np.isnan(grid[13, 5]) and np.isnan(grid[0, 0])
+    text = fmwatch.month_report(tmp_path / "data", "2026-12", "America/Fortaleza", tmp_path / "m.png")
+    assert "dez/2026" in text and "Total no mês: 3 meteoros" in text
+    assert " 14 " in text and " 01 " not in text            # days never watched are left out
+    assert (tmp_path / "m.png").exists()
+    empty = fmwatch.monthly(tmp_path / "data", "2027-02", "America/Fortaleza")
+    assert empty.shape == (28, 24)
+
+
+def test_iq_only_for_meteors_and_pruned(tmp_path):
+    import os
+    cfg = fmwatch.load_config(tmp_path / "none.toml")
+    cfg["watch"]["data_dir"] = str(tmp_path / "data")
+    rec = fmwatch.Recorder(cfg)
+    paths = [rec.save(e, 90.5, RATE) for e in detect(synthetic())]
+    iq = sorted((tmp_path / "data").glob("*/*_iq.npz"))
+    assert len(iq) == 3                                       # the long echo keeps no IQ
+    old = (dt.datetime.now() - dt.timedelta(days=20)).timestamp()
+    os.utime(iq[0], (old, old))
+    assert rec.prune_iq() == 1 and len(list((tmp_path / "data").glob("*/*_iq.npz"))) == 2
+    assert all(p.exists() for p in paths)                     # spectrograms are never deleted
