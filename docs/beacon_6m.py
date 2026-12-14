@@ -111,14 +111,14 @@ def inductor_h(x, y, length, label, sub=""):
 
 
 text(W / 2, 40, "Beacon 6 m PU7NOW/B — 50,067 MHz (depois 50,069) — CW, até 100 W na saída", 21, "middle", True)
-text(W / 2, 64, "Nano + GPS dão a hora e a identificação; o Si5351 gera a portadora; o chaveamento suave evita "
+text(W / 2, 64, "Nano + relógio DS3231 dão a hora e a identificação; o Si5351 gera a portadora; o chaveamento suave evita "
      "cliques; o filtro tira as harmônicas (a 2ª cai em 100 MHz, no FM).", 13, "middle", False, GREY)
 
 # ===================== 1. chain =====================
 panel(30, 85, 1340, 300, "1. Cadeia do transmissor", "fase 2a: até o módulo de 2 W (sem linear)   ·   "
       "fase 2b: com amplificador linear comprado (PTT)")
 y0 = 160
-box(50, y0, 150, 82, "GPS NEO-6M", ["só a hora (RMC)", "TX GPS → D4"], "#f4f6f8", GREY)
+box(50, y0, 150, 82, "Relógio DS3231", ["I2C: A4/A5 (0x68)", "ou GPS, ou nenhum", "(TIME_SOURCE)"], "#f4f6f8", GREY)
 box(250, y0, 160, 82, "Arduino Nano", ["ID + horário", "D6 KEY · D7 PTT", "A4/A5 → Si5351"], "#f4f6f8", GREY)
 box(460, y0, 140, 82, "Si5351", ["CLK0 50,067 MHz", "onda quadrada"])
 box(645, y0, 120, 82, "Atenuador", ["10 dB (π)", "100/68/100 Ω"])
@@ -249,9 +249,9 @@ panel(30, 930, 1340, 225, "4. Montagem e cuidados", fill="#eef7ee", stroke="#9cc
 tips = [
     "Licença PU7NOW (classe C, beacon): 6 m, CW, até 100 W na saída do TX. Segmento de beacons 50,060–50,080 MHz.",
     "ID automática a cada 2 min (UTC): \"VVV DE PU7NOW/B HI03LJ\" a 12 WPM (~25 s), depois portadora contínua.",
-    "Horário: 00–08 h local por padrão (WINDOW_START_H / WINDOW_END_H no sketch). Sem hora do GPS não transmite.",
+    "Horário: 00–08 h local por padrão (WINDOW_START_H / WINDOW_END_H no sketch). Sem hora válida não transmite.",
     "Si5351 em CLK0_DRIVE 0 (2 mA) + atenuador de 10 dB: a entrada do módulo fica abaixo de 0 dBm. Suba o drive só medindo.",
-    "Teste primeiro numa carga fantasma de 50 Ω (com REQUIRE_GPS 0 no banco). Meça a frequência e calibre XTAL_HZ.",
+    "Teste primeiro numa carga fantasma de 50 Ω (TIME_NONE transmite assim que liga). Meça a frequência e calibre XTAL_HZ.",
     "O beacon e o receptor de FM (fmwatch) na mesma casa: escolha um canal FM longe de 100,13 MHz e afaste as antenas.",
     "Linear comprado: rode bem abaixo do máximo (portadora contínua aquece); ventilação; fonte de 13,8 V com folga.",
 ]

@@ -15,4 +15,4 @@ FM broadcast stations. Phase 2: the user's own CW beacon (they hold a class C li
 - Any transmitter design must stay inside the frequency, power and mode of the user's beacon licence.
 - Beacon sketch (`beacon/PU7NOW_Beacon/PU7NOW_Beacon.ino`, Arduino Nano): no `String`, no dynamic memory, texts in
   `F("...")`; serial messages in Portuguese. Host test `sh beacon/tests/run.sh` (runs inside pytest when g++ exists).
-  No RF and PTT off outside the window or without GPS time; keying only through the soft-keying KEY pin.
+  No RF and PTT off outside the window or without a known time (TIME_RTC/TIME_GPS); keying only through the soft-keying KEY pin.

@@ -1,14 +1,18 @@
 // =====================================================
 // PU7NOW/B - 6 m CW beacon for meteor scatter (meteor-scatter phase 2)
-// v0.1.0
-// Arduino Nano + Si5351 (CLK0) + GPS NEO-6M (time only)
+// v0.2.0
+// Arduino Nano (or Uno) + Si5351 (CLK0) + time source (TIME_SOURCE):
+//   TIME_RTC  DS3231 module on the same I2C bus (set it once from the serial
+//             monitor: "T 03:15:00" = UTC time), daily window enforced
+//   TIME_GPS  GPS NEO-6M (NMEA RMC), daily window enforced
+//   TIME_NONE no clock: transmits whenever powered (use a socket timer)
 //
 // Each ID_PERIOD_S (aligned to UTC): ID_GAP_MS key up, the ID in CW
 // ("VVV DE PU7NOW/B HI03LJ"), ID_GAP_MS key up, then a steady carrier until
 // the next period. A meteor reflects the carrier for 0.1-few seconds; the
 // steady carrier is what the distant receiver measures.
-// It transmits only inside the daily window (local hours) and only with a
-// known time (GPS fix, then GPS_HOLDOVER_MS without one).
+// With a clock it transmits only inside the daily window (local hours) and
+// only with a known time; without one (TIME_NONE) it transmits while powered.
 //
 // Outputs:
 //   KEY_PIN  HIGH = key down. Drives the soft-keying stage (RC-shaped supply
@@ -55,10 +59,15 @@
 #define WINDOW_START_H  0
 #define WINDOW_END_H    8
 
-// Time source. REQUIRE_GPS 0 = bench test without GPS (the clock starts at
-// 00:00:00 UTC at power-on); never leave 0 on the air.
-#define REQUIRE_GPS     1
+// Time source
+#define TIME_NONE       0
+#define TIME_RTC        1
+#define TIME_GPS        2
+#ifndef TIME_SOURCE
+#define TIME_SOURCE     TIME_RTC
+#endif
 #define GPS_HOLDOVER_MS (60UL * 60UL * 1000UL)   // keep the schedule this long without GPS
+#define RTC_FAIL_MS     10000UL                  // stop after the DS3231 is unreadable this long
 
 // Amplifier sequencing
 #define PTT_LEAD_MS     50UL
@@ -75,9 +84,10 @@
 #define KEY_PIN         6
 #define PTT_PIN         7
 #define LED_PIN         13
-// Si5351: SDA = A4, SCL = A5, address 0x60
+// Si5351 and DS3231: SDA = A4, SCL = A5 (Nano and Uno), addresses 0x60 and 0x68
 
 #define SI5351_ADDR     0x60
+#define DS3231_ADDR     0x68
 #define DAY_MS          86400000UL
 #define DIT_MS          (1200UL / WPM)
 
@@ -86,6 +96,8 @@ static_assert(CLK0_DRIVE >= 0 && CLK0_DRIVE <= 3, "CLK0_DRIVE must be 0..3");
 static_assert(TX_HZ >= 50000000UL && TX_HZ <= 50100000UL,
               "TX_HZ outside the 6 m CW/beacon segment 50.000-50.100 MHz");
 static_assert(DAY_MS % (ID_PERIOD_S * 1000UL) == 0, "ID_PERIOD_S must divide the day");
+static_assert(TIME_SOURCE == TIME_NONE || TIME_SOURCE == TIME_RTC || TIME_SOURCE == TIME_GPS,
+              "TIME_SOURCE must be TIME_NONE, TIME_RTC or TIME_GPS");
 
 // =====================================================
 // MORSE
@@ -159,7 +171,7 @@ bool keyDownAt(uint32_t msInPeriod) {
 // =====================================================
 
 bool inWindow(uint32_t utcSeconds) {
-  if (WINDOW_START_H == WINDOW_END_H) return true;
+  if (TIME_SOURCE == TIME_NONE || WINDOW_START_H == WINDOW_END_H) return true;
   int8_t h = (int8_t)(((int32_t)(utcSeconds / 3600UL) + 24 + UTC_OFFSET_H) % 24);
   if (WINDOW_START_H < WINDOW_END_H) return h >= WINDOW_START_H && h < WINDOW_END_H;
   return h >= WINDOW_START_H || h < WINDOW_END_H;
@@ -318,21 +330,147 @@ void readGPS() {
   }
 }
 
+// =====================================================
+// DS3231 (time of day only, 24 h mode, UTC)
+// =====================================================
+
+uint8_t bcd2bin(uint8_t v) { return (v >> 4) * 10 + (v & 0x0F); }
+uint8_t bin2bcd(uint8_t v) { return ((v / 10) << 4) | (v % 10); }
+
+bool rtcValid = false;            // the DS3231 answered and its clock is set
+uint32_t rtcAnchorSec = 0;        // RTC second seen at rtcAnchorMs (start of that second)
+uint32_t rtcAnchorMs = 0;
+bool rtcAnchored = false;
+uint32_t rtcLastSec = 0xFFFFFFFFUL;
+uint32_t rtcLastOkMs = 0;
+uint32_t rtcLastPollMs = 0;
+
+// Seconds of the day from the DS3231; false if it does not answer or lost power
+// (oscillator-stop flag set: the time is meaningless until set again).
+bool rtcRead(uint32_t &seconds) {
+  Wire.beginTransmission(DS3231_ADDR);
+  Wire.write(0x0F);
+  if (Wire.endTransmission() != 0) return false;
+  if (Wire.requestFrom((uint8_t)DS3231_ADDR, (uint8_t)1) != 1) return false;
+  if (Wire.read() & 0x80) return false;            // OSF
+  Wire.beginTransmission(DS3231_ADDR);
+  Wire.write(0x00);
+  if (Wire.endTransmission() != 0) return false;
+  if (Wire.requestFrom((uint8_t)DS3231_ADDR, (uint8_t)3) != 3) return false;
+  uint8_t sec = bcd2bin(Wire.read() & 0x7F);
+  uint8_t min = bcd2bin(Wire.read() & 0x7F);
+  uint8_t hr = Wire.read();
+  uint8_t hour;
+  if (hr & 0x40) {                                  // 12 h mode (set by another program)
+    hour = bcd2bin(hr & 0x1F) % 12;
+    if (hr & 0x20) hour += 12;
+  } else {
+    hour = bcd2bin(hr & 0x3F);
+  }
+  if (sec > 59 || min > 59 || hour > 23) return false;
+  seconds = (uint32_t)hour * 3600UL + (uint32_t)min * 60UL + sec;
+  return true;
+}
+
+bool rtcSet(uint32_t seconds) {
+  Wire.beginTransmission(DS3231_ADDR);
+  Wire.write(0x00);
+  Wire.write(bin2bcd(seconds % 60UL));
+  Wire.write(bin2bcd((seconds / 60UL) % 60UL));
+  Wire.write(bin2bcd(seconds / 3600UL));            // 24 h mode
+  if (Wire.endTransmission() != 0) return false;
+  Wire.beginTransmission(DS3231_ADDR);
+  Wire.write(0x0F);
+  Wire.write(0x00);                                 // clear OSF
+  bool ok = Wire.endTransmission() == 0;
+  rtcAnchored = false;
+  rtcLastSec = 0xFFFFFFFFUL;
+  return ok;
+}
+
+// Poll every 20 ms; at each change of the RTC second re-anchor the millis()
+// clock if it drifted more than 150 ms (the Nano resonator is not precise).
+void serviceRtc() {
+  uint32_t now = millis();
+  if ((uint32_t)(now - rtcLastPollMs) < 20UL) return;
+  rtcLastPollMs = now;
+  uint32_t sec;
+  if (!rtcRead(sec)) {
+    if ((uint32_t)(now - rtcLastOkMs) > RTC_FAIL_MS) rtcValid = false;
+    return;
+  }
+  rtcLastOkMs = now;
+  rtcValid = true;
+  if (sec == rtcLastSec) return;
+  bool first = rtcLastSec == 0xFFFFFFFFUL;
+  rtcLastSec = sec;
+  if (first) return;                                // the second started before we looked
+  uint32_t expected = (rtcAnchorSec * 1000UL + (uint32_t)(now - rtcAnchorMs)) % DAY_MS;
+  int32_t diff = (int32_t)expected - (int32_t)(sec * 1000UL);
+  if (diff > (int32_t)(DAY_MS / 2)) diff -= DAY_MS;
+  if (diff < -(int32_t)(DAY_MS / 2)) diff += DAY_MS;
+  if (!rtcAnchored || diff > 150 || diff < -150) {
+    rtcAnchorSec = sec;
+    rtcAnchorMs = now;
+    rtcAnchored = true;
+  }
+}
+
+// Serial command "T hh:mm:ss" (UTC) sets the DS3231.
+char cmdLine[16];
+uint8_t cmdIndex = 0;
+
+void handleCommand(const char *c) {
+  while (*c == ' ') c++;
+  if (*c != 'T' && *c != 't') return;
+  c++;
+  while (*c == ' ') c++;
+  char digits[7];
+  uint8_t n = 0;
+  for (; *c && n < 6; c++) {
+    if (*c >= '0' && *c <= '9') digits[n++] = *c;
+    else if (*c != ':') break;
+  }
+  digits[n] = '\0';
+  uint32_t seconds;
+  if (n == 6 && parseUtcTime(digits, seconds) && rtcSet(seconds)) {
+    Serial.println(F("Relogio acertado (UTC)"));
+  } else {
+    Serial.println(F("Use: T hh:mm:ss  (hora UTC = hora local + 3)"));
+  }
+}
+
+void readSerialCommands() {
+  while (Serial.available()) {
+    char ch = Serial.read();
+    if (ch == '\r') continue;
+    if (ch == '\n') {
+      cmdLine[cmdIndex] = '\0';
+      handleCommand(cmdLine);
+      cmdIndex = 0;
+    } else if (cmdIndex < sizeof(cmdLine) - 1) {
+      cmdLine[cmdIndex++] = ch;
+    }
+  }
+}
+
 // UTC milliseconds of the day; false when the time is not known.
 bool utcNowMs(uint32_t &ms) {
   uint32_t now = millis();
-  if (!timeSeen) {
-#if REQUIRE_GPS
-    return false;
+#if TIME_SOURCE == TIME_NONE
+  ms = now % DAY_MS;                                // only the ID cycle uses it
+  return true;
+#elif TIME_SOURCE == TIME_RTC
+  if (!rtcValid || !rtcAnchored) return false;
+  ms = (rtcAnchorSec * 1000UL + (uint32_t)(now - rtcAnchorMs)) % DAY_MS;
+  return true;
 #else
-    ms = now % DAY_MS;
-    return true;
-#endif
-  }
+  if (!timeSeen) return false;
   uint32_t age = (uint32_t)(now - lastRmcMs);
   if (age > GPS_HOLDOVER_MS) return false;
   ms = (rmcSecondsOfDay * 1000UL + age) % DAY_MS;
   return true;
+#endif
 }
 
 // =====================================================
@@ -378,14 +516,22 @@ void printStatus(bool known, uint32_t ms) {
   if ((uint32_t)(now - lastStatusMs) < 5000UL) return;
   lastStatusMs = now;
   if (!known) {
+#if TIME_SOURCE == TIME_RTC
+    Serial.println(F("Relogio DS3231 sem hora ou sem resposta (sem TX). Acerte: T hh:mm:ss (UTC)"));
+#else
     Serial.println(F("Aguardando hora do GPS (sem TX)"));
+#endif
     return;
   }
   uint32_t s = ms / 1000UL;
   Serial.print(F("UTC "));
   print2(s / 3600UL); Serial.print(':'); print2((s / 60UL) % 60UL); Serial.print(':'); print2(s % 60UL);
+#if TIME_SOURCE == TIME_GPS
   Serial.print(F(" | Satelites: "));
   Serial.print(satellites);
+#elif TIME_SOURCE == TIME_NONE
+  Serial.print(F(" (desde que ligou, sem relogio)"));
+#endif
   Serial.print(F(" | "));
   Serial.println(txActive ? F("TX no ar") : F("fora da janela"));
 }
@@ -403,11 +549,20 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
 
   Serial.begin(115200);
+#if TIME_SOURCE == TIME_GPS
   gpsSerial.begin(GPS_BAUD);
+#endif
   Wire.begin();
   Wire.setClock(100000UL);
 
-  Serial.println(F("PU7NOW/B beacon 6 m v0.1.0"));
+  Serial.println(F("PU7NOW/B beacon 6 m v0.2.0"));
+#if TIME_SOURCE == TIME_NONE
+  Serial.println(F("Sem relogio: transmite sempre que ligado"));
+#elif TIME_SOURCE == TIME_RTC
+  Serial.println(F("Relogio: DS3231 (acertar com T hh:mm:ss em UTC)"));
+#else
+  Serial.println(F("Relogio: GPS"));
+#endif
   Serial.print(F("Frequencia: "));
   Serial.println(TX_HZ);
   Serial.print(F("ID: "));
@@ -419,7 +574,12 @@ void setup() {
 }
 
 void loop() {
+#if TIME_SOURCE == TIME_GPS
   readGPS();
+#elif TIME_SOURCE == TIME_RTC
+  serviceRtc();
+#endif
+  readSerialCommands();
   uint32_t ms = 0;
   bool known = utcNowMs(ms);
   bool want = known && inWindow(ms / 1000UL);
