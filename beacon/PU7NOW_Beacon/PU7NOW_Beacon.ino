@@ -45,7 +45,10 @@
 
 // Si5351 crystal (25 or 27 MHz module), calibration constant.
 // After a test: XTAL_HZ_new = XTAL_HZ * (measured Hz / TX_HZ)
-#define XTAL_HZ         25000000UL
+// Calibrated 2026-12-14 for the user's module (nominal 25 MHz, ~+95 ppm), measured with an SDRplay RSP2:
+// 25000000 -> 50071.78 kHz, 25002452 -> 50066.83 kHz, 25002367 -> 50067.03 kHz (+30 Hz).
+// A different Si5351 module needs its own calibration.
+#define XTAL_HZ         25002367UL
 #define CRYSTAL_LOAD    0xD2                // register 183: 0x52 = 6 pF, 0x92 = 8 pF, 0xD2 = 10 pF
 #define CLK0_DRIVE      0                   // 0 = 2 mA, 1 = 4 mA, 2 = 6 mA, 3 = 8 mA
 
