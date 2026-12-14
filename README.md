@@ -162,6 +162,15 @@ Ligações pino a pino (Nano, Si5351, DS3231, atenuador, módulo, alimentação)
 
 ![Ligações do beacon](docs/beacon-wiring.png)
 
+Montagem em placa universal ilhada (fenolite ou fibra, 10 × 15 cm), vista por cima e por baixo, com
+lista de material (cores dos resistores, códigos dos capacitores):
+
+![Placa do beacon](docs/beacon-pcb.png)
+
+Construção do filtro passa-baixa 6 m (caixa metálica à parte):
+
+![Filtro passa-baixa 6 m](docs/beacon-filtro.png)
+
 - **Firmware:** `beacon/PU7NOW_Beacon/PU7NOW_Beacon.ino` (Arduino IDE; usa só `Wire` e `SoftwareSerial`,
   driver próprio do Si5351). Configuração no topo do sketch: frequência, `XTAL_HZ` (calibração),
   velocidade, janela de horário (local) e pinos.
@@ -189,7 +198,9 @@ Ligações pino a pino (Nano, Si5351, DS3231, atenuador, módulo, alimentação)
 - **Receptor:** precisa ficar longe do beacon (500-1500 km). Teste do firmware: `sh beacon/tests/run.sh`
   (também roda dentro do `pytest`).
 
-Desenhos: `python3 docs/beacon_6m.py docs/beacon-6m.svg` e `python3 docs/beacon_wiring.py docs/beacon-wiring.svg`.
+Desenhos: `python3 docs/beacon_6m.py docs/beacon-6m.svg`, `python3 docs/beacon_wiring.py docs/beacon-wiring.svg`,
+`python3 docs/beacon_pcb.py docs/beacon-pcb.svg` (confere a placa contra a lista de ligações antes de desenhar) e
+`python3 docs/beacon_filtro.py docs/beacon-filtro.svg`.
 
 ## Testes
 `python3 -m pytest -q` (não precisa de rádio).

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1260" width="1400" height="1260" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<title>Filtro passa-baixa 6 m</title>
+<rect width="1400" height="1260" fill="#ffffff"/>
+<text x="700.0" y="38" font-size="21" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Filtro passa-baixa 6 m — construção (7 polos, Chebyshev 0,1 dB, 50 Ω, corte ~58 MHz)</text>
+<text x="700.0" y="61" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Entre a saída do módulo de 2 W e a antena. Tira as harmônicas da onda quadrada do Si5351 (a 2ª cai em 100,13 MHz, na faixa FM).</text>
+<rect x="30" y="85" width="640" height="330" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Esquema e valores</text>
+<text x="50" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">capacitores do sinal ao terra; bobinas em série</text>
+<path d="M60 320 L640 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="188" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">entrada</text>
+<text x="640" y="188" font-size="11.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">saída</text>
+<path d="M60 200 L110 200" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 200 L156.0 200 A6.0 6.0 0 0 1 168.0 200 A6.0 6.0 0 0 1 180.0 200 A6.0 6.0 0 0 1 192.0 200 A6.0 6.0 0 0 1 204.0 200 L250 200" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180.0" y="184" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L2 195 nH</text>
+<text x="180.0" y="220" font-size="10.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">6 esp.</text>
+<path d="M250 200 L301.0 200 A6.0 6.0 0 0 1 313.0 200 A6.0 6.0 0 0 1 325.0 200 A6.0 6.0 0 0 1 337.0 200 A6.0 6.0 0 0 1 349.0 200 L400 200" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325.0" y="184" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L4 215 nH</text>
+<text x="325.0" y="220" font-size="10.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">6 esp.</text>
+<path d="M400 200 L451.0 200 A6.0 6.0 0 0 1 463.0 200 A6.0 6.0 0 0 1 475.0 200 A6.0 6.0 0 0 1 487.0 200 A6.0 6.0 0 0 1 499.0 200 L550 200" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="475.0" y="184" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L6 195 nH</text>
+<text x="475.0" y="220" font-size="10.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">6 esp.</text>
+<path d="M550 200 L640 200" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="200" r="3.5" fill="#222"/>
+<path d="M110 200 L110 256.0 M99 256.0 L121 256.0 M99 264.0 L121 264.0 M110 264.0 L110 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 68 pF</text>
+<text x="126" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 68 ou 680</text>
+<circle cx="250" cy="200" r="3.5" fill="#222"/>
+<path d="M250 200 L250 256.0 M239 256.0 L261 256.0 M239 264.0 L261 264.0 M250 264.0 L250 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C3 120 pF</text>
+<text x="266" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 121</text>
+<circle cx="400" cy="200" r="3.5" fill="#222"/>
+<path d="M400 200 L400 256.0 M389 256.0 L411 256.0 M389 264.0 L411 264.0 M400 264.0 L400 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="416" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C5 120 pF</text>
+<text x="416" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 121</text>
+<circle cx="550" cy="200" r="3.5" fill="#222"/>
+<path d="M550 200 L550 256.0 M539 256.0 L561 256.0 M539 264.0 L561 264.0 M550 264.0 L550 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="566" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 68 pF</text>
+<text x="566" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 68 ou 680</text>
+<text x="60" y="352" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Capacitores cerâmicos NP0/C0G (ponta preta ou "NP0"), ≥ 100 V. Sem 120 pF: 100 pF (101) + 22 pF (22)</text>
+<text x="60" y="370" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 12 + 1 zero = 120 pF; 680 = 68 pF).</text>
+<text x="60" y="392" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Para 100 W no futuro: use o filtro do próprio linear ou capacitores mica-prata de 500 V.</text>
+<rect x="690" y="85" width="680" height="330" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="710" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. Bobinas (L2, L4, L6)</text>
+<text x="710" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fio de cobre esmaltado 1 mm (18 AWG), núcleo de ar</text>
+<rect x="740" y="196" width="250" height="28" rx="3" fill="#d5d9de" stroke="#8a929b"/>
+<text x="1005" y="214" font-size="11.5" text-anchor="start" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">broca de 8 mm</text>
+<text x="1005" y="229" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">(forma p/ enrolar)</text>
+<ellipse cx="801.0" cy="210" rx="10.0" ry="17" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="823.0" cy="210" rx="10.0" ry="17" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="845.0" cy="210" rx="10.0" ry="17" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="867.0" cy="210" rx="10.0" ry="17" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="889.0" cy="210" rx="10.0" ry="17" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="911.0" cy="210" rx="10.0" ry="17" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<path d="M790 227 L790 262" stroke="#c87533" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M922 227 L922 262" stroke="#c87533" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="790" y="277" font-size="10.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna 5 mm</text>
+<text x="922" y="277" font-size="10.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna 5 mm</text>
+<path d="M790 176 L922 176" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790 170 L790 182" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M922 170 L922 182" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="856.0" y="170" font-size="11.5" text-anchor="middle" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">comprimento (ver tabela)</text>
+<text x="720" y="315" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke"></text>
+<text x="780" y="315" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">espiras</text>
+<text x="860" y="315" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ø interno</text>
+<text x="960" y="315" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">comprimento</text>
+<text x="720" y="333" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L2</text>
+<text x="780" y="333" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">6</text>
+<text x="860" y="333" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">8 mm</text>
+<text x="960" y="333" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">≈ 11 mm</text>
+<text x="720" y="351" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L4</text>
+<text x="780" y="351" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">6</text>
+<text x="860" y="351" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">8 mm</text>
+<text x="960" y="351" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">≈ 9 mm</text>
+<text x="720" y="369" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L6</text>
+<text x="780" y="369" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">6</text>
+<text x="860" y="369" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">8 mm</text>
+<text x="960" y="369" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">≈ 11 mm</text>
+<text x="1050" y="300" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Enrole 6 espiras justas na broca, tire e estique</text>
+<text x="1050" y="318" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">até o comprimento da tabela (espaço ~1 mm entre</text>
+<text x="1050" y="336" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">espiras). Raspe o esmalte das pontas e estanhe.</text>
+<text x="1050" y="354" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Esticar = menos nH (corte sobe); apertar = mais nH.</text>
+<rect x="30" y="435" width="1340" height="490" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50" y="463" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">3. Montagem na caixa (vista de cima)</text>
+<text x="50" y="482" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">base de placa cobreada (o cobre é o terra) · 4 ilhas coladas · caixa metálica ou de placa cobreada soldada</text>
+<rect x="246" y="506" width="908" height="298" rx="6" fill="#9aa3ad" stroke="#555"/>
+<rect x="260" y="520" width="880" height="270" fill="#d9a15f" stroke="#a8743a"/>
+<text x="700.0" y="776" font-size="12" text-anchor="middle" fill="#5a3a10" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">cobre da base = terra (ligado à caixa e às carcaças dos conectores)</text>
+<rect x="224" y="618" width="44" height="44" rx="4" fill="#c7ccd2" stroke="#555"/>
+<circle cx="246" cy="640" r="13" fill="#eef0f2" stroke="#555"/>
+<circle cx="246" cy="640" r="4" fill="#d4a017"/>
+<text x="216" y="610" font-size="11.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">BNC ou SO-239</text>
+<text x="216" y="626" font-size="10.5" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fêmea de painel</text>
+<text x="216" y="680" font-size="11" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">entrada (do módulo 2 W)</text>
+<rect x="1132" y="618" width="44" height="44" rx="4" fill="#c7ccd2" stroke="#555"/>
+<circle cx="1154" cy="640" r="13" fill="#eef0f2" stroke="#555"/>
+<circle cx="1154" cy="640" r="4" fill="#d4a017"/>
+<text x="1184" y="610" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">BNC ou SO-239</text>
+<text x="1184" y="626" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fêmea de painel</text>
+<text x="1184" y="680" font-size="11" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">saída (p/ antena)</text>
+<path d="M268 640 L344 640" stroke="#d4a017" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1056 640 L1132 640" stroke="#d4a017" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="344" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
+<rect x="347" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
+<path d="M355 656 L355 674 M365 692 L365 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365" cy="708" r="4" fill="#bbb" stroke="#555"/>
+<text x="382" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 68 pF</text>
+<text x="382" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
+<rect x="571" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
+<rect x="574" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
+<path d="M582 656 L582 674 M592 692 L592 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="592" cy="708" r="4" fill="#bbb" stroke="#555"/>
+<text x="609" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C3 120 pF</text>
+<text x="609" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
+<rect x="797" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
+<rect x="800" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
+<path d="M808 656 L808 674 M818 692 L818 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="818" cy="708" r="4" fill="#bbb" stroke="#555"/>
+<text x="835" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C5 120 pF</text>
+<text x="835" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
+<rect x="1024" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
+<rect x="1027" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
+<path d="M1035 656 L1035 674 M1045 692 L1045 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1045" cy="708" r="4" fill="#bbb" stroke="#555"/>
+<text x="1062" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 68 pF</text>
+<text x="1062" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
+<path d="M368 640 L407.5 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.5 640 L579 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="418.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="440.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="462.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="484.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="506.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="528.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<text x="473.5" y="606" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L2 (≈ 11 mm)</text>
+<text x="473.5" y="674" font-size="10" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">5 mm acima do cobre</text>
+<path d="M595 640 L646.0 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M754.0 640 L805 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="655.0" cy="640" rx="8.2" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="673.0" cy="640" rx="8.2" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="691.0" cy="640" rx="8.2" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="709.0" cy="640" rx="8.2" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="727.0" cy="640" rx="8.2" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="745.0" cy="640" rx="8.2" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<text x="700.0" y="606" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L4 (≈ 9 mm)</text>
+<text x="700.0" y="674" font-size="10" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">5 mm acima do cobre</text>
+<path d="M821 640 L860.5 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M992.5 640 L1032 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="871.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="893.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="915.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="937.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="959.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<ellipse cx="981.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
+<text x="926.5" y="606" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">L6 (≈ 11 mm)</text>
+<text x="926.5" y="674" font-size="10" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">5 mm acima do cobre</text>
+<text x="360" y="614" font-size="10.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">ilha</text>
+<path d="M260 822 L1140 822" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M260 816 L260 828" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140 816 L1140 828" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="700.0" y="838" font-size="11.5" text-anchor="middle" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">≈ 10 cm (por dentro)</text>
+<path d="M1315 520 L1315 790" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1309 520 L1321 520" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1309 790 L1321 790" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1325" y="659.0" font-size="11.5" text-anchor="start" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">≈ 4 cm</text>
+<text x="60" y="864" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ilhas: quadradinhos de 6 × 6 mm de placa cobreada colados com cola instantânea sobre a base (estilo "Manhattan"),</text>
+<text x="60" y="882" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">ou recortadas no próprio cobre com estilete. Cada ilha junta: bobina(s) + capacitor. Pernas dos capacitores bem curtas.</text>
+<text x="60" y="900" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Bobinas alinhadas, afastadas ≥ 15 mm uma da outra. Tampa metálica fechada (ou de placa cobreada soldada nas bordas).</text>
+<rect x="30" y="945" width="660" height="290" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50" y="973" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">4. Material</text>
+<text x="50" y="995" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 conectores BNC (ou SO-239) fêmea de painel</text>
+<text x="50" y="1017" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• placa de fenolite cobreada face simples (base + paredes),</text>
+<text x="50" y="1039" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  ou caixinha de alumínio ~10 × 5 × 3 cm</text>
+<text x="50" y="1061" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 cap. 68 pF NP0 (68/680) · 2 cap. 120 pF NP0 (121)</text>
+<text x="50" y="1083" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ~40 cm de fio de cobre esmaltado 1 mm (18 AWG)</text>
+<text x="50" y="1105" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• broca de 8 mm (só como forma)</text>
+<text x="50" y="1127" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• cabo RG-58 curto com conectores entre módulo e filtro</text>
+<rect x="710" y="945" width="660" height="290" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="730" y="973" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">5. Como testar</text>
+<text x="730" y="995" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Com NanoVNA (melhor): perda &lt; 0,5 dB em 50,07 MHz,</text>
+<text x="730" y="1017" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">&gt; 40 dB em 100 MHz; SWR &lt; 1,3 em 50 MHz.</text>
+<text x="730" y="1039" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Sem NanoVNA: beacon numa carga fantasma, filtro no meio.</text>
+<text x="730" y="1061" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ouça a 2ª harmônica em 100,134 MHz no RTL-SDR/RSP2</text>
+<text x="730" y="1083" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">(antena longe, sem ligar no TX!) com e sem o filtro:</text>
+<text x="730" y="1105" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">deve cair muito. Se a perda em 50 MHz estiver alta,</text>
+<text x="730" y="1127" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">estique um pouco L4; confira de novo.</text>
+<text x="730" y="1149" font-size="12.5" text-anchor="start" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Nunca ligue a saída do TX direto no SDR.</text>
+</svg>
