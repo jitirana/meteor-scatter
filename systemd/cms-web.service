@@ -1,0 +1,14 @@
+[Unit]
+Description=CMS: dashboard and JSON API on 127.0.0.1:8090 (published by cloudflared)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/meteor-scatter
+ExecStart=/usr/bin/python3 -u -m meteorscatter.cms web
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

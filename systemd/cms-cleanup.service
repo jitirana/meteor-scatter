@@ -1,0 +1,8 @@
+[Unit]
+Description=CMS: monthly cleanup of old health rows and spectrogram/IQ files
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/meteor-scatter
+ExecStart=/usr/bin/python3 -m meteorscatter.cms cleanup

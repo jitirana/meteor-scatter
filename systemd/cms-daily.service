@@ -1,0 +1,11 @@
+[Unit]
+Description=CMS: GMN cross-check, then the daily ntfy report
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/meteor-scatter
+ExecStart=-/usr/bin/python3 -m meteorscatter.cms crosscheck
+ExecStart=/usr/bin/python3 -m meteorscatter.cms notify
