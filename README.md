@@ -83,6 +83,25 @@ Limitação: o `rtl_power` percorre a faixa em saltos de ~2 MHz, então cada can
 do tempo. Serve para comparar canais; depois de escolher o canal, o registro definitivo será contínuo
 num canal só.
 
+### Teste de ganho e de ruído do local (`fmhunt gain`)
+
+Regra prática do guia do UK Meteor Beacon: suba o ganho até o ruído de fundo começar a subir por
+causa da antena e pare aí; e compare o fundo com a antena e com uma **carga de 50 Ω** no lugar dela
+(2 resistores de 100 Ω em paralelo num conector). Uns +5 dB com a antena = local silencioso; bem mais
+de +10 dB = muito ruído de origem humana. O ganho fica **fixo** (sem AGC) no `fmwatch`, para não achatar os ecos.
+
+Com o `fmwatch` parado (o dongle precisa estar livre), num canal **vazio** (sem estação):
+
+```bash
+python3 -m meteorscatter.fmhunt gain --mhz 95.3 --save carga.json                  # 1) carga de 50 Ω no lugar da antena
+python3 -m meteorscatter.fmhunt gain --mhz 95.3 --save antena.json --load carga.json  # 2) antena ligada
+```
+
+Para cada ganho do R820T ele mede o fundo em ±50 kHz em volta do canal e quantas amostras saturam
+o conversor (sinais fortes, como FM local). No fim diz a diferença antena − carga, se o local é
+silencioso ou ruidoso e o **ganho recomendado**, que vai em `gain` na seção `[watch]` do `config.toml`.
+Sem `--load`, sugere o ganho em que o fundo para de acompanhar o ganho.
+
 ## Registro contínuo de meteoros (`fmwatch`)
 Depois que a caça escolher o canal, o `fmwatch` fica escutando **só esse canal**, 24 h por dia:
 
