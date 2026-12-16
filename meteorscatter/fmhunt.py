@@ -5,6 +5,7 @@ but shows short bursts (0.1-8 s) when a meteor trail reflects a distant transmit
 
     python3 -m meteorscatter.fmhunt scan --hours 8 hunt.csv     # wraps rtl_power
     python3 -m meteorscatter.fmhunt analyze hunt.csv            # ranks the channels
+    python3 -m meteorscatter.fmhunt gain --mhz 95.3 --save carga.json   # gain / site-noise test
 
 The analysis streams the rtl_power CSV and keeps only one value per FM channel per sweep,
 so a whole night fits easily in a Raspberry Pi's memory.
@@ -276,7 +277,24 @@ def main(argv=None):
     d.add_argument("csv")
     d.add_argument("mhz", type=float)
     d.add_argument("--span", type=float, default=250, help="kHz each side")
+    g = sub.add_parser("gain", help="gain sweep and site-noise test (antenna vs 50 ohm load)")
+    g.add_argument("--mhz", type=float, required=True, help="an empty channel (no station)")
+    g.add_argument("--device", default="00000100", help="RTL-SDR serial number or index")
+    g.add_argument("--save", help="write the sweep to this JSON file")
+    g.add_argument("--load", help="JSON of a sweep made with the 50 ohm load, to compare with")
+    g.add_argument("--gains", help="comma-separated gains (default: all R820T gains)")
     args = ap.parse_args(argv)
+    if args.cmd == "gain":
+        from . import gaintest
+        gains = [float(x) for x in args.gains.split(",")] if args.gains else gaintest.R820T_GAINS
+        print(f"medindo {len(gains)} ganhos em {args.mhz} MHz (pare o fmwatch antes: o dongle precisa estar livre)",
+              flush=True)
+        res = gaintest.sweep(args.mhz, args.device, gains, log=lambda m: print(m, flush=True))
+        if args.save:
+            gaintest.save(res, args.save)
+        _, lines = gaintest.recommend(res, gaintest.load_json(args.load) if args.load else None)
+        print("\n".join(lines))
+        return 0
     if args.cmd == "scan":
         cmd = rtl_power_cmd(args.out, args.hours, args.interval, args.gain, args.device)
         print(" ".join(cmd), flush=True)
