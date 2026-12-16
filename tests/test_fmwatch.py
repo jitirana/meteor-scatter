@@ -177,3 +177,44 @@ def test_iq_only_for_meteors_and_pruned(tmp_path):
     os.utime(iq[0], (old, old))
     assert rec.prune_iq() == 1 and len(list((tmp_path / "data").glob("*/*_iq.npz"))) == 2
     assert all(p.exists() for p in paths)                     # spectrograms are never deleted
+
+
+# ----------------------------------------------------------------- clock and health
+def test_clock_check_ignores_a_stall_and_its_backlog():
+    # the Pi seen on 2026-12-16: the loop stalls 4 s, then reads the buffered samples quickly
+    behind = None
+    for now, lag in [(0, 0.1), (100, 4.0), (101, 2.5), (102, 0.6), (103, 0.0)]:
+        resync, behind = fmwatch.clock_check(lag, behind, now)
+        assert not resync
+    assert behind is None
+
+
+def test_clock_check_resyncs_on_real_loss_and_clock_step():
+    resync, behind = fmwatch.clock_check(5.0, None, 100)
+    assert not resync and behind == 100
+    resync, behind = fmwatch.clock_check(5.1, behind, 110)
+    assert not resync
+    resync, behind = fmwatch.clock_check(5.1, behind, 121)        # still behind after 21 s: lost
+    assert resync and behind is None
+    assert fmwatch.clock_check(-3.0, None, 200) == (True, None)    # sample clock ahead of the system
+
+
+def test_health_runs_in_background(tmp_path, monkeypatch):
+    import time as _time
+    from meteorscatter import health
+    from meteorscatter.store import Store
+    cfg = fmwatch.load_config(tmp_path / "none.toml")
+    cfg["watch"]["data_dir"] = str(tmp_path / "data")
+    rec = fmwatch.Recorder(cfg)
+
+    def slow_sample(root):
+        _time.sleep(0.5)
+        return {"cpu_temp": 50.0}
+    monkeypatch.setattr(health, "sample", slow_sample)
+    t0 = _time.monotonic()
+    rec.health(None, 1, 0, None)
+    rec.health(None, 1, 0, None)                  # skipped: the first one is still running
+    assert _time.monotonic() - t0 < 0.3           # the sample loop is not blocked
+    rec.health(None, 0, 3, None, wait=True)       # at exit: waits and writes
+    rows = Store(rec.db).health()
+    assert len(rows) == 2 and rows[-1]["rx_running"] == 0 and rows[-1]["rx_resyncs"] == 3
