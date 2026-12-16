@@ -72,8 +72,12 @@ def sweep(mhz, device="00000100", gains=R820T_GAINS, runner=None, seconds=0.5, l
 
 
 def recommend(antenna, load=None):
-    """(gain, text lines). Lowest gain where the antenna noise is QUIET_DB above the load and
-    the ADC is not overloaded; without a load sweep, the gain where the floor stops following it."""
+    """(gain or None, text lines).
+
+    With a load sweep: the lowest gain where the antenna noise is QUIET_DB above the receiver's
+    own noise (or within 1 dB of the best difference) and the ADC is not overloaded.
+    Without one: how much the floor rises over the low-gain plateau (the receiver's back end and
+    the 8-bit ADC); a gain is suggested only if the floor clearly follows the gain."""
     rows = [r for r in antenna["rows"] if r["clip"] <= CLIP_LIMIT]
     lines = []
     over = [r["gain"] for r in antenna["rows"] if r["clip"] > CLIP_LIMIT]
@@ -87,26 +91,31 @@ def recommend(antenna, load=None):
         if not diffs:
             return None, lines + ["As duas varreduras não têm ganhos em comum."]
         best = max(d for _, d in diffs)
-        ok = [g for g, d in diffs if d >= min(QUIET_DB, best - 1.0)]
-        gain = min(ok)
-        lines.append(f"Ruído da antena acima do receptor (carga 50 Ω), no maior ganho sem saturar: {diffs[-1][1]:+.1f} dB.")
+        lines.append(f"Diferença para a medida de referência (carga 50 Ω), no maior ganho sem saturar: "
+                     f"{diffs[-1][1]:+.1f} dB (máxima {best:+.1f} dB).")
         if best < 3:
-            lines.append("A antena quase não traz ruído: confira cabo, conectores e se a antena está ligada.")
-        elif best <= NOISY_DB:
+            lines.append("As duas medidas são praticamente iguais: nada de fora entra no receptor. "
+                         "Se esta era a antena, confira cabo e conectores; se era a carga de novo, está tudo certo.")
+            return None, lines
+        if best <= NOISY_DB:
             lines.append("Local silencioso (até ~10 dB): bom para meteoros.")
         else:
             lines.append("Mais de 10 dB: muito ruído de origem humana. Tente outra posição da antena "
                          "ou procure a fonte (fontes chaveadas, lâmpadas LED, inversores).")
+        gain = min(g for g, d in diffs if d >= min(QUIET_DB, best - 1.0))
         lines.append(f"Ganho recomendado: {gain:.1f} dB (o menor em que o ruído da antena já domina).")
         return gain, lines
-    floors = [(r["gain"], r["floor_db"]) for r in rows]
-    gain = floors[-1][0]
-    for (g0, f0), (g1, f1) in zip(floors, floors[1:]):
-        if g1 >= 20 and (f1 - f0) < 0.25 * (g1 - g0):   # floor no longer follows the gain
-            gain = g0
-            break
-    lines.append(f"Sem a medida com carga: ganho sugerido {gain:.1f} dB (onde o fundo para de subir com o ganho). "
-                 "Para o teste completo, meça também com a carga de 50 Ω (--load).")
+    plateau = float(np.median([r["floor_db"] for r in rows if r["gain"] < 10] or [rows[0]["floor_db"]]))
+    top = max(r["floor_db"] for r in rows)
+    rise = top - plateau
+    lines.append(f"O fundo sobe {rise:.1f} dB do ganho mínimo ao máximo (sem saturar).")
+    if rise < 3:
+        lines.append("Quase não sobe: só o ruído do próprio receptor (normal com a carga de 50 Ω). "
+                     "Guarde esta medida e compare depois com a antena (--load).")
+        return None, lines
+    gain = min(r["gain"] for r in rows if r["floor_db"] >= top - 2.0)
+    lines.append(f"Ganho sugerido sem a referência: {gain:.1f} dB (perto do máximo do fundo). "
+                 "Para o teste completo, meça também com a carga de 50 Ω e use --load.")
     return gain, lines
 
 

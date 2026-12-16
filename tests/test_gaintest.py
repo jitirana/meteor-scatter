@@ -61,6 +61,29 @@ def test_recommend_without_load():
     assert 25 <= gain <= 33 and "carga de 50" in lines[-1]
 
 
+def rows(floors):
+    return {"mhz": 95.3, "rows": [{"gain": g, "floor_db": f, "clip": 0.0, "peak_dbfs": -30} for g, f in floors]}
+
+
+# The Pi's first real sweep, 50 ohm load at 95.3 MHz (a few points): flat, then +7 dB at the top.
+PI_LOAD = [(0.9, -15.63), (7.7, -15.54), (19.7, -15.40), (29.7, -14.55), (37.2, -12.76), (43.4, -10.55),
+           (48.0, -8.35), (49.6, -9.01)]
+PI_LOAD_LED = [(0.9, -15.65), (7.7, -15.62), (19.7, -15.33), (29.7, -14.59), (37.2, -12.72), (43.4, -10.49),
+               (48.0, -8.29), (49.6, -9.07)]
+
+
+def test_two_load_sweeps_give_no_gain():
+    gain, lines = gaintest.recommend(rows(PI_LOAD_LED), rows(PI_LOAD))
+    assert gain is None and any("praticamente iguais" in x for x in lines)
+
+
+def test_load_alone_gives_no_gain():
+    gain, lines = gaintest.recommend(rows([(g, f) for g, f in PI_LOAD if g < 30]))
+    assert gain is None and any("Quase não sobe" in x for x in lines)
+    gain, lines = gaintest.recommend(rows(PI_LOAD))            # +6.6 dB at the top: back-end noise
+    assert gain == 48.0
+
+
 def test_capture_command_and_cli(monkeypatch, tmp_path, capsys):
     cmd = gaintest.capture_cmd(95.3, 29.7, "00000100")
     assert cmd[:3] == ["rtl_sdr", "-d", "00000100"] and cmd[cmd.index("-f") + 1] == "95700000"
@@ -69,7 +92,7 @@ def test_capture_command_and_cli(monkeypatch, tmp_path, capsys):
     out = tmp_path / "carga.json"
     assert fmhunt.main(["gain", "--mhz", "95.3", "--gains", "1,10,20,30", "--save", str(out)]) == 0
     assert gaintest.load_json(out)["rows"][3]["gain"] == 30
-    assert "ganho sugerido" in capsys.readouterr().out
+    assert "Ganho sugerido" in capsys.readouterr().out
 
 
 def test_gain_zero_refused():
