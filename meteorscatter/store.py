@@ -4,6 +4,7 @@ Only what the detector identified is kept (one small row per echo) plus the minu
 hour and a health sample every few minutes. Echo rows are kept forever (they are the history);
 health rows and the bulky spectrogram/IQ files are removed by `cleanup()` (monthly timer).
 """
+import contextlib
 import datetime as dt
 import os
 import sqlite3
@@ -63,6 +64,22 @@ class Store:
         self.db.execute("PRAGMA journal_mode=WAL")      # web reads while fmwatch writes
         self.db.executescript(SCHEMA)
         self.db.commit()
+        self._batch = 0
+
+    def _commit(self):
+        if not self._batch:
+            self.db.commit()
+
+    @contextlib.contextmanager
+    def batch(self):
+        """Group many writes in one transaction (one SD-card sync instead of one per row)."""
+        self._batch += 1
+        try:
+            yield self
+        finally:
+            self._batch -= 1
+            if not self._batch:
+                self.db.commit()
 
     def close(self):
         self.db.close()
@@ -73,7 +90,7 @@ class Store:
         cols = [k for k in ECHO_FIELDS if k in e]
         cur = self.db.execute(f"INSERT INTO echoes ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
                               [e[k] for k in cols])
-        self.db.commit()
+        self._commit()
         if not self.get_meta("first_ts") or float(self.get_meta("first_ts")) > e["ts"]:
             self.set_meta("first_ts", str(e["ts"]))
         return cur.lastrowid
@@ -83,7 +100,7 @@ class Store:
         self.db.execute("INSERT INTO coverage (hour, seconds, test) VALUES (?, ?, ?) "
                         "ON CONFLICT(hour) DO UPDATE SET seconds = MIN(3600, seconds + excluded.seconds)",
                         (int(hour_ts), float(seconds), test))
-        self.db.commit()
+        self._commit()
         if not self.get_meta("first_ts") or float(self.get_meta("first_ts")) > hour_ts:
             self.set_meta("first_ts", str(int(hour_ts)))
 
@@ -93,11 +110,11 @@ class Store:
         vals = [ts, test] + [h[k] for k in HEALTH_FIELDS if k in h]
         self.db.execute(f"INSERT OR REPLACE INTO health ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
                         vals)
-        self.db.commit()
+        self._commit()
 
     def set_meta(self, key, value):
         self.db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", (key, str(value)))
-        self.db.commit()
+        self._commit()
 
     def get_meta(self, key, default=None):
         r = self.db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
@@ -105,7 +122,7 @@ class Store:
 
     def set_gmn(self, echo_id, traj_id):
         self.db.execute("UPDATE echoes SET gmn = ? WHERE id = ?", (traj_id, echo_id))
-        self.db.commit()
+        self._commit()
 
     # ------------------------------------------------------------------- reads
     def echoes(self, t0=None, t1=None, kind=None, limit=None, newest_first=False):
@@ -168,7 +185,7 @@ class Store:
                                                 "SELECT MIN(hour) FROM coverage") if r[0] is not None]
         if firsts:
             self.db.execute("INSERT INTO meta (key, value) VALUES ('first_ts', ?)", (str(min(firsts)),))
-        self.db.commit()
+        self._commit()
         return n
 
     def cleanup(self, data_dir, media_days=30, health_days=90, now=None):
@@ -176,7 +193,7 @@ class Store:
         media_days. Echo rows and coverage stay (they are the history). Returns counts."""
         now = time.time() if now is None else now
         h = self.db.execute("DELETE FROM health WHERE ts < ?", (now - health_days * 86400,)).rowcount
-        self.db.commit()
+        self._commit()
         files = 0
         root = Path(os.path.expanduser(str(data_dir)))
         if media_days > 0 and root.exists():

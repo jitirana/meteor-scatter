@@ -250,3 +250,13 @@ def test_web_server(store, cfg):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_batch_commits_once(store, cfg):
+    other = Store(store.path)                     # a second connection only sees committed rows
+    with store.batch():
+        echo(store, 1000.0)
+        echo(store, 2000.0)
+        assert other.count(0, 3000) == 0
+    assert other.count(0, 3000) == 2
+    other.close()

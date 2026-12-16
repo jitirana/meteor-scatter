@@ -417,7 +417,16 @@ def demo(store, cfg, days=14, now=None, seed=1):
     rng = random.Random(seed)
     start = hour_floor(now) - days * 86400
     n = 0
+    with store.batch():
+        n = _demo_fill(store, cfg, start, now, rng)
+    return n
+
+
+def _demo_fill(store, cfg, start, now, rng):
+    n = 0
     for hts in range(start, hour_floor(now), 3600):
+        if (hts - start) % 86400 == 0:                             # one SD-card sync per simulated day
+            store.db.commit()
         if rng.random() < 0.03:                                    # station off for this hour
             continue
         store.add_coverage(hts, 3600, test=1)
