@@ -26,6 +26,7 @@ import datetime as dt
 import os
 import subprocess
 import sys
+import threading
 import tomllib
 import wave
 from pathlib import Path
@@ -203,6 +204,8 @@ class Recorder:
         self.root = Path(os.path.expanduser(self.w["data_dir"]))
         (self.root / "logs").mkdir(parents=True, exist_ok=True)
         self.store = Store(db_path(cfg)) if cfg.get("cms", {}).get("enabled", True) else None
+        self.db = db_path(cfg) if self.store else None
+        self._health = None                                   # background health thread
 
     def save(self, echo, mhz, rate=RATE, frame_dt=FRAME_S):
         day = echo.start.strftime("%Y%m%d")
@@ -268,13 +271,32 @@ class Recorder:
         if self.store:
             self.store.add_coverage(hour_utc.timestamp(), seconds)
 
-    def health(self, det=None, running=1, resyncs=0, last_echo=None):
-        """Store one health sample of the Pi and the receiver."""
+    def health(self, det=None, running=1, resyncs=0, last_echo=None, wait=False):
+        """Store one health sample of the Pi and the receiver.
+
+        Runs in a background thread with its own database connection: vcgencmd, chronyc and an
+        SD-card commit can take seconds on a Pi 3B, and the sample loop must not stall."""
         if not self.store:
             return
         noise = round(float(np.median(det.base)), 2) if det is not None and len(det.base) else None
-        self.store.add_health(**health.sample(self.root), rx_running=running, rx_noise_db=noise,
+
+        def work():
+            st = Store(self.db)
+            try:
+                st.add_health(**health.sample(self.root), rx_running=running, rx_noise_db=noise,
                               rx_resyncs=resyncs, rx_last_echo=last_echo)
+            finally:
+                st.close()
+
+        if self._health is not None and self._health.is_alive():
+            if not wait:
+                return                                        # the previous one is still busy
+            self._health.join()
+        if wait:
+            work()
+            return
+        self._health = threading.Thread(target=work, name="health", daemon=True)
+        self._health.start()
 
 
 def iq_name(npz_name):
@@ -298,6 +320,29 @@ def rmob_line(echo, st):
 
 
 # ------------------------------------------------------------------- radio
+MAX_LAG_S = 2.0          # sample clock vs system clock
+LOST_AFTER_S = 20.0      # behind for this long = samples were really lost
+
+
+def clock_check(lag_s, behind_since, now_ts, max_lag=MAX_LAG_S, lost_after=LOST_AFTER_S):
+    """Decide whether the sample clock must be reset to the system clock.
+
+    lag_s = system time - sample time. A short stall of the loop (an SD-card write) makes the
+    lag grow while rtl_sdr's buffers keep the samples; reading the backlog brings it back to
+    zero, and the sample count stays right. Only a lag that lasts (samples really lost) or a
+    sample clock ahead of the system clock (clock stepped back) resets it.
+    Returns (resync, behind_since)."""
+    if lag_s < -max_lag:
+        return True, None
+    if lag_s <= max_lag:
+        return False, None
+    if behind_since is None:
+        return False, now_ts
+    if now_ts - behind_since >= lost_after:
+        return True, None
+    return False, behind_since
+
+
 def rtl_sdr_cmd(mhz, device, gain, rate=RATE):
     return ["rtl_sdr", "-d", str(device), "-f", str(int(round(mhz * 1e6))), "-s", str(rate),
             "-g", str(gain), "-"]
@@ -318,7 +363,7 @@ def run(cfg):
     count = 0
     hour, observed = None, 0.0                            # coverage of the current UTC hour
     every = float(cfg.get("cms", {}).get("health_every_s", 300))
-    next_health, resyncs, last_echo = 0.0, 0, None
+    next_health, resyncs, last_echo, behind = 0.0, 0, None, None
     try:
         while True:
             raw = proc.stdout.read(chunk)
@@ -344,9 +389,10 @@ def run(cfg):
             observed += len(iq) / RATE
             t = t + dt.timedelta(seconds=len(iq) / RATE)
             now = dt.datetime.now(dt.timezone.utc)
-            if abs((now - t).total_seconds()) > 2:        # dropped samples: resync the clock
-                print(f"{now:%H:%M:%S} UTC  relógio ressincronizado ({(now - t).total_seconds():+.1f} s)",
-                      flush=True)
+            lag = (now - t).total_seconds()
+            resync, behind = clock_check(lag, behind, now.timestamp())
+            if resync:                                    # samples lost (or clock stepped): resync
+                print(f"{now:%H:%M:%S} UTC  relógio ressincronizado ({lag:+.1f} s)", flush=True)
                 t = now
                 resyncs += 1
             if now.timestamp() >= next_health:
@@ -359,7 +405,7 @@ def run(cfg):
         proc.wait()
         if hour is not None and observed > 0:
             rec.coverage(hour, min(observed, 3600))
-        rec.health(det, 0, resyncs, last_echo)
+        rec.health(det, 0, resyncs, last_echo, wait=True)
     return 0
 
 
