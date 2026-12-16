@@ -18,3 +18,28 @@ data_dir = "~/meteor-data"
 source = "FM"
 save_iq = true             # keep the raw IQ of each meteor (~1-2 MB each) for "fmwatch audio"
 iq_days = 14               # delete IQ files older than this (0 = never); spectrograms stay
+# tx_lat = -8.05           # optional: FM transmitter position, used for the GMN cross-check
+# tx_lon = -34.90          # (reflection point = midpoint station <-> transmitter)
+
+[cms]                      # Ceará Meteor Scatter: database, dashboard, daily report
+enabled = true
+db = ""                    # empty = <data_dir>/cms.sqlite
+health_every_s = 300       # station health sample interval
+place = "Cedro, Ceará, Brazil"   # shown publicly (no exact coordinates)
+locator = "HI03"
+public_url = "https://cms.jitirana.it.eu.org/"
+host = "127.0.0.1"         # only cloudflared talks to it
+port = 8090
+media_days = 30            # monthly cleanup: spectrogram/IQ files older than this
+health_days = 90           # health samples older than this (echo rows are kept forever)
+
+[ntfy]
+server = "https://ntfy.sh"
+topic = ""                 # e.g. a long random name; empty = no notification
+token = ""                 # only for a protected topic
+
+[gmn]                      # Global Meteor Network cross-check (daily)
+enabled = true
+# url = "https://globalmeteornetwork.org/data/traj_summary_data/daily/traj_summary_yesterday.txt"
+radius_km = 800.0
+max_dt_s = 3.0

@@ -150,6 +150,96 @@ Instale o `chrony` para a hora do Pi ficar exata (os registros usam o relógio d
 sudo apt install -y chrony
 ```
 
+## CMS: painel público, relatório diário e saúde da estação
+
+O **CMS (Ceará Meteor Scatter)** é a face pública da estação: um painel em inglês em
+<https://cms.jitirana.it.eu.org/>, um relatório diário no celular pelo ntfy e o acompanhamento da saúde do Pi.
+
+```
+fmwatch ──► SQLite (cms.sqlite) ──► cms web (127.0.0.1:8090) ──► cloudflared ──► cms.jitirana.it.eu.org
+                   │                                   
+                   ├──► cms notify (08:30) ──► ntfy ──► celular
+                   └──► cms crosscheck (GMN) / cms cleanup (mensal)
+```
+
+- O `fmwatch` grava no banco **só o que identificou**: cada eco (hora, duração, força, tipo meteoro/longo,
+  provável chuva de meteoros), as horas em que o receptor esteve ligado e, a cada 5 min, a saúde do Pi
+  (temperatura, subtensão, disco, relógio NTP, ruído do receptor).
+- **Constelação/chuva provável:** uma estação de rádio sozinha não sabe de onde o meteoro veio. Cada eco
+  recebe a chuva *mais provável*: uma das chuvas da IMO ativa naquela data, com o radiante acima do
+  horizonte de Cedro, pesada contra o fundo esporádico. É estatística, não medição.
+- **Confirmação cruzada:** `cms crosscheck` baixa o arquivo diário de trajetórias da Global Meteor Network
+  e marca (✓ GMN) os ecos que coincidem com um meteoro filmado (±3 s, até 800 km do ponto de reflexão).
+  Para o ponto de reflexão, informe em `[watch]` a posição aproximada do transmissor FM (`tx_lat`, `tx_lon`).
+  O formato do arquivo da GMN não pôde ser conferido daqui; rode `cms crosscheck` no Pi e veja a
+  mensagem no rodapé do painel. A comparação com o RMOB fica para depois.
+- **Privacidade:** o painel mostra só "Cedro, Ceará, Brazil" e o locator HI03, nunca as coordenadas.
+  O servidor só responde GET, só serve os arquivos de `meteorscatter/web` e escuta apenas em 127.0.0.1.
+- **Limpeza automática (mensal):** os ecos e as horas observadas ficam para sempre (são poucos KB por dia);
+  amostras de saúde com mais de 90 dias e arquivos de espectrograma/IQ/WAV com mais de 30 dias são apagados.
+
+![Painel CMS com dados simulados](docs/cms-dashboard.png)
+
+### Testar sem antena (TEST DATA)
+
+```bash
+python3 -m meteorscatter.cms demo --days 30     # 30 dias simulados, marcados como TEST DATA
+python3 -m meteorscatter.cms web                # abra http://IP-do-pi:8090 (ou via túnel)
+python3 -m meteorscatter.cms notify --dry-run   # mostra o relatório diário sem enviar
+python3 -m meteorscatter.cms purge-test         # apaga tudo o que for TEST DATA
+```
+
+Enquanto houver dados simulados, o painel mostra uma faixa amarela "TEST DATA" e o relatório avisa.
+
+### ntfy (relatório diário no celular)
+
+1. Instale o app **ntfy** (Android/iOS) e assine um tópico com nome longo e difícil de adivinhar,
+   por exemplo `cms-pu7now-` seguido de letras aleatórias (quem souber o nome pode ler).
+2. No `config.toml`, seção `[ntfy]`, coloque esse nome em `topic`.
+3. Teste: `python3 -m meteorscatter.cms notify` (envia na hora).
+
+### Publicar com Cloudflare Tunnel (grátis)
+
+O Pi serve o painel; o túnel do Cloudflare o publica sem abrir portas no roteador. Se o Pi cair, o site cai junto.
+
+1. O domínio `jitirana.it.eu.org` precisa estar no Cloudflare (painel do Cloudflare → *Add a site*, e
+   no eu.org apontar os *nameservers* para os que o Cloudflare indicar).
+2. No Pi:
+   ```bash
+   # instale o cloudflared: repositório apt da Cloudflare (pkg.cloudflare.com) ou o .deb arm64
+   # dos releases em github.com/cloudflare/cloudflared
+   cloudflared tunnel login
+   cloudflared tunnel create cms
+   cloudflared tunnel route dns cms cms.jitirana.it.eu.org
+   ```
+3. Crie `~/.cloudflared/config.yml`:
+   ```yaml
+   tunnel: cms
+   credentials-file: /home/pi/.cloudflared/<ID-DO-TUNEL>.json
+   ingress:
+     - hostname: cms.jitirana.it.eu.org
+       service: http://localhost:8090
+     - service: http_status:404
+   ```
+4. Instale como serviço (ele passa a ler `/etc/cloudflared/config.yml`):
+   ```bash
+   sudo mkdir -p /etc/cloudflared && sudo cp ~/.cloudflared/config.yml ~/.cloudflared/*.json /etc/cloudflared/
+   sudo sed -i 's#/home/pi/.cloudflared#/etc/cloudflared#' /etc/cloudflared/config.yml
+   sudo cloudflared service install
+   ```
+
+### Serviços (systemd)
+
+```bash
+sudo cp systemd/cms-*.service systemd/cms-*.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now cms-web.service cms-daily.timer cms-cleanup.timer
+```
+
+- `cms-web`: o painel (porta 8090, só local).
+- `cms-daily.timer`: todo dia às 08:30 (horário de Fortaleza) roda o cruzamento com a GMN e envia o relatório.
+- `cms-cleanup.timer`: dia 1º de cada mês, 04:10, faz a limpeza.
+
 ## Fase 2: beacon CW PU7NOW/B em 6 m
 
 Beacon próprio em **50,067 MHz** (planejado: 50,069 MHz), CW, indicativo **PU7NOW/B**, locator

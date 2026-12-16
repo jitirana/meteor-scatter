@@ -33,6 +33,9 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+from . import health, showers
+from .store import Store, db_path
+
 RATE = 250_000            # samples/s: covers one 200 kHz FM channel
 NFFT = 512                # 488 Hz per bin
 FRAME_S = 0.1             # one detector value every 0.1 s
@@ -51,7 +54,9 @@ DEFAULTS = {
     "watch": {"mhz": 0.0, "device": "00000100", "gain": 30.0, "threshold_db": 6.0,
               "baseline_s": 60.0, "max_meteor_s": 8.0, "data_dir": "~/meteor-data",
               "source": "FM", "save_iq": True, "iq_days": 14},
+    "cms": {"enabled": True, "db": "", "health_every_s": 300},
 }
+KIND_EN = {"meteoro": "meteor", "longo": "long"}
 
 
 def load_config(path=None):
@@ -197,6 +202,7 @@ class Recorder:
         self.st, self.w = cfg["station"], cfg["watch"]
         self.root = Path(os.path.expanduser(self.w["data_dir"]))
         (self.root / "logs").mkdir(parents=True, exist_ok=True)
+        self.store = Store(db_path(cfg)) if cfg.get("cms", {}).get("enabled", True) else None
 
     def save(self, echo, mhz, rate=RATE, frame_dt=FRAME_S):
         day = echo.start.strftime("%Y%m%d")
@@ -226,6 +232,14 @@ class Recorder:
                 if new:
                     fh.write(self.RMOB_HEADER + "\n")
                 fh.write(rmob_line(echo, self.st) + "\n")
+        if self.store:
+            ts = echo.start.timestamp()
+            code, p, alt = showers.associate(ts, self.st["latitude"], self.st["longitude"])
+            self.store.add_echo(ts=ts, duration=echo.duration, peak_db=echo.peak_db,
+                                offset_hz=echo.offset_hz, kind=KIND_EN.get(echo.kind, echo.kind),
+                                mhz=mhz, file=f"{day}/{name}", shower=code if echo.kind == "meteoro" else None,
+                                shower_p=p if echo.kind == "meteoro" else None,
+                                radiant_alt=alt if echo.kind == "meteoro" else None)
         return d / name
 
     def prune_iq(self, now=None):
@@ -251,6 +265,16 @@ class Recorder:
             if new:
                 w.writerow(["data_utc", "hora_utc", "segundos"])
             w.writerow([f"{hour_utc:%Y-%m-%d}", f"{hour_utc:%H}", round(seconds)])
+        if self.store:
+            self.store.add_coverage(hour_utc.timestamp(), seconds)
+
+    def health(self, det=None, running=1, resyncs=0, last_echo=None):
+        """Store one health sample of the Pi and the receiver."""
+        if not self.store:
+            return
+        noise = round(float(np.median(det.base)), 2) if det is not None and len(det.base) else None
+        self.store.add_health(**health.sample(self.root), rx_running=running, rx_noise_db=noise,
+                              rx_resyncs=resyncs, rx_last_echo=last_echo)
 
 
 def iq_name(npz_name):
@@ -293,6 +317,8 @@ def run(cfg):
     t = None
     count = 0
     hour, observed = None, 0.0                            # coverage of the current UTC hour
+    every = float(cfg.get("cms", {}).get("health_every_s", 300))
+    next_health, resyncs, last_echo = 0.0, 0, None
     try:
         while True:
             raw = proc.stdout.read(chunk)
@@ -305,6 +331,7 @@ def run(cfg):
             for echo in det.feed(iq.astype(np.complex64), t):
                 path = rec.save(echo, w["mhz"], RATE, det.frame_dt)
                 count += echo.kind == "meteoro"
+                last_echo = echo.start.timestamp()
                 print(f"{echo.start:%H:%M:%S} UTC  {echo.kind:<7} {echo.duration:5.2f} s  "
                       f"{echo.peak_db:5.1f} dB  {echo.offset_hz:+7.0f} Hz  ({count} meteoros)  {path.name}",
                       flush=True)
@@ -321,6 +348,10 @@ def run(cfg):
                 print(f"{now:%H:%M:%S} UTC  relógio ressincronizado ({(now - t).total_seconds():+.1f} s)",
                       flush=True)
                 t = now
+                resyncs += 1
+            if now.timestamp() >= next_health:
+                rec.health(det, 1, resyncs, last_echo)
+                next_health = now.timestamp() + every
     except KeyboardInterrupt:
         pass
     finally:
@@ -328,6 +359,7 @@ def run(cfg):
         proc.wait()
         if hour is not None and observed > 0:
             rec.coverage(hour, min(observed, 3600))
+        rec.health(det, 0, resyncs, last_echo)
     return 0
 
 

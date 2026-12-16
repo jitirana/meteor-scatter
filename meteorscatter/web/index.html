@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMS · Ceará Meteor Scatter</title>
+<meta name="description" content="Passive VHF radio meteor station in Ceará, Northeast Brazil: live meteor echo counts, history and station health.">
+<link rel="icon" href="static/cms-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="banner" src="static/cms-header.svg" alt="CMS · Ceará Meteor Scatter · passive VHF radio meteor station">
+  <div id="status-pill" class="pill">connecting…</div>
+</header>
+<div id="test-banner" class="test-banner" hidden>TEST DATA: the antenna is not installed yet. The numbers below are simulated to try the dashboard.</div>
+
+<main>
+  <p class="intro">The CMS (Ceará Meteor Scatter) is a passive VHF radio station in Ceará, Northeast Brazil.
+    It listens to distant FM broadcast transmitters and records the brief echoes reflected by the ionised
+    trails that meteors leave 80–120 km up in the atmosphere.</p>
+
+  <section class="tiles" id="tiles">
+    <div class="tile"><div class="label">Last hour</div><div class="value" id="k-hour">–</div><div class="sub">meteor echoes</div></div>
+    <div class="tile"><div class="label">Last 24 hours</div><div class="value" id="k-24h">–</div><div class="sub" id="k-long">&nbsp;</div></div>
+    <div class="tile"><div class="label">Today (local)</div><div class="value" id="k-today">–</div><div class="sub" id="k-tz">&nbsp;</div></div>
+    <div class="tile"><div class="label">Total</div><div class="value" id="k-total">–</div><div class="sub" id="k-since">&nbsp;</div></div>
+    <div class="tile"><div class="label">Last echo</div><div class="value small" id="k-last">–</div><div class="sub" id="k-freq">&nbsp;</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Meteor echoes per hour</h2>
+      <div class="ctl"><label>Show <select id="hours-sel"><option value="24">24 h</option><option value="48" selected>48 h</option><option value="168">7 days</option></select></label></div></div>
+    <div id="hourly-chart" class="chart"></div>
+    <p class="note">Local time. Grey columns: the receiver was not running (no data, not zero meteors).
+      Meteor rates peak before dawn, when our side of the Earth faces the direction of its orbit.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Meteor showers active now</h2>
+      <table class="tbl" id="showers-now"><thead><tr><th>Shower</th><th>Radiant</th><th>Activity</th><th>Peak</th></tr></thead><tbody></tbody></table>
+      <p class="note">A single radio station cannot see where a meteor comes from. Each echo gets the
+        <em>likely</em> source: a shower that is active and whose radiant is above our horizon, weighed
+        against the sporadic background.</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Likely sources</h2><div class="ctl"><label>since <input type="date" id="src-since"></label></div></div>
+      <div id="sources"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>History</h2>
+      <div class="ctl"><label>since <input type="date" id="hist-since"></label> <label>until <input type="date" id="hist-until"></label></div></div>
+    <div id="daily-chart" class="chart"></div>
+    <p class="note" id="daily-note">&nbsp;</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Monthly colorgramme</h2>
+      <div class="ctl"><button id="m-prev" aria-label="previous month">‹</button> <span id="m-label"></span> <button id="m-next" aria-label="next month">›</button></div></div>
+    <div id="month-chart" class="chart"></div>
+    <p class="note">Meteor echoes per local hour (columns) and day (rows), as in the RMOB colorgrammes. Hatched: not observed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Latest echoes</h2>
+    <div class="scroll"><table class="tbl" id="echoes"><thead><tr><th>Time (local)</th><th>UTC</th><th>Type</th><th>Duration</th><th>Strength</th><th>Likely source</th><th>GMN</th><th>Listen</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Strength: dB above the background. Long echoes (over 8 s) are usually aircraft or tropospheric
+      propagation, not meteors. GMN ✓: a meteor filmed by the Global Meteor Network cameras at the same second
+      near the reflection region. Listen: the distant FM station heard during the echo (kept 30 days).</p>
+  </section>
+
+  <section class="card">
+    <h2>Station health</h2>
+    <div class="htiles" id="health-tiles"></div>
+    <div class="grid2">
+      <div><h3>CPU temperature (°C), 24 h</h3><div id="h-temp" class="chart small"></div></div>
+      <div><h3>Receiver noise floor (dB), 24 h</h3><div id="h-noise" class="chart small"></div></div>
+    </div>
+    <p class="note" id="gmn-note">&nbsp;</p>
+  </section>
+
+  <section class="card about">
+    <h2>How it works</h2>
+    <p>An RTL-SDR receiver on a Raspberry Pi watches one FM channel whose transmitter is 500–1500 km away,
+      beyond the horizon, so normally nothing is heard. When a meteor burns up between us and the
+      transmitter, its ionised trail reflects the signal for a fraction of a second up to a few seconds.
+      The software measures the channel ten times per second, detects these bursts above the background,
+      and stores only what it identified: time, duration and strength of each echo, and the hours the
+      receiver was running.</p>
+    <p>Data stay on the station's computer; this page is served by it through a Cloudflare tunnel.
+      Results are also comparable with the <a href="https://www.rmob.org/" rel="noopener">RMOB</a>
+      radio network and the <a href="https://globalmeteornetwork.org/" rel="noopener">Global Meteor Network</a> cameras.</p>
+  </section>
+</main>
+<footer>CMS · Ceará Meteor Scatter · <span id="f-place">Ceará, Brazil</span> · <span id="f-loc"></span> · updated <span id="f-upd">–</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

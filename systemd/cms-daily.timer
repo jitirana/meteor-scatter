@@ -1,0 +1,9 @@
+[Unit]
+Description=CMS daily report at 08:30 local time
+
+[Timer]
+OnCalendar=*-*-* 08:30:00 America/Fortaleza
+Persistent=true
+
+[Install]
+WantedBy=timers.target
