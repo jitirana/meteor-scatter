@@ -142,7 +142,7 @@
 <path d="M1205 560 L1340 560" stroke="#222" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="785" cy="560" r="3.5" fill="#222"/>
 <path d="M785 560 L785 626.0 M774 626.0 L796 626.0 M774 634.0 L796 634.0 M785 634.0 L785 700" stroke="#222" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="801" y="634.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 68 pF</text>
+<text x="801" y="634.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 60 pF</text>
 <circle cx="925" cy="560" r="3.5" fill="#222"/>
 <path d="M925 560 L925 626.0 M914 626.0 L936 626.0 M914 634.0 L936 634.0 M925 634.0 L925 700" stroke="#222" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="941" y="634.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C3 120 pF</text>
@@ -151,8 +151,8 @@
 <text x="1081" y="634.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C5 120 pF</text>
 <circle cx="1205" cy="560" r="3.5" fill="#222"/>
 <path d="M1205 560 L1205 626.0 M1194 626.0 L1216 626.0 M1194 634.0 L1216 634.0 M1205 634.0 L1205 700" stroke="#222" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1221" y="634.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 68 pF</text>
-<text x="1040" y="735" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Capacitores cerâmicos NP0/C0G (≥ 100 V). C3/C5: 100 + 22 pF em paralelo se não achar 120.</text>
+<text x="1221" y="634.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 60 pF</text>
+<text x="1040" y="735" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Cerâmicos classe 1 (NP0, SL, N750), ≥ 500 V, ex. 121K 2KV. C1/C7 = 2 × 120 pF em série (60 pF).</text>
 <text x="735" y="770" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Bobinas: fio esmaltado 1 mm, 6 espiras, forma de 8 mm (broca), sem núcleo</text>
 <text x="735" y="789" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">L2 e L6 (195 nH): espiras afastadas → comprimento ~11 mm</text>
 <text x="735" y="808" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">L4 (215 nH): comprimento ~9 mm</text>

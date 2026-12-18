@@ -277,7 +277,8 @@ lista de material (cores dos resistores, códigos dos capacitores):
 ![Placa do beacon](docs/beacon-pcb.png)
 
 Construção do filtro passa-baixa 6 m (caixa metálica à parte, ligada por RG-58 curto). Bobinas de ar de fio 1 mm e
-capacitores NP0 de 500 V: o mesmo filtro serve ao módulo de 2 W (fase 2a) e ao linear até ~50 W (fase 2b):
+capacitores classe 1 de 500 V ou mais (C1 e C7 = 2 × 120 pF em série). Fica depois do módulo de 2 W (na fase 2b, antes do
+linear); com esses capacitores também aguenta ficar depois de um linear de até ~50 W que não tenha filtro próprio:
 
 ![Filtro passa-baixa 6 m](docs/beacon-filtro.png)
 
