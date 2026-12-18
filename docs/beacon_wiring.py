@@ -108,7 +108,7 @@ text(W / 2, 62, "Nano (ou Uno: mesmos pinos) · Si5351 · DS3231 (opcional) · a
 # ---------------------------------------------------------------- boards
 NX, NY, NW, NH = 60, 300, 230, 440
 board(NX, NY, NW, NH, "Arduino Nano", "USB: programar e monitor serial")
-nano = {"5V": 360, "GND": 400, "A4 SDA": 440, "A5 SCL": 480, "D6 KEY": 600, "D7 PTT": 650, "VIN": 700}
+nano = {"5V": 360, "GND": 400, "A4 SDA": 440, "A5 SCL": 480, "D6 KEY": 600, "D7 PTT": 650}
 R = NX + NW
 for name, y in nano.items():
     pin(R, y, name)
@@ -213,17 +213,18 @@ text(PX + 115, PY + 45, "(carregador de notebook)", 11.5, "middle", False, GREY)
 text(PX + 115, PY + 62, "+ vermelho · − preto", 11.5, "middle", False, GREY)
 BX, BY = 400, 830
 A(f'<rect x="{BX}" y="{BY}" width="200" height="80" rx="8" fill="#f4f6f8" stroke="{GREY}" stroke-width="1.8"/>')
-text(BX + 100, BY + 26, "Regulador LM2596", 14, "middle", True)
-text(BX + 100, BY + 45, "ajustar a saída p/ 9 V", 11.5, "middle", False, GREY)
-text(BX + 100, BY + 62, "(antes de ligar o Nano!)", 11.5, "middle", True, RED)
+text(BX + 100, BY + 26, "Regulador 7805", 14, "middle", True)
+text(BX + 100, BY + 45, "com dissipador; 104 na", 11.5, "middle", False, GREY)
+text(BX + 100, BY + 62, "entrada e na saída", 11.5, "middle", False, GREY)
 # + rail
 wire([(PX + 230, PY + 20), (BX, PY + 20)], RED)
 dot(340, PY + 20, RED)
 wire([(340, PY + 20), (340, 800), (KX + 80, 800), (KX + 80, KY + KH)], RED)
 text(800, 792, "+19–24 V para o chaveamento → módulo", 12, "middle", True, RED)
-# buck out -> VIN
-wire([(BX + 200, PY + 20), (640, PY + 20), (640, 740), (310, 740), (310, 700), (R, 700)], RED)
-text(470, 732, "9 V → VIN", 12, "middle", True, RED)
+# 7805 out -> Nano 5V pin
+wire([(BX + 200, PY + 20), (640, PY + 20), (640, 740), (320, 740), (320, 360)], ORANGE)
+dot(320, 360, RED)
+text(480, 732, "5 V → pino 5V do Nano (não VIN)", 12, "middle", True, ORANGE)
 # ground rail
 gy = 940
 wire([(PX + 115, PY + 80), (PX + 115, gy), (1040, gy)], BLK)
@@ -247,7 +248,7 @@ lines = [
     "   MHz no RTL-SDR e calibrar XTAL_HZ.",
     "2. Atenuador + módulo + filtro → carga 50 Ω.",
     "3. Antena ZEPP por último.",
-    "Nunca 19–24 V no VIN do Nano (máx. 12 V).",
+    "Nunca 19–24 V no Nano: só os 5 V do 7805.",
 ]
 for i, s_ in enumerate(lines):
     text(1145, 844 + i * 17, s_, 11.5, "start", i == 4)

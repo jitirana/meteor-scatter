@@ -30,8 +30,8 @@ PARTS = {
     "U1": ("nano", _nano(), "Arduino Nano", ""),
     "H2": ("header", {"SDA": (8, 9), "SCL": (9, 9), "VCC": (10, 9), "GND": (11, 9)}, "DS3231", "opcional"),
     "H1": ("header", {"SDA": (8, 11), "SCL": (9, 11), "VCC": (10, 11), "GND": (11, 11)}, "Si5351", ""),
-    "J2": ("pads", {"IN+": (36, 6), "IN-": (36, 8)}, "LM2596 entrada", ""),
-    "J7": ("pads", {"OUT-": (14, 10), "OUT+": (15, 10)}, "LM2596 saída 9 V", ""),
+    "J2": ("pads", {"IN+": (36, 6), "IN-": (36, 8)}, "7805 entrada", ""),
+    "J7": ("pads", {"OUT+": (10, 12), "OUT-": (11, 12)}, "7805 saída 5 V", ""),
     "J1": ("terminal", {"+": (37, 2), "-": (37, 4)}, "19–24 V", "fonte"),
     "J3": ("terminal", {"+": (37, 15), "-": (37, 17)}, "+V módulo 2 W", ""),
     "J4": ("pads", {"PTT": (18, 9), "GND": (20, 12)}, "PTT", "fase 2b"),
@@ -55,8 +55,7 @@ NETS = {
     "GND": ["U1.B13", "H1.GND", "H2.GND", "J1.-", "J2.IN-", "J7.OUT-", "J3.-", "J4.GND", "J5.GND", "J6.GND",
             "Q1.E", "Q3.E", "R6.2", "R8.2"],
     "+24V": ["J1.+", "J2.IN+", "Q2.S", "R4.2"],
-    "+9V": ["J7.OUT+", "U1.B14"],
-    "+5V": ["U1.B11", "H1.VCC", "H2.VCC"],
+    "+5V": ["U1.B11", "H1.VCC", "H2.VCC", "J7.OUT+"],
     "SDA": ["U1.B7", "H1.SDA", "H2.SDA"],
     "SCL": ["U1.B8", "H1.SCL", "H2.SCL"],
     "KEY": ["U1.T6", "R2.1"],
@@ -74,13 +73,12 @@ NETS = {
 
 # Solder side: tinned wire / solder bridges along these hole paths (each step straight).
 TRACES = {
-    "GND": [[(14, 7), (14, 9), (11, 9), (11, 24)], [(14, 9), (14, 10)], [(11, 24), (38, 24), (38, 4), (37, 4)],
+    "GND": [[(14, 7), (14, 9), (11, 9), (11, 24)], [(11, 24), (38, 24), (38, 4), (37, 4)],
             [(36, 8), (38, 8)], [(37, 17), (38, 17)], [(37, 21), (38, 21)], [(20, 12), (20, 24)],
             [(21, 11), (21, 24)], [(25, 7), (25, 24)], [(26, 21), (26, 24)], [(30, 23), (30, 24)],
             [(36, 23), (36, 24)]],
     "+24V": [[(37, 2), (34, 2), (34, 12), (32, 12)], [(34, 6), (36, 6)]],
-    "+9V": [[(15, 7), (15, 10)]],
-    "+5V": [[(12, 7), (12, 8), (10, 8), (10, 11)]],
+    "+5V": [[(12, 7), (12, 8), (10, 8), (10, 12)]],
     "SDA": [[(8, 7), (8, 11)]],
     "SCL": [[(9, 7), (9, 11)]],
     "KEY": [[(7, 1), (7, 3), (17, 3), (17, 6), (20, 6)]],
@@ -243,7 +241,7 @@ RES_BANDS = {"4,7 kΩ": ["#f2d21b", "#8b3fc4", "#d62728", "#c8a23a"],
 
 
 def draw_top(v):
-    used_nano = {"T5": "D7", "T6": "D6", "B7": "A4", "B8": "A5", "B11": "5V", "B13": "GND", "B14": "VIN"}
+    used_nano = {"T5": "D7", "T6": "D6", "B7": "A4", "B8": "A5", "B11": "5V", "B13": "GND"}
     for ref, (kind, pins, value, label) in PARTS.items():
         pts = list(pins.values())
         if kind == "nano":
@@ -380,7 +378,7 @@ def draw_bottom(v):
             text(v.xy(8, 4)[0], v.xy(8, 4)[1] + 4, "Nano (por cima)", 12, "middle", True, "#1d4f8a")
             for name, (c, r) in pins.items():
                 lab = (NANO_TOP if name[0] == "T" else NANO_BOT)[int(name[1:])]
-                if lab in ("D6", "D7", "A4", "A5", "5V", "VIN") or (lab == "GND" and name[0] == "B"):
+                if lab in ("D6", "D7", "A4", "A5", "5V") or (lab == "GND" and name[0] == "B"):
                     px, py = v.xy(c, r)
                     text(px, py + (-11 if name[0] == "T" else 20), lab, 9.5, "middle", True, "#1d4f8a")
             continue
@@ -390,8 +388,8 @@ def draw_bottom(v):
         x2, _ = v.xy(c2, r1)
         _, y1 = v.xy(c1, r1)
         text((x1 + x2) / 2, y1 - 12, ref, 10, "middle", True, "#334")
-    for (c, r, s) in ((37, 2, "+24"), (37, 4, "−"), (37, 15, "+V"), (37, 17, "−"), (36, 6, "LM+"),
-                      (36, 8, "LM−"), (15, 10, "9V"), (14, 10, "−"), (26, 19, "CLK0"), (37, 19, "RF"),
+    for (c, r, s) in ((37, 2, "+24"), (37, 4, "−"), (37, 15, "+V"), (37, 17, "−"), (36, 6, "78+"),
+                      (36, 8, "78−"), (10, 12, "5V"), (11, 12, "−"), (26, 19, "CLK0"), (37, 19, "RF"),
                       (18, 9, "PTT")):
         x, y = v.xy(c, r)
         text(x + (14 if v.mirror else -14), y + 4, s, 9.5, "start" if v.mirror else "end", True, "#8a1c1c")
@@ -402,7 +400,7 @@ def legend(x, y):
         ("Lista de material", None, True),
         ("Placa universal ilhada (ilhas separadas), passo 2,54 mm,", None, False),
         ("fenolite ou fibra de vidro, 10 × 15 cm (usa 40 × 26 furos ≈ 10 × 7 cm;", None, False),
-        ("a sobra fixa o Si5351, o DS3231 e o LM2596).", None, False),
+        ("a sobra fixa o Si5351 e o DS3231).", None, False),
         ("", None, False),
         ("R2, R4, R5  4,7 kΩ  amarelo · violeta · vermelho · ouro", "4,7 kΩ", False),
         ("R3          10 kΩ  marrom · preto · laranja · ouro", "10 kΩ", False),
@@ -412,6 +410,7 @@ def legend(x, y):
         ("C1  220 nF  cerâmico/poliéster, marcado 224 (≥ 50 V)", "cap", False),
         ("C3  100 nF  cerâmico, marcado 104", "cap", False),
         ("Q1, Q3  2N2222A (TO-92)   Q2  IRF9540N (TO-220)", None, False),
+        ("7805 (fora da placa) + dissipador, 104 na entrada e na saída", None, False),
         ("U1  barra fêmea 2 × 15 p/ o Nano", None, False),
         ("H1, H2  barra macho 4 pinos (cabos Dupont)", None, False),
         ("J1, J3  borne KRE 2 vias passo 5,08 mm", None, False),
@@ -434,9 +433,9 @@ def connections(x, y):
     rows = [
         ("Ligações para fora da placa", True),
         ("J1 +/−      fonte 19–24 V (carregador de notebook)", False),
-        ("J2 LM+/LM−  entrada do LM2596 (IN+ / IN−)", False),
-        ("J7 9V/−     saída do LM2596 (OUT+ / OUT−) → ajuste 9 V", False),
-        ("            ANTES de encaixar o Nano", False),
+        ("J2 78+/78−  entrada do 7805 (IN / GND)", False),
+        ("J7 5V/−     saída do 7805 (OUT / GND) → pino 5V", False),
+        ("            7805 fora da placa, com dissipador", False),
         ("H1          Si5351: VIN · GND · SCL · SDA (Dupont)", False),
         ("H2          DS3231: VCC · GND · SCL · SDA (opcional)", False),
         ("J5 CLK0/GND coaxial fino curto do CLK0 do Si5351", False),
@@ -458,7 +457,7 @@ def notes(x, y):
         ("   a placa está espelhada (coluna 1 à direita); confira sempre pelos números das bordas.", False),
         ("2. Lado da solda: solde as pernas e faça as trilhas com fio estanhado deitado sobre as ilhas (ou pontes de", False),
         ("   solda entre ilhas vizinhas). Cada cor é uma ligação; trilhas de cores diferentes nunca se tocam.", False),
-        ("3. Antes de encaixar o Nano: ligue a fonte, ajuste o LM2596 para 9 V em J7 e confira 0 V entre J3 + e −.", False),
+        ("3. Antes de encaixar o Nano: ligue a fonte, confira 4,9–5,1 V em J7 e 0 V entre J3 + e −.", False),
         ("4. Os nomes dos pinos estão escritos nas placas do Nano, do Si5351 e do DS3231: ligue pelos nomes.", False),
         ("   2N2222A (TO-92, E-B-C de frente): lado chato p/ a esquerda, E embaixo. IRF9540N de frente: G-D-S.", False),
         ("   Há 2N2222 com outra ordem de pinos: confira no datasheet do que você comprar.", False),
@@ -478,7 +477,7 @@ def main(path):
     A('<title>Placa do beacon 6 m</title>')
     A(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     text(W / 2, 36, "Beacon 6 m PU7NOW/B — montagem em placa universal", 22, "middle", True)
-    text(W / 2, 59, "Nano · Si5351 · DS3231 · LM2596 · atenuador 10 dB · chaveamento suave · PTT   "
+    text(W / 2, 59, "Nano · Si5351 · DS3231 · 7805 · atenuador 10 dB · chaveamento suave · PTT   "
          "(o filtro passa-baixa fica numa caixa metálica à parte)", 13, "middle", False, GREY)
     top = View(60, 140, False)
     draw_board(top, "Vista por cima (lado dos componentes)", "coluna 1 à esquerda · linhas A–Z")
