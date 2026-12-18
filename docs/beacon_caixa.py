@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import beacon_pcb  # noqa: E402
 
-W, H = 1400, 1330
+W, H = 1700, 1330
 BLK, GREY, RED, ORANGE, GREEN, BLUE, PURPLE = "#222", "#55606e", "#d62728", "#e07b00", "#2f7d4f", "#1f5fa8", "#6d3fc0"
 o = []
 A = o.append
@@ -86,10 +86,10 @@ A('<title>Caixa do beacon 6 m</title>')
 A(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(W / 2, 38, "Beacon 6 m PU7NOW/B — montagem na caixa metálica", 22, "middle", True)
 text(W / 2, 62, "placa, módulo de 2 W e 7805 numa caixa só · o filtro passa-baixa fica na caixinha dele "
-     "(beacon-filtro.png), ligado por RG-58 curto", 13, "middle", False, GREY)
+     "(beacon-filtro.png), parafusada por fora da caixa", 13, "middle", False, GREY)
 
 # ============================================================ 1. top view
-panel(30, 85, 1340, 600, "1. Vista de cima (tampa aberta)",
+panel(30, 85, 1640, 600, "1. Vista de cima (tampa aberta)",
       f"caixa metálica, medidas por dentro ≈ {BOX_W / 10:.0f} × {BOX_D / 10:.0f} × {BOX_H / 10:.0f} cm · "
       "escala aproximada 1:1 em mm")
 x0, y0 = m(0, 0)
@@ -97,10 +97,10 @@ x1, y1 = m(BOX_W, BOX_D)
 rect(x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16, "#b9c0c8", "#6b7580", 2, 6)
 rect(x0, y0, x1 - x0, y1 - y0, "#e9edf1", "#6b7580", 1.5, 2)
 dim(x0, y1 + 34, x1, y1 + 34, f"{BOX_W} mm (por dentro)")
-line(f"M985 {y0} L985 {y1}", GREY, 1.2)
+line(f"M1210 {y0} L1210 {y1}", GREY, 1.2)
 for yy in (y0, y1):
-    line(f"M979 {yy} L991 {yy}", GREY, 1.2)
-text(978, (y0 + y1) / 2 + 4, f"{BOX_D} mm", 12, "end", True, GREY)
+    line(f"M1204 {yy} L1216 {yy}", GREY, 1.2)
+text(1203, (y0 + y1) / 2 + 4, f"{BOX_D} mm", 12, "end", True, GREY)
 
 # board
 bx, by, bw, bh = BOARD
@@ -171,15 +171,55 @@ for cx, cy, col in ((min_x, min_y, BLUE), (mout_x, mout_y, BLUE), (mvp_x, mvp_y,
     A(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{col}" stroke="#fff"/>')
 
 # right wall: power jack, RF out
-pjx, pjy = m(BOX_W, 10)
+pjx, pjy = m(BOX_W, 80)
 rect(pjx - 4, pjy - 14, 26, 28, "#333", "#000", 1.2, 4)
 text(pjx + 30, pjy - 2, "entrada 19,5 V", 12, "start", True, RED)
 text(pjx + 30, pjy + 14, "(P4 de painel ou prensa-cabo)", 11, "start", False, GREY)
 rfx, rfy = m(BOX_W, my + 12)
 rect(rfx - 4, rfy - 14, 26, 28, "#c9ced6", "#555", 1.2, 4)
 A(f'<circle cx="{rfx + 9}" cy="{rfy}" r="6" fill="#fff" stroke="#555"/>')
-text(rfx + 30, rfy - 2, "RF saída (BNC ou SO-239)", 12, "start", True, BLUE)
-text(rfx + 30, rfy + 14, "→ RG-58 curto → filtro 6 m", 11, "start", False, GREY)
+# 6 m low-pass filter in its own box, bolted outside the right wall
+FW, FH = 100, 50                                     # mm
+fx0, fy0 = x1 + 8 + 14, rfy - FH * S / 2
+rect(fx0, fy0, FW * S, FH * S, "#d7dce1", "#6b7580", 2, 4)
+rect(fx0 + 6, fy0 + 6, FW * S - 12, FH * S - 12, "#eef1f4", "#9aa3ab", 1, 2)
+text(fx0 + FW * S / 2, fy0 - 10, "Filtro passa-baixa 6 m (caixinha ≈ 10 × 5 × 3 cm)", 12.5, "middle", True, GREEN)
+rect(rfx - 2, rfy - 7, fx0 - rfx + 22, 14, "#b8bcc2", "#555", 1.2, 3)
+text(fx0 + 2, fy0 + FH * S + 18, "← emenda BNC", 11.5, "start", True, BLUE)
+text(fx0 + 2, fy0 + FH * S + 34, "macho-macho", 11, "start", False, GREY)
+for by_ in (fy0 + 18, fy0 + FH * S - 18):
+    A(f'<circle cx="{fx0 + 14}" cy="{by_}" r="6" fill="#9aa3ab" stroke="#444"/>')
+    A(f'<circle cx="{fx0 + 14}" cy="{by_}" r="2" fill="#333"/>')
+text(fx0 + 28, fy0 + FH * S - 14, "2 parafusos M3 na parede", 10.5, "start", False, GREY)
+# simplified ladder C1 L2 C3 L4 C5 L6 C7
+gy = fy0 + FH * S - 40
+xs_ = [fx0 + 50 + i * 65 for i in range(4)]
+line(f"M{fx0 + 20} {rfy} L{xs_[0]} {rfy}", BLUE, 2.5)
+for i, xc in enumerate(xs_):
+    line(f"M{xc} {rfy} L{xc} {rfy + 16}", BLK, 1.5)
+    line(f"M{xc - 9} {rfy + 16} L{xc + 9} {rfy + 16}", BLK, 2.5)
+    line(f"M{xc - 9} {rfy + 22} L{xc + 9} {rfy + 22}", BLK, 2.5)
+    line(f"M{xc} {rfy + 22} L{xc} {gy}", BLK, 1.5)
+    text(xc + 11, rfy + 24, ["C1", "C3", "C5", "C7"][i], 10, "start", True)
+    if i < 3:
+        xa, xb = xc, xs_[i + 1]
+        d = f"M{xa} {rfy}"
+        n = 5
+        step = (xb - xa - 10) / n
+        d += f" L{xa + 5} {rfy}"
+        for k in range(n):
+            d += f" a{step / 2} {step / 2} 0 0 1 {step} 0"
+        d += f" L{xb} {rfy}"
+        line(d, "#c87533", 2)
+        text((xa + xb) / 2, rfy - 14, ["L2", "L4", "L6"][i], 10, "middle", True, "#c87533")
+line(f"M{xs_[0] - 10} {gy} L{xs_[-1] + 10} {gy}", BLK, 1.5)
+text(xs_[-1] + 14, gy + 4, "GND", 9.5, "start", True)
+oxr = fx0 + FW * S
+line(f"M{xs_[-1]} {rfy} L{oxr} {rfy}", BLUE, 2.5)
+rect(oxr - 2, rfy - 14, 24, 28, "#c9ced6", "#555", 1.2, 4)
+A(f'<circle cx="{oxr + 10}" cy="{rfy}" r="6" fill="#fff" stroke="#555"/>')
+text(oxr - 4, fy0 + FH * S + 18, "saída: BNC ou SO-239", 11.5, "end", True, BLUE)
+text(oxr - 4, fy0 + FH * S + 34, "→ cabo da antena", 11, "end", False, GREY)
 
 # 7805 on the right wall
 vx, vy = m(BOX_W, 100)
@@ -200,8 +240,8 @@ A(f'<circle cx="{cpx}" cy="{cpy}" r="11" fill="#1f3a93" stroke="#0d1d4a"/>')
 text(cpx + 16, cpy + 4, "1000 µF + 104", 11, "start", True, "#1f3a93")
 
 # wires
-wire([(pjx - 4, pjy - 5), j1p], RED)
-wire([(pjx - 4, pjy + 5), (j1n[0] + 30, pjy + 5), j1n], BLK)
+wire([(pjx - 4, pjy - 5), (pjx - 30, pjy - 5), (pjx - 30, m(0, 4)[1]), (j1p[0] + 20, m(0, 4)[1]), (j1p[0] + 20, j1p[1]), j1p], RED)
+wire([(pjx - 4, pjy + 5), (pjx - 22, pjy + 5), (pjx - 22, m(0, 7)[1]), (j1n[0] + 30, m(0, 7)[1]), (j1n[0] + 30, j1n[1]), j1n], BLK)
 wire([j2p, (j2p[0] + 40, j2p[1]), (vx - 52, vy - 40), (vx - 52, vy - 11)], RED)
 wire([j2n, (j2n[0] + 30, j2n[1]), (vx - 70, vy - 30), (vx - 70, vy), (vx - 52, vy)], BLK)
 wire([(vx - 52, vy + 11), (vx - 52, vy + 40), (j7p[0], vy + 40), j7p], ORANGE)
@@ -218,7 +258,7 @@ for i, (col, s) in enumerate(((RED, "19,5 V"), (ORANGE, "5 V do 7805"), (BLK, "G
     text(x0 + i * 170 + 38, ly + 5, s, 12)
 
 # notes at the right of panel 1
-nx0 = 1010
+nx0 = 1300
 notes = [
     ("Arrumação", True),
     ("• Placa nos 4 espaçadores M3 de 10 mm.", False),
@@ -232,6 +272,8 @@ notes = [
     ("• RF só por coaxial: J6 → módulo →", False),
     ("  conector de painel → filtro.", False),
     ("• Si5351 longe do módulo de 2 W.", False),
+    ("• Filtro na caixinha dele, preso por fora", False),
+    ("  na parede direita (só sai RF filtrada).", False),
 ]
 for i, (s, b) in enumerate(notes):
     text(nx0, OY + 10 + i * 20, s, 14 if b else 12, "start", b)
@@ -261,7 +303,7 @@ text(fx - 30, fy + 74, "Sem espaçador? Pés de borracha + fita dupla-face não 
 text(fx - 30, fy + 90, "e as soldas não podem encostar no fundo metálico (curto!).", 11.5, "start", True, RED)
 
 # ============================================================ 3. 7805 detail
-panel(700, 705, 670, 360, "3. 7805 na parede (vista de dentro da caixa)", "a aba do 7805 é o GND: pode encostar direto na "
+panel(700, 705, 970, 360, "3. 7805 na parede (vista de dentro da caixa)", "a aba do 7805 é o GND: pode encostar direto na "
       "caixa, sem isolante")
 wx, wy = 760, 790
 rect(wx, wy, 40, 250, "#b9c0c8", "#6b7580", 1.5, 2)
@@ -290,14 +332,14 @@ text(tx + 60, ty + 190, "O 7805 aquece ~1 W: a parede metálica basta.", 12)
 text(tx + 60, ty + 206, "Caixa plástica? Use um dissipador de clip.", 12, "start", False, GREY)
 
 # ============================================================ 4. box and parts
-panel(30, 1085, 1340, 225, "4. Caixa e ferragens", "")
+panel(30, 1085, 1640, 225, "4. Caixa e ferragens", "")
 rows = [
     "• Caixa metálica (alumínio ou aço) com tampa, por dentro pelo menos 22 × 13 × 6 cm. Ex.: caixa de alumínio para projetos 22 × 15 × 7 cm.",
     "  Se for maior, tudo bem; a placa pode ser cortada para 12 × 10 cm se a caixa for menor (a parte direita da placa está livre).",
     "• Espaçadores sextavados M3 × 10 mm: 4 (placa) + 2 a 4 (Si5351). Parafusos M3 × 6 mm: ~16. Porcas M3, 1 terminal olhal M3.",
-    "• Furação: 4 furos de 3,2 mm no fundo (placa), 4 para o módulo, 1 de 3,2 mm na parede (7805), furo do USB, entrada da fonte e conector de RF.",
+    "• Furação: 4 furos de 3,2 mm no fundo (placa), 4 para o módulo, 1 na parede (7805), 2 na parede direita (filtro), furo do USB, entrada da fonte e conector de RF.",
     "• Entrada da fonte: P4 fêmea de painel (com o adaptador da ponta azul da HP) ou prensa-cabo PG7 passando o cabo da HP cortado.",
-    "• Filtro 6 m: na caixinha própria (~10 × 5 × 3 cm, beacon-filtro.png), presa do lado de fora ou ao lado, com RG-58 curto.",
+    "• Filtro 6 m: caixinha própria (~10 × 5 × 3 cm, beacon-filtro.png) parafusada por fora na parede direita (2 parafusos M3 + porca), ligada por emenda BNC macho-macho.",
     "• Pasta térmica para o 7805 e o módulo de 2 W. Ilhós de borracha nos furos por onde passam fios.",
 ]
 for i, s in enumerate(rows):
