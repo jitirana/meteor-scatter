@@ -16,7 +16,7 @@ o = []
 A = o.append
 
 BOX_W, BOX_D, BOX_H = 220, 130, 60          # inside, mm
-MODULE = (168, 18, 42, 46)                   # 2 W module on the floor
+MODULE = (150, 24, 50, 50)                   # 2 W module (50 x 50 x 15 mm, finned heatsink down) on the floor
 S = 3.0                                      # px per mm (top view)
 OX, OY = 110, 175
 
@@ -162,24 +162,30 @@ for k in (1, 9):
 mx, my, mw, mh = MODULE
 qx, qy = m(mx, my)
 rect(qx, qy, mw * S, mh * S, "#7a3b2e", "#3d1c15", 1.5, 4)
-text(qx + mw * S / 2, qy + 26, "Módulo 2 W", 12.5, "middle", True, "#ffffff")
-text(qx + mw * S / 2, qy + 44, "parafusado no fundo", 10.5, "middle", False, "#f3dcd6")
-text(qx + mw * S / 2, qy + 58, "(o fundo é o dissipador)", 10.5, "middle", False, "#f3dcd6")
-min_x, min_y = m(mx, my + 34)
-mout_x, mout_y = m(mx + mw, my + 12)
-mvp_x, mvp_y = m(mx + 12, my + mh)
-mvn_x, mvn_y = m(mx + 28, my + mh)
+text(qx + mw * S / 2, qy + 44, "Módulo 2 W", 12.5, "middle", True, "#ffffff")
+text(qx + mw * S / 2, qy + 62, "5 × 5 × 1,5 cm", 10.5, "middle", False, "#f3dcd6")
+text(qx + mw * S / 2, qy + 76, "aletas para baixo,", 10.5, "middle", False, "#f3dcd6")
+text(qx + mw * S / 2, qy + 90, "sobre os furos de ventilação", 10.5, "middle", False, "#f3dcd6")
+# two aluminium clamps holding the heatsink base to the floor (top and bottom edges, away from the parts)
+for cy_ in (my - 2, my + mh - 2):
+    bx, by = m(mx + 8, cy_)
+    rect(bx, by, 34 * S, 4 * S, "#b9c0c8", "#6b7580", 1.2, 1)
+text(qx + mw * S / 2, m(0, my + mh + 2)[1] + 14, "2 presilhas de alumínio na base do dissipador", 10.5, "middle", True, GREY)
+min_x, min_y = m(mx, my + 37)
+mout_x, mout_y = m(mx + mw, my + 37)
+mvp_x, mvp_y = m(mx + 31, my)
+mvn_x, mvn_y = m(mx + 36, my)
 for cx, cy, col in ((min_x, min_y, BLUE), (mout_x, mout_y, BLUE), (mvp_x, mvp_y, RED), (mvn_x, mvn_y, BLK)):
     A(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{col}" stroke="#fff"/>')
-text(mvp_x - 4, mvp_y + 18, "+", 12, "middle", True, RED)
-text(mvn_x + 4, mvn_y + 18, "−", 12, "middle", True)
+text(mvp_x - 4, mvp_y + 20, "+", 12, "middle", True, "#ffffff")
+text(mvn_x + 4, mvn_y + 20, "−", 12, "middle", True, "#ffffff")
 
 # right wall: power jack, RF out
 pjx, pjy = m(BOX_W, 86)
 rect(pjx - 4, pjy - 14, 26, 28, "#333", "#000", 1.2, 4)
 text(pjx + 30, pjy - 2, "entrada 19,5 V", 12, "start", True, RED)
 text(pjx + 30, pjy + 14, "(P4 de painel ou prensa-cabo)", 11, "start", False, GREY)
-rfx, rfy = m(BOX_W, my + 12)
+rfx, rfy = m(BOX_W, my + 8)
 rect(rfx - 4, rfy - 14, 26, 28, "#c9ced6", "#555", 1.2, 4)
 A(f'<circle cx="{rfx + 9}" cy="{rfy}" r="6" fill="#fff" stroke="#555"/>')
 # 6 m low-pass filter in its own box, bolted outside the right wall
@@ -241,10 +247,10 @@ A(f'<ellipse cx="{cap_x}" cy="{vy - 6}" rx="7" ry="5" fill="#e9a23b" stroke="#8a
 A(f'<ellipse cx="{cap_x}" cy="{vy + 6}" rx="7" ry="5" fill="#e9a23b" stroke="#8a5a12"/>')
 
 # C6 104 right at the module supply terminals
-c6x, c6y = (mvp_x + mvn_x) / 2, mvp_y + 30
+c6x, c6y = (mvp_x + mvn_x) / 2 + 40, mvp_y - 22
 A(f'<ellipse cx="{c6x}" cy="{c6y}" rx="9" ry="7" fill="#e9a23b" stroke="#8a5a12"/>')
-line(f"M{mvp_x} {mvp_y} L{c6x - 8} {c6y} M{mvn_x} {mvn_y} L{c6x + 8} {c6y}", "#8a8a8a", 1.5)
-text(c6x - 14, c6y + 4, "C6 104", 10.5, "end", True)
+line(f"M{mvp_x} {mvp_y} L{mvp_x} {c6y + 10} L{c6x - 8} {c6y} M{mvn_x} {mvn_y} L{c6x + 8} {c6y}", "#8a8a8a", 1.5)
+text(c6x + 14, c6y + 4, "C6 104", 10.5, "start", True)
 
 # wires
 L = LUG
@@ -253,8 +259,11 @@ wire([jp, (pjx - 40, jp[1]), (pjx - 40, L[2][1] - 40), (L[2][0], L[2][1] - 40), 
 wire([jn, (pjx - 30, jn[1]), (pjx - 30, L[1][1] - 30), (L[1][0], L[1][1] - 30), (L[1][0], L[1][1] - 12)], BLK)
 wire([(pjx - 40, jp[1] + 2), (pjx - 40, vy - 30), (vx - 52, vy - 30), (vx - 52, vy - 11)], RED)
 wire([(vx - 52, vy), (vx - 64, vy), (vx - 64, L[1][1] + 50), (L[1][0] + 4, L[1][1] + 50), (L[1][0] + 4, L[1][1] + 12)], BLK)
-wire([(L[3][0], L[3][1] - 12), (L[3][0], mvp_y + 60), (mvp_x, mvp_y + 60), (mvp_x, mvp_y)], RED)
-wire([(L[1][0] - 4, L[1][1] - 12), (L[1][0] - 4, mvn_y + 48), (mvn_x, mvn_y + 48), (mvn_x, mvn_y)], BLK)
+top_r, top_b = m(0, my - 12)[1], m(0, my - 7)[1]
+xb = m(mx - 12, 0)[0]
+wire([(L[3][0], L[3][1] - 12), (L[3][0], top_r), (mvp_x, top_r), (mvp_x, mvp_y)], RED)
+wire([(L[1][0] - 4, L[1][1] - 12), (L[1][0] - 4, L[1][1] - 26), (xb, L[1][1] - 26), (xb, top_b), (mvn_x, top_b),
+      (mvn_x, mvn_y)], BLK)
 wire([(vx - 52, vy + 11), (vx - 52, vy + 30), (u5v[0], vy + 30), u5v], ORANGE)
 wire([(vx - 64, L[1][1] + 50), (ugb[0], L[1][1] + 50), ugb], BLK)
 xr = m(UX + UW + 3, 0)[0]
@@ -264,9 +273,11 @@ wire([ugt, (ugt[0], uy0 - 26), (xr - 8, uy0 - 26), (xr - 8, L[7][1] - 66), (L[7]
 wire([(si_pins[0], sy0 - 2), (si_pins[0], uy0 + UH * S + 30), (ua4[0], uy0 + UH * S + 30), ua4], GREY, 2, "5 3")
 # RF: Si5351 SMA -> 10 dB attenuator -> module RF in
 wire([(sma[0] + 15, sma[1]), (atx0, aty0)], BLUE, 5)
-wire([(atx0 + 16 * S, aty0), (min_x - 30, aty0), (min_x - 30, min_y), (min_x, min_y)], BLUE, 5)
-wire([(mout_x, mout_y), (rfx - 4, rfy)], BLUE, 5)
-text(min_x - 36, (aty0 + min_y) / 2, "coaxial fino (SMA)", 11, "end", True, BLUE)
+xc = m(mx - 32, 0)[0]
+wire([(atx0 + 16 * S, aty0), (xc, aty0), (xc, min_y), (min_x, min_y)], BLUE, 5)
+xo = m(mx + mw + 10, 0)[0]
+wire([(mout_x, mout_y), (xo, mout_y), (xo, rfy), (rfx - 4, rfy)], BLUE, 5)
+text(xc - 6, (aty0 + min_y) / 2, "coaxial fino (SMA)", 11, "end", True, BLUE)
 
 # legend under the box
 ly = y1 + 70
@@ -288,8 +299,9 @@ notes = [
     ("  Dupont curtos: VIN→5V, GND, SDA→A4, SCL→A5.", False),
     ("• Ponte de 9 terminais no fundo, presa", False),
     ("  com espaçadores (terminais longe do fundo).", False),
-    ("• Módulo de 2 W direto no fundo (com", False),
-    ("  pasta térmica): o fundo tira o calor.", False),
+    ("• Módulo de 2 W com o dissipador de aletas", False),
+    ("  para baixo, preso por 2 presilhas; furos de", False),
+    ("  ventilação no fundo e na tampa, por cima.", False),
     ("• 7805 e entrada da fonte na parede direita.", False),
     ("• RF só por coaxial: Si5351 → 10 dB →", False),
     ("  módulo → conector de painel → filtro.", False),
@@ -360,10 +372,10 @@ rows = [
     "• Caixa metálica (alumínio ou aço) com tampa, por dentro pelo menos 22 × 13 × 6 cm. Ex.: caixa de alumínio para projetos 22 × 15 × 7 cm.",
     "  Se for maior, tudo bem: o desenho é só a arrumação mínima.",
     "• Espaçadores de nylon M3 × 10 mm: 4 (Uno) + 2 (Si5351) + 2 (ponte). Parafusos M3 × 6 mm: ~20. Porcas M3. Atenuador SMA 10 dB (≥ 1 W).",
-    "• Furação: 8 furos de 3,2 mm no fundo (Uno, Si5351, ponte), 4 para o módulo, 1 na parede (7805), furo do USB-B, entrada da fonte e conector de RF.",
+    "• Furação: 8 furos de 3,2 mm no fundo (Uno, Si5351, ponte), 4 para as presilhas do módulo, ~12 de 5 mm de ventilação embaixo dele (e na tampa, por cima), 1 na parede (7805), furo do USB-B, entrada da fonte e conector de RF.",
     "• Entrada da fonte: P4 fêmea de painel (com o adaptador da ponta azul da HP) ou prensa-cabo PG7 passando o cabo da HP cortado.",
     "• Filtro 6 m: caixinha própria (~10 × 5 × 3 cm, beacon-filtro.png), à parte, ligada por RG-58 curto (10–30 cm) com BNC macho nas duas pontas.",
-    "• Pasta térmica para o 7805 e o módulo de 2 W. Ilhós de borracha nos furos por onde passam fios.",
+    "• Pasta térmica para o 7805. Pés de borracha ≥ 10 mm (o ar entra por baixo do módulo). Ilhós de borracha nos furos por onde passam fios.",
 ]
 for i, s in enumerate(rows):
     text(50, 1140 + i * 22, s, 12.5)
