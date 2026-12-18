@@ -280,6 +280,10 @@ Construção do filtro passa-baixa 6 m (caixa metálica à parte):
 
 ![Filtro passa-baixa 6 m](docs/beacon-filtro.png)
 
+Montagem na caixa metálica (placa nos espaçadores, módulo de 2 W no fundo, 7805 na parede, medidas da caixa):
+
+![Caixa do beacon](docs/beacon-caixa.png)
+
 - **Firmware:** `beacon/PU7NOW_Beacon/PU7NOW_Beacon.ino` (Arduino IDE; usa só `Wire` e `SoftwareSerial`,
   driver próprio do Si5351). Configuração no topo do sketch: frequência, `XTAL_HZ` (calibração),
   velocidade, janela de horário (local) e pinos.
@@ -312,7 +316,8 @@ Construção do filtro passa-baixa 6 m (caixa metálica à parte):
 
 Desenhos: `python3 docs/beacon_6m.py docs/beacon-6m.svg`, `python3 docs/beacon_wiring.py docs/beacon-wiring.svg`,
 `python3 docs/beacon_pcb.py docs/beacon-pcb.svg` (confere a placa contra a lista de ligações antes de desenhar) e
-`python3 docs/beacon_filtro.py docs/beacon-filtro.svg`.
+`python3 docs/beacon_filtro.py docs/beacon-filtro.svg` e
+`python3 docs/beacon_caixa.py docs/beacon-caixa.svg`.
 
 ## Testes
 `python3 -m pytest -q` (não precisa de rádio).
