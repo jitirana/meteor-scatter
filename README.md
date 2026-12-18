@@ -287,12 +287,12 @@ Construção do filtro passa-baixa 6 m (caixa metálica à parte):
   (~25 s), 0,5 s sem portadora, depois **portadora contínua** até o próximo ciclo (~78 % do tempo).
   É a portadora que o receptor distante mede; o meteoro a reflete por 0,1 a alguns segundos.
 - **Relógio (`TIME_SOURCE` no topo do sketch):**
-  - `TIME_RTC` (padrão): módulo **DS3231** na mesma I2C do Si5351 (VCC 5 V, GND, SDA → A4, SCL → A5).
+  - `TIME_RTC`: módulo **DS3231** na mesma I2C do Si5351 (VCC 5 V, GND, SDA → A4, SCL → A5).
     Acerte uma vez pelo monitor serial (115200, "Nova linha"): `T 03:15:00` = hora **UTC** (local + 3).
     A bateria de botão guarda a hora; se o relógio parar ou sumir, o beacon não transmite.
   - `TIME_GPS`: GPS NEO-6M (TX do GPS → D4); se o GPS cair, segue o relógio por 1 h e depois para.
-  - `TIME_NONE`: sem relógio; transmite sempre que estiver ligado (limite o horário com um timer
-    de tomada na fonte).
+  - `TIME_NONE` (padrão por enquanto, até o DS3231 ser instalado): sem relógio; transmite sempre que
+    estiver ligado (limite o horário com um timer de tomada na fonte). Com o DS3231, troque para `TIME_RTC`.
 - **Horário:** 00-08 h local por padrão (o pico dos meteoros é de madrugada), com `TIME_RTC` ou `TIME_GPS`.
 - **Arduino:** Nano ou Uno, mesmo sketch e mesmos pinos.
 - **Saídas do Nano:** D6 `KEY` (chaveamento suave da alimentação do módulo de 2 W: sem cliques) e
