@@ -84,7 +84,7 @@ def inductor(x, y, length, label, sub=""):
 
 text(W / 2, 38, "Filtro passa-baixa 6 m — construção (7 polos, Chebyshev 0,1 dB, 50 Ω, corte ~58 MHz)", 21,
      "middle", True)
-text(W / 2, 61, "Entre a saída do módulo de 2 W e a antena. Tira as harmônicas da onda quadrada do Si5351 "
+text(W / 2, 61, "Serve às fases 2a (módulo de 2 W) e 2b (linear até ~50 W). Tira as harmônicas da onda quadrada do Si5351 "
      "(a 2ª cai em 100,13 MHz, na faixa FM).", 13, "middle", False, GREY)
 
 # ============================================================ 1. schematic
@@ -103,9 +103,9 @@ for x, (n, v, code) in zip(xs, [("C1", "68 pF", "código 68 ou 680"), ("C3", "12
                                 ("C5", "120 pF", "código 121"), ("C7", "68 pF", "código 68 ou 680")]):
     A(f'<circle cx="{x}" cy="{fy}" r="3.5" fill="{BLK}"/>')
     cap_v(x, fy, gy - fy, f"{n} {v}", code)
-text(60, 352, "Capacitores cerâmicos NP0/C0G (ponta preta ou \"NP0\"), ≥ 100 V. Sem 120 pF: 100 pF (101) + 22 pF (22)", 11.5)
-text(60, 370, "em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 12 + 1 zero = 120 pF; 680 = 68 pF).", 11.5)
-text(60, 392, "Para 100 W no futuro: use o filtro do próprio linear ou capacitores mica-prata de 500 V.", 11.5, "start",
+text(60, 352, "Capacitores cerâmicos NP0/C0G (ponta preta ou \"NP0\") de 500 V ou mais. Sem 120 pF: 100 pF + 22 pF", 11.5)
+text(60, 370, "(500 V) em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 120 pF; 680 = 68 pF).", 11.5)
+text(60, 392, "Bobinas de ar 1 mm + NP0 500 V: 2 W e o linear até ~50 W. Acima disso: fio 1,5 mm e cap. de 1 kV.", 11.5, "start",
      False, GREY)
 
 # ============================================================ 2. coil detail
@@ -189,7 +189,7 @@ mat = [
     "• 2 conectores BNC (ou SO-239) fêmea de painel",
     "• placa de fenolite cobreada face simples (base + paredes),",
     "  ou caixinha de alumínio ~10 × 5 × 3 cm",
-    "• 2 cap. 68 pF NP0 (68/680) · 2 cap. 120 pF NP0 (121)",
+    "• 2 cap. 68 pF + 2 cap. 120 pF (121), NP0 de 500 V (+1 de reserva de cada)",
     "• ~40 cm de fio de cobre esmaltado 1 mm (18 AWG)",
     "• broca de 8 mm (só como forma)",
     "• cabo RG-58 curto com conectores entre módulo e filtro",
