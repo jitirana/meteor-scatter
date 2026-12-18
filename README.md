@@ -292,6 +292,11 @@ atenuador SMA de 10 dB, o módulo de 2 W no fundo e o 7805 na parede, com as med
 
 ![Caixa do beacon](docs/beacon-caixa.png)
 
+Atenuador de 10 dB caseiro (π 100 / 68 / 100 Ω numa plaquinha cobreada, estilo Manhattan), no lugar do
+atenuador SMA comprado, entre o Si5351 e o módulo de 2 W:
+
+![Atenuador 10 dB caseiro](docs/beacon-atenuador.png)
+
 - **Firmware:** `beacon/PU7NOW_Beacon/PU7NOW_Beacon.ino` (Arduino IDE; usa só `Wire` e `SoftwareSerial`,
   driver próprio do Si5351). Configuração no topo do sketch: frequência, `XTAL_HZ` (calibração),
   velocidade, janela de horário (local) e pinos.
@@ -326,7 +331,8 @@ Desenhos: `python3 docs/beacon_6m.py docs/beacon-6m.svg`, `python3 docs/beacon_w
 `python3 docs/beacon_pcb.py docs/beacon-pcb.svg` (confere a placa contra a lista de ligações antes de desenhar) e
 `python3 docs/beacon_filtro.py docs/beacon-filtro.svg` e
 `python3 docs/beacon_caixa.py docs/beacon-caixa.svg` e
-`python3 docs/beacon_chave.py docs/beacon-chave.svg` (confere a plaquinha contra o esquema).
+`python3 docs/beacon_chave.py docs/beacon-chave.svg` (confere a plaquinha contra o esquema) e
+`python3 docs/beacon_atenuador.py docs/beacon-atenuador.svg`.
 
 ## Testes
 `python3 -m pytest -q` (não precisa de rádio).
