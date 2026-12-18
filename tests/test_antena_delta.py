@@ -31,3 +31,12 @@ def test_drawing_renders(tmp_path):
     out = tmp_path / "delta.svg"
     subprocess.run([sys.executable, str(DOCS / "antena_delta.py"), str(out)], check=True)
     assert out.read_text(encoding="utf-8").rstrip().endswith("</svg>")
+
+
+def test_choke_on_50mm_mast_is_enough_and_below_self_resonance():
+    mod = _load()
+    l_uh, x_ohm, used = mod.choke(6, 50)
+    assert 500 < x_ohm < 800
+    assert used < 1.2
+    # a thin 25 mm mast needs more cable for less reactance
+    assert mod.choke(8, 25)[1] < 400
