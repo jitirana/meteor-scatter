@@ -5,7 +5,7 @@
 //   TIME_RTC  DS3231 module on the same I2C bus (set it once from the serial
 //             monitor: "T 03:15:00" = UTC time), daily window enforced
 //   TIME_GPS  GPS NEO-6M (NMEA RMC), daily window enforced
-//   TIME_NONE no clock: transmits whenever powered (use a socket timer)
+//   TIME_NONE no clock: transmits whenever powered (use a socket timer); default for now
 //
 // Each ID_PERIOD_S (aligned to UTC): ID_GAP_MS key up, the ID in CW
 // ("VVV DE PU7NOW/B HI03LJ"), ID_GAP_MS key up, then a steady carrier until
@@ -67,7 +67,7 @@
 #define TIME_RTC        1
 #define TIME_GPS        2
 #ifndef TIME_SOURCE
-#define TIME_SOURCE     TIME_RTC
+#define TIME_SOURCE     TIME_NONE           // default until the DS3231 is fitted; then TIME_RTC
 #endif
 #define GPS_HOLDOVER_MS (60UL * 60UL * 1000UL)   // keep the schedule this long without GPS
 #define RTC_FAIL_MS     10000UL                  // stop after the DS3231 is unreadable this long
