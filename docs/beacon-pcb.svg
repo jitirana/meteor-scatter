@@ -1338,26 +1338,24 @@
 <ellipse cx="658.5" cy="549.5" rx="13" ry="9" fill="#e9a23b" stroke="#8a5a12"/>
 <text x="658.5" y="553.0" font-size="8.5" text-anchor="middle" fill="#3b2507" font-weight="bold">104</text>
 <text x="658.5" y="536.5" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">C3 100 nF</text>
-<path d="M588.5 243.5 L588.5 309.5 A 30 26 0 0 0 588.5 243.5 Z" fill="#2b2b2b" stroke="#000"/>
+<path d="M602.5 243.5 L602.5 309.5 A 30 26 0 0 1 602.5 243.5 Z" fill="#2b2b2b" stroke="#000"/>
 <circle cx="595.5" cy="255.5" r="3" fill="#cfcfcf"/>
-<text x="583.5" y="259.5" font-size="9.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">C</text>
+<text x="607.5" y="259.5" font-size="9.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">C</text>
 <circle cx="595.5" cy="276.5" r="3" fill="#cfcfcf"/>
-<text x="583.5" y="280.5" font-size="9.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">B</text>
+<text x="607.5" y="280.5" font-size="9.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">B</text>
 <circle cx="595.5" cy="297.5" r="3" fill="#cfcfcf"/>
-<text x="583.5" y="301.5" font-size="9.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">E</text>
-<text x="617.5" y="263.5" font-size="11" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">Q1</text>
-<text x="617.5" y="276.5" font-size="9.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">2N2222</text>
-<text x="617.5" y="288.5" font-size="8.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">lado chato p/ esquerda</text>
-<path d="M504.5 327.5 L504.5 393.5 A 30 26 0 0 0 504.5 327.5 Z" fill="#2b2b2b" stroke="#000"/>
+<text x="607.5" y="301.5" font-size="9.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">E</text>
+<text x="565.5" y="327.5" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">Q1 2N2222</text>
+<text x="565.5" y="339.5" font-size="8.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">lado chato p/ direita</text>
+<path d="M518.5 327.5 L518.5 393.5 A 30 26 0 0 1 518.5 327.5 Z" fill="#2b2b2b" stroke="#000"/>
 <circle cx="511.5" cy="339.5" r="3" fill="#cfcfcf"/>
-<text x="499.5" y="343.5" font-size="9.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">C</text>
+<text x="523.5" y="343.5" font-size="9.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">C</text>
 <circle cx="511.5" cy="360.5" r="3" fill="#cfcfcf"/>
-<text x="499.5" y="364.5" font-size="9.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">B</text>
+<text x="523.5" y="364.5" font-size="9.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">B</text>
 <circle cx="511.5" cy="381.5" r="3" fill="#cfcfcf"/>
-<text x="499.5" y="385.5" font-size="9.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">E</text>
-<text x="533.5" y="347.5" font-size="11" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">Q3</text>
-<text x="533.5" y="360.5" font-size="9.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">2N2222</text>
-<text x="533.5" y="372.5" font-size="8.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">lado chato p/ esquerda</text>
+<text x="523.5" y="385.5" font-size="9.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">E</text>
+<text x="481.5" y="411.5" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">Q3 2N2222</text>
+<text x="481.5" y="423.5" font-size="8.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">lado chato p/ direita</text>
 <rect x="688.5" y="396.5" width="66.0" height="11" fill="#2b2b2b" stroke="#000"/>
 <rect x="688.5" y="407.5" width="66.0" height="5" fill="#bfc5cc" stroke="#666"/>
 <circle cx="700.5" cy="402.5" r="3" fill="#cfcfcf"/>
@@ -3798,7 +3796,7 @@
 <text x="60.0" y="1576.0" font-size="12" text-anchor="start" fill="#222">   solda entre ilhas vizinhas). Cada cor é uma ligação; trilhas de cores diferentes nunca se tocam.</text>
 <text x="60.0" y="1595.0" font-size="12" text-anchor="start" fill="#222">3. Antes de encaixar o Nano: ligue a fonte, confira 4,9–5,1 V em J7 e 0 V entre J3 + e −.</text>
 <text x="60.0" y="1614.0" font-size="12" text-anchor="start" fill="#222">4. Os nomes dos pinos estão escritos nas placas do Nano, do Si5351 e do DS3231: ligue pelos nomes.</text>
-<text x="60.0" y="1633.0" font-size="12" text-anchor="start" fill="#222">   2N2222A (TO-92, E-B-C de frente): lado chato p/ a esquerda, E embaixo. IRF9540N de frente: G-D-S.</text>
+<text x="60.0" y="1633.0" font-size="12" text-anchor="start" fill="#222">   2N2222A (TO-92, E-B-C de frente): lado chato p/ a direita, E embaixo. IRF9540N de frente: G-D-S.</text>
 <text x="60.0" y="1652.0" font-size="12" text-anchor="start" fill="#222">   Há 2N2222 com outra ordem de pinos: confira no datasheet do que você comprar.</text>
 <text x="60.0" y="1671.0" font-size="12" text-anchor="start" fill="#222">5. Área livre (colunas 1–10, linhas N–X): dá para fixar o Si5351 com espaçadores, perto de J5.</text>
 <text x="60.0" y="1690.0" font-size="12" text-anchor="start" fill="#222">6. Teste com USB (sem a fonte): LED D13 pisca a ID. Depois fonte + carga fantasma de 50 Ω na saída do filtro.</text>

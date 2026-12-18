@@ -239,7 +239,7 @@ A(f'<ellipse cx="{cap_x}" cy="{vy + 6}" rx="7" ry="5" fill="#e9a23b" stroke="#8a
 # 1000 uF at the module supply
 cpx, cpy = m(mx + 10, my + mh + 14)
 A(f'<circle cx="{cpx}" cy="{cpy}" r="11" fill="#1f3a93" stroke="#0d1d4a"/>')
-text(cpx + 16, cpy + 4, "1000 µF + 104", 11, "start", True, "#1f3a93")
+text(cpx + 16, cpy + 4, "C6 104", 11, "start", True, "#1f3a93")
 
 # wires
 wire([(pjx - 4, pjy - 5), (pjx - 30, pjy - 5), (pjx - 30, m(0, 4)[1]), (j1p[0] + 20, m(0, 4)[1]), (j1p[0] + 20, j1p[1]), j1p], RED)

@@ -115,7 +115,7 @@
 <ellipse cx="710.0" cy="469.0" rx="7" ry="5" fill="#e9a23b" stroke="#8a5a12"/>
 <ellipse cx="710.0" cy="481.0" rx="7" ry="5" fill="#e9a23b" stroke="#8a5a12"/>
 <circle cx="644.0" cy="409.0" r="11" fill="#1f3a93" stroke="#0d1d4a"/>
-<text x="660.0" y="413.0" font-size="11" text-anchor="start" fill="#1f3a93" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1000 µF + 104</text>
+<text x="660.0" y="413.0" font-size="11" text-anchor="start" fill="#1f3a93" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C6 104</text>
 <path d="M766.0 410.0 L740.0 410.0 L740.0 187.0 L444.9 187.0 L444.9 244.2 L424.9 244.2" stroke="#d62728" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M766.0 420.0 L748.0 420.0 L748.0 196.0 L454.9 196.0 L454.9 259.5 L424.9 259.5" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M417.3 274.7 L457.3 274.7 L718.0 435.0 L718.0 464.0" stroke="#d62728" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
