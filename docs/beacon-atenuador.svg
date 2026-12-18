@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1030" width="1400" height="1030" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<title>Atenuador 10 dB do beacon</title>
+<rect width="1400" height="1030" fill="#ffffff"/>
+<text x="700.0" y="38.0" font-size="22" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Atenuador 10 dB caseiro (π, 50 Ω) — entre o Si5351 e o módulo de 2 W</text>
+<text x="700.0" y="62.0" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">baixa o sinal do Si5351 para o módulo não saturar (menos harmônicas); substitui o atenuador SMA comprado</text>
+<rect x="30.0" y="85.0" width="640.0" height="360.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50.0" y="113.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Esquema e valores</text>
+<text x="50.0" y="132.0" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">atenuação calculada 9,6 dB · ROE 1,01 (exato para 10 dB: 96 / 71 / 96 Ω)</text>
+<path d="M80.0 190.0 L200.0 190.0" stroke="#1f5fa8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.0 190.0 L600.0 190.0" stroke="#1f5fa8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80.0" y="178.0" font-size="12" text-anchor="start" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">entrada</text>
+<text x="80.0" y="210.0" font-size="11" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">(CLK0 do Si5351)</text>
+<text x="600.0" y="178.0" font-size="12" text-anchor="end" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">saída</text>
+<text x="600.0" y="210.0" font-size="11" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">(p/ módulo 2 W)</text>
+<path d="M200 190 L311.0 190 L315.0 183 L323.0 197 L331.0 183 L339.0 197 L347.0 183 L355.0 197 L359.0 190 L470 190" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="335.0" y="176.0" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R7 68 Ω</text>
+<circle cx="200" cy="190" r="4" fill="#222"/>
+<path d="M200 190 L200 236.0 L193 240.0 L207 248.0 L193 256.0 L207 264.0 L193 272.0 L207 280.0 L200 284.0 L200 330" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="214.0" y="264.0" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R6 100 Ω</text>
+<path d="M189 330 L211 330 M193 335 L207 335 M197 340 L203 340" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="470" cy="190" r="4" fill="#222"/>
+<path d="M470 190 L470 236.0 L463 240.0 L477 248.0 L463 256.0 L477 264.0 L463 272.0 L477 280.0 L470 284.0 L470 330" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484.0" y="264.0" font-size="12" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R8 100 Ω</text>
+<path d="M459 330 L481 330 M463 335 L477 335 M467 340 L473 340" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.0 330.0 L600.0 330.0" stroke="#55606e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340.0" y="356.0" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">terra = cobre da plaquinha = malha dos dois coaxiais</text>
+<rect x="60" y="379" width="6" height="13" fill="#7b4a1e" stroke="#555" stroke-width="0.5"/>
+<rect x="68" y="379" width="6" height="13" fill="#111" stroke="#555" stroke-width="0.5"/>
+<rect x="76" y="379" width="6" height="13" fill="#7b4a1e" stroke="#555" stroke-width="0.5"/>
+<rect x="84" y="379" width="6" height="13" fill="#c8a23a" stroke="#555" stroke-width="0.5"/>
+<text x="100.0" y="390.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">100 Ω: marrom · preto · marrom · ouro</text>
+<rect x="60" y="403" width="6" height="13" fill="#1f5fa8" stroke="#555" stroke-width="0.5"/>
+<rect x="68" y="403" width="6" height="13" fill="#8a8a8a" stroke="#555" stroke-width="0.5"/>
+<rect x="76" y="403" width="6" height="13" fill="#111" stroke="#555" stroke-width="0.5"/>
+<rect x="84" y="403" width="6" height="13" fill="#c8a23a" stroke="#555" stroke-width="0.5"/>
+<text x="100.0" y="414.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">68 Ω: azul · cinza · preto · ouro</text>
+<text x="380.0" y="402.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">resistores 1/4 W de carbono ou</text>
+<text x="380.0" y="420.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">filme (o Si5351 dá poucos mW)</text>
+<rect x="690.0" y="85.0" width="680.0" height="360.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="710.0" y="113.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. Montagem na plaquinha cobreada (vista de cima)</text>
+<text x="710.0" y="132.0" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">estilo Manhattan: o cobre inteiro é o terra; 2 ilhas coladas · escala 4:1</text>
+<rect x="790" y="160" width="445.5" height="234.0" rx="4" fill="#d9a15f" stroke="#a8743a" stroke-width="1.5"/>
+<text x="1012.8" y="382.0" font-size="12" text-anchor="middle" fill="#5a3a10" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">cobre = terra (≈ 3 × 2 cm)</text>
+<rect x="907.8" y="205.6" width="58.5" height="58.5" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
+<text x="937.0" y="197.6" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">ilha A</text>
+<rect x="1059.2" y="205.6" width="58.5" height="58.5" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
+<text x="1088.5" y="197.6" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">ilha B</text>
+<path d="M945.0 234.9 L1080.5 234.9" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="982.8" y="224.4" width="60.0" height="21.0" rx="5" fill="#e6d3a8" stroke="#8a7350" stroke-width="1.2"/>
+<rect x="991.75" y="224.38" width="6.0" height="21.0" fill="#1f5fa8"/>
+<rect x="1003.75" y="224.38" width="6.0" height="21.0" fill="#8a8a8a"/>
+<rect x="1015.75" y="224.38" width="6.0" height="21.0" fill="#111"/>
+<rect x="1033.75" y="224.38" width="6.0" height="21.0" fill="#c8a23a"/>
+<text x="1012.8" y="214.9" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R7 68 Ω</text>
+<path d="M937.0 242.9 L937.0 329.9" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="926.5" y="254.9" width="21.0" height="60.0" rx="5" fill="#e6d3a8" stroke="#8a7350" stroke-width="1.2"/>
+<rect x="926.515" y="263.88" width="21.0" height="6.0" fill="#7b4a1e"/>
+<rect x="926.515" y="275.88" width="21.0" height="6.0" fill="#111"/>
+<rect x="926.515" y="287.88" width="21.0" height="6.0" fill="#7b4a1e"/>
+<rect x="926.515" y="305.88" width="21.0" height="6.0" fill="#c8a23a"/>
+<circle cx="937.015" cy="329.88" r="5" fill="#bbb" stroke="#555"/>
+<text x="953.0" y="288.9" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R6 100 Ω</text>
+<text x="953.0" y="333.9" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">solda no cobre</text>
+<path d="M1088.5 242.9 L1088.5 329.9" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1078.0" y="254.9" width="21.0" height="60.0" rx="5" fill="#e6d3a8" stroke="#8a7350" stroke-width="1.2"/>
+<rect x="1077.9850000000001" y="263.88" width="21.0" height="6.0" fill="#7b4a1e"/>
+<rect x="1077.9850000000001" y="275.88" width="21.0" height="6.0" fill="#111"/>
+<rect x="1077.9850000000001" y="287.88" width="21.0" height="6.0" fill="#7b4a1e"/>
+<rect x="1077.9850000000001" y="305.88" width="21.0" height="6.0" fill="#c8a23a"/>
+<circle cx="1088.4850000000001" cy="329.88" r="5" fill="#bbb" stroke="#555"/>
+<text x="1104.5" y="288.9" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R8 100 Ω</text>
+<text x="1104.5" y="333.9" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">solda no cobre</text>
+<path d="M720.0 234.9 L784.0 234.9" stroke="#1b2a3a" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720.0 234.9 L945.0 234.9" stroke="#1f5fa8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="804" cy="250.88" r="5" fill="#bbb" stroke="#555"/>
+<path d="M786.0 239.9 L804.0 250.9" stroke="#9aa0a6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="720.0" y="220.9" font-size="11.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">do Si5351</text>
+<text x="804.0" y="270.9" font-size="10.5" text-anchor="middle" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">malha</text>
+<path d="M1305.5 234.9 L1241.5 234.9" stroke="#1b2a3a" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1305.5 234.9 L1080.5 234.9" stroke="#1f5fa8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1221.5" cy="250.88" r="5" fill="#bbb" stroke="#555"/>
+<path d="M1239.5 239.9 L1221.5 250.9" stroke="#9aa0a6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1305.5" y="220.9" font-size="11.5" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">p/ módulo 2 W</text>
+<text x="1221.5" y="270.9" font-size="10.5" text-anchor="middle" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">malha</text>
+<text x="1012.8" y="420.0" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">vivo do coaxial → ilha · malha → cobre, logo na borda</text>
+<rect x="30.0" y="465.0" width="640.0" height="280.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50.0" y="493.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">3. Vista de lado: pernas curtas</text>
+<text x="50.0" y="512.0" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">em 50 MHz perna comprida vira bobina; deixe 3–5 mm</text>
+<rect x="80.0" y="680.0" width="520.0" height="16.0" rx="2" fill="#d9a15f" stroke="#a8743a" stroke-width="1.5"/>
+<text x="340.0" y="714.0" font-size="12" text-anchor="middle" fill="#5a3a10" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">placa cobreada (cobre p/ cima)</text>
+<rect x="186.0" y="672.0" width="48.0" height="8.0" rx="1" fill="#e0b070" stroke="#7a5b12" stroke-width="1.2"/>
+<rect x="446.0" y="672.0" width="48.0" height="8.0" rx="1" fill="#e0b070" stroke="#7a5b12" stroke-width="1.2"/>
+<path d="M210.0 672.0 L210.0 640.0 L470.0 640.0 L470.0 672.0" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="308.0" y="628.8" width="64.0" height="22.4" rx="5" fill="#e6d3a8" stroke="#8a7350" stroke-width="1.2"/>
+<rect x="317.6" y="628.8" width="6.4" height="22.400000000000002" fill="#1f5fa8"/>
+<rect x="330.4" y="628.8" width="6.4" height="22.400000000000002" fill="#8a8a8a"/>
+<rect x="343.2" y="628.8" width="6.4" height="22.400000000000002" fill="#111"/>
+<rect x="362.4" y="628.8" width="6.4" height="22.400000000000002" fill="#c8a23a"/>
+<text x="340.0" y="618.0" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R7 deitado, a ~3 mm das ilhas</text>
+<path d="M190.0 672.0 L162.0 650.0 L162.0 620.0" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="152.9" y="576.0" width="18.2" height="52.0" rx="5" fill="#e6d3a8" stroke="#8a7350" stroke-width="1.2"/>
+<rect x="152.9" y="583.8" width="18.2" height="5.2" fill="#7b4a1e"/>
+<rect x="152.9" y="594.2" width="18.2" height="5.2" fill="#111"/>
+<rect x="152.9" y="604.6" width="18.2" height="5.2" fill="#7b4a1e"/>
+<rect x="152.9" y="620.2" width="18.2" height="5.2" fill="#c8a23a"/>
+<path d="M162.0 584.0 L162.0 568.0 L140.0 568.0 L140.0 680.0" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132.0" y="560.0" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R6</text>
+<path d="M490.0 672.0 L518.0 650.0 L518.0 620.0" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508.9" y="576.0" width="18.2" height="52.0" rx="5" fill="#e6d3a8" stroke="#8a7350" stroke-width="1.2"/>
+<rect x="508.9" y="583.8" width="18.2" height="5.2" fill="#7b4a1e"/>
+<rect x="508.9" y="594.2" width="18.2" height="5.2" fill="#111"/>
+<rect x="508.9" y="604.6" width="18.2" height="5.2" fill="#7b4a1e"/>
+<rect x="508.9" y="620.2" width="18.2" height="5.2" fill="#c8a23a"/>
+<path d="M518.0 584.0 L518.0 568.0 L540.0 568.0 L540.0 680.0" stroke="#8a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="548.0" y="560.0" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R8</text>
+<text x="340.0" y="530.0" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">R6 e R8 em pé: uma perna na ilha, a outra direto no cobre</text>
+<text x="60.0" y="736.0" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ilhas: quadradinhos de placa cobreada colados com cola instantânea (como no filtro).</text>
+<rect x="690.0" y="465.0" width="680.0" height="280.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="710.0" y="493.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">4. Onde vai e como isolar</text>
+<text x="710.0" y="520.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Fica no meio do coaxial, entre o SMA (CLK0) do Si5351 e a entrada do módulo</text>
+<text x="710.0" y="544.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  de 2 W, dentro da caixa grande, longe do módulo.</text>
+<text x="710.0" y="568.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Entrada: um rabicho SMA cortado (vivo na ilha A, malha no cobre).</text>
+<text x="710.0" y="592.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Saída: coaxial fino até o módulo (vivo na ilha B, malha no cobre).</text>
+<text x="710.0" y="616.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Envolva tudo com termo-retrátil largo ou fita isolante grossa: o cobre</text>
+<text x="710.0" y="640.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  não pode encostar na caixa (o terra vai só pelas malhas).</text>
+<text x="710.0" y="664.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Alternativa sem solda: atenuador SMA pronto de 10 dB (≥ 1 W).</text>
+<rect x="30.0" y="765.0" width="1340.0" height="240.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50.0" y="793.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">5. Material e teste</text>
+<text x="50.0" y="820.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• R6, R8: 2 resistores de 100 Ω 1/4 W · R7: 1 resistor de 68 Ω 1/4 W (sem 68 Ω: 2 × 33 Ω em série ou 2 × 150 Ω em paralelo = 75 Ω, dá 10,1 dB)</text>
+<text x="50.0" y="850.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Placa cobreada ~3 × 2 cm + 2 quadradinhos de 5 × 5 mm · cola instantânea · rabicho SMA · ~15 cm de coaxial fino (RG-174 ou RG-316) · termo-retrátil largo</text>
+<text x="50.0" y="880.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Teste com multímetro (sem nada ligado): entrada↔terra ≈ 63 Ω e saída↔terra ≈ 63 Ω (100 Ω em paralelo com 68 + 100 Ω); entrada↔saída ≈ 50 Ω.</text>
+<text x="50.0" y="910.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Teste com o beacon (TIME_NONE, carga fantasma de 50 Ω): no SDR a portadora fica limpa; sem o atenuador o módulo satura e as harmônicas sobem.</text>
+<text x="50.0" y="940.0" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• O sketch usa CLK0_DRIVE 0 (2 mA): com os 10 dB, a entrada do módulo fica abaixo de 0 dBm. Só aumente o drive medindo a saída.</text>
+</svg>
