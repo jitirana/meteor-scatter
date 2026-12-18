@@ -287,7 +287,8 @@ linear); com esses capacitores também aguenta ficar depois de um linear de até
 
 ![Filtro passa-baixa 6 m](docs/beacon-filtro.png)
 
-Montagem na caixa metálica (placa nos espaçadores, módulo de 2 W no fundo, 7805 na parede, medidas da caixa):
+Montagem na caixa metálica com o Arduino Uno + Si5351 (módulo pronto com SMA), a ponte do chaveamento, o
+atenuador SMA de 10 dB, o módulo de 2 W no fundo e o 7805 na parede, com as medidas da caixa:
 
 ![Caixa do beacon](docs/beacon-caixa.png)
 
