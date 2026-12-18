@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Enclosure of the 6 m beacon: board, 2 W module and 7805 inside one metal box.
+"""Enclosure of the 6 m beacon: Arduino Uno + Si5351, soft-keying terminal strip, 2 W module and 7805 in one
+metal box; the 6 m filter in its own small box.
 
     python3 docs/beacon_caixa.py docs/beacon-caixa.svg
 
-Positions of J1, J2, J3, J6, J7 and the Nano come from docs/beacon_pcb.py (hole pitch 2.54 mm).
 Labels in Portuguese.
 """
 import html
-import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import beacon_pcb  # noqa: E402
 
 W, H = 1700, 1330
 BLK, GREY, RED, ORANGE, GREEN, BLUE, PURPLE = "#222", "#55606e", "#d62728", "#e07b00", "#2f7d4f", "#1f5fa8", "#6d3fc0"
@@ -19,8 +16,6 @@ o = []
 A = o.append
 
 BOX_W, BOX_D, BOX_H = 220, 130, 60          # inside, mm
-BOARD = (8, 15, 150, 100)                    # x, y, w, h in mm (board 15 x 10 cm)
-HOLE0 = (3.0, 3.0)                           # first hole from the board corner, mm
 MODULE = (168, 18, 42, 46)                   # 2 W module on the floor
 S = 3.0                                      # px per mm (top view)
 OX, OY = 110, 175
@@ -57,11 +52,6 @@ def m(x, y):
     return OX + x * S, OY + y * S
 
 
-def hole_mm(ref, pin):
-    c, r = beacon_pcb.PARTS[ref][1][pin]
-    return BOARD[0] + HOLE0[0] + c * 2.54, BOARD[1] + HOLE0[1] + r * 2.54
-
-
 def dim(x1, y1, x2, y2, label):
     line(f"M{x1} {y1} L{x2} {y2}", GREY, 1.2)
     for x, y in ((x1, y1), (x2, y2)):
@@ -85,7 +75,7 @@ A(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" he
 A('<title>Caixa do beacon 6 m</title>')
 A(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(W / 2, 38, "Beacon 6 m PU7NOW/B — montagem na caixa metálica", 22, "middle", True)
-text(W / 2, 62, "placa, módulo de 2 W e 7805 numa caixa só · o filtro passa-baixa fica na caixinha dele "
+text(W / 2, 62, "Arduino Uno + Si5351, ponte do chaveamento, módulo de 2 W e 7805 numa caixa só · o filtro passa-baixa fica na caixinha dele "
      "(beacon-filtro.png), à parte, ligada por coaxial curto", 13, "middle", False, GREY)
 
 # ============================================================ 1. top view
@@ -102,59 +92,71 @@ for yy in (y0, y1):
     line(f"M1234 {yy} L1246 {yy}", GREY, 1.2)
 text(1233, (y0 + y1) / 2 + 4, f"{BOX_D} mm", 12, "end", True, GREY)
 
-# board
-bx, by, bw, bh = BOARD
-px, py = m(bx, by)
-rect(px, py, bw * S, bh * S, "#c9a36b", "#8a6a3a", 1.5, 4)
-text(px + bw * S / 2, py + bh * S - 10, "placa universal 15 × 10 cm", 12, "middle", True, "#5a3f17")
-for hx, hy in ((bx + 4, by + 4), (bx + bw - 4, by + 4), (bx + 4, by + bh - 4), (bx + bw - 4, by + bh - 4)):
-    cx, cy = m(hx, hy)
-    A(f'<circle cx="{cx}" cy="{cy}" r="7" fill="#9aa3ab" stroke="#555"/><circle cx="{cx}" cy="{cy}" r="2.5" fill="#333"/>')
-cx, cy = m(bx + bw - 4, by + 4)
-text(cx - 12, cy + 24, "espaçador M3", 11, "end", True, GREY)
+# Arduino Uno (68.6 x 53.3 mm), USB-B and its own DC jack on the left edge
+UX, UY, UW, UH = 6, 16, 68.6, 53.3
+ux0, uy0 = m(UX, UY)
+rect(ux0, uy0, UW * S, UH * S, "#1d5f8a", "#0e2c4f", 1.5, 6)
+text(ux0 + UW * S / 2, uy0 + UH * S / 2 - 4, "Arduino Uno", 14, "middle", True, "#ffffff")
+text(ux0 + UW * S / 2, uy0 + UH * S / 2 + 14, "espaçadores de nylon M3", 10.5, "middle", False, "#ffffff")
+for hx, hy in ((14, 2.5), (15.3, 50.8), (66.1, 7.6), (66.1, 35.5)):
+    cx, cy = m(UX + hx, UY + hy)
+    A(f'<circle cx="{cx}" cy="{cy}" r="6" fill="#e8e8e8" stroke="#555"/><circle cx="{cx}" cy="{cy}" r="2.2" fill="#333"/>')
+# USB-B through the left wall, the Uno DC jack is not used
+usx, usy = m(0, UY + 38)
+rect(usx - 10, usy - 18, (m(UX + 16, 0)[0] - usx) + 10, 36, "#b8bcc2", "#555", 1.2, 3)
+djx, djy = m(UX - 1, UY + 9)
+rect(djx, djy - 14, 14 * S, 28, "#333", "#000", 1, 3)
+text(djx + 4, djy + 30, "P4 do Uno: não usar", 10, "start", True, "#ffffff")
+text(x0 - 16, usy - 22, "furo p/ o USB", 12, "end", True, BLUE)
+text(x0 - 16, usy - 6, "≈ 13 × 12 mm", 11, "end", False, GREY)
+text(x0 - 16, usy + 10, "(programar e", 11, "end", False, GREY)
+text(x0 - 16, usy + 24, "monitor serial)", 11, "end", False, GREY)
+# Uno pins used
+d7 = m(UX + 45, UY + 2.5)
+d6 = m(UX + 47.5, UY + 2.5)
+ugt = m(UX + 27, UY + 2.5)
+u5v = m(UX + 33, UY + UH - 2.5)
+ugb = m(UX + 36.5, UY + UH - 2.5)
+ua4 = m(UX + 56, UY + UH - 2.5)
+ua5 = m(UX + 58.5, UY + UH - 2.5)
+for px_, py_ in (d7, d6, ugt, u5v, ugb, ua4, ua5):
+    A(f'<rect x="{px_ - 4}" y="{py_ - 4}" width="8" height="8" fill="#e8c26a" stroke="#333"/>')
+for (xa_, ya_), (xb_, _), lab, dy in ((d7, d6, "D7 D6", 17), (ugt, ugt, "GND", 17), (u5v, ugb, "5V GND", -10),
+                                       (ua4, ua5, "A4 A5", -10)):
+    text((xa_ + xb_) / 2, ya_ + dy, lab, 10, "middle", True, "#ffffff")
 
-# Nano and its USB
-n0 = hole_mm("U1", "T0")
-n1 = hole_mm("U1", "B14")
-nx, ny = m(n0[0] - 3, n0[1] - 3)
-nx2, ny2 = m(n1[0] + 3, n1[1] + 3)
-rect(nx, ny, nx2 - nx, ny2 - ny, "#1d4f8a", "#0e2c4f", 1.5, 4)
-text((nx + nx2) / 2, (ny + ny2) / 2 + 4, "Arduino Nano", 12.5, "middle", True, "#ffffff")
-ux, uy = m(bx + 1, (n0[1] + n1[1]) / 2)
-rect(x0 - 10, uy - 14, (nx - x0) + 12, 28, "#b8bcc2", "#555", 1.2, 3)
-text(x0 - 16, uy - 22, "furo p/ o USB", 12, "end", True, BLUE)
-text(x0 - 16, uy - 6, "≈ 12 × 9 mm", 11, "end", False, GREY)
-text(x0 - 16, uy + 10, "(programar e", 11, "end", False, GREY)
-text(x0 - 16, uy + 24, "monitor serial)", 11, "end", False, GREY)
+# Si5351 module (about 25 x 23 mm) on two nylon standoffs, SMA on CLK0
+SX, SY, SW, SH = 12, 82, 25, 23
+sx0, sy0 = m(SX, SY)
+rect(sx0, sy0, SW * S, SH * S, "#5b2a86", "#2e1447", 1.5, 4)
+text(sx0 + SW * S / 2, sy0 + SH * S / 2 + 4, "Si5351", 12, "middle", True, "#ffffff")
+for hx, hy in ((3, 3), (3, SH - 3)):
+    cx, cy = m(SX + hx, SY + hy)
+    A(f'<circle cx="{cx}" cy="{cy}" r="5" fill="#e8e8e8" stroke="#555"/>')
+sma = m(SX + SW + 3, SY + 7)
+rect(sma[0] - 9, sma[1] - 8, 24, 16, "#d4a017", "#7a5b12", 1, 2)
+text(sma[0] + 3, sma[1] - 14, "CLK0", 10, "middle", True, BLUE)
+si_pins = m(SX + 2, SY + SH - 4)
 
-# Si5351 in the free area
-sx, sy = m(bx + 6, by + 40)
-rect(sx, sy, 24 * S, 20 * S, "#2a5d8f", "#173a5c", 1.2, 3)
-text(sx + 12 * S, sy + 10 * S + 4, "Si5351", 11.5, "middle", True, "#ffffff")
-text(sx + 12 * S, sy + 20 * S + 14, "na área livre, com espaçadores", 10.5, "middle", False, GREY)
+# SMA 10 dB attenuator in the coax to the module
+ATX = 52
+atx0, aty0 = m(ATX, SY + 7)
+rect(atx0, aty0 - 10, 16 * S, 20, "#c9ced6", "#555", 1.2, 4)
+text(atx0 + 8 * S, aty0 + 4, "10 dB", 10.5, "middle", True)
+text(atx0 + 8 * S, aty0 + 26, "atenuador SMA", 10.5, "middle", True, BLUE)
 
-
-def pad(ref, pin, label, color):
-    hx, hy = hole_mm(ref, pin)
-    cx, cy = m(hx, hy)
-    A(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{color}" stroke="#333"/>')
-    return cx, cy
-
-
-j1p = pad("J1", "+", "J1+", RED)
-j1n = pad("J1", "-", "J1-", BLK)
-j2p = pad("J2", "IN+", "78+", RED)
-j2n = pad("J2", "IN-", "78-", BLK)
-j7p = pad("J7", "OUT+", "5V", ORANGE)
-j7n = pad("J7", "OUT-", "-", BLK)
-j3p = pad("J3", "+", "+V", RED)
-j3n = pad("J3", "-", "-", BLK)
-j6r = pad("J6", "RF", "RF", BLUE)
-text(j1p[0] - 10, j1p[1] - 8, "J1 19,5 V", 11.5, "end", True, RED)
-text(j2p[0] - 10, j2p[1] + 4, "J2", 11.5, "end", True, RED)
-text(j7p[0] - 8, j7p[1] - 9, "J7 5 V", 11.5, "end", True, ORANGE)
-text(j3p[0] - 10, j3p[1] - 8, "J3 +V módulo", 11.5, "end", True, RED)
-text(j6r[0] - 10, j6r[1] + 4, "J6 RF", 11.5, "end", True, BLUE)
+# terminal strip (9 lugs) on the floor, lug 1 on the right
+LUG = {k: m(150 - (k - 1) * 10, 108) for k in range(1, 10)}
+sx1, sy1 = m(62, 102)
+sx2, _ = m(158, 106)
+rect(sx1, sy1, sx2 - sx1, 12 * S, "#5a4632", "#2b2015", 1.2, 3)
+for k, (lx, ly) in LUG.items():
+    rect(lx - 4, ly - 12, 8, 24, "#d9dde1", "#666", 1, 2)
+    text(lx, ly + 34, str(k), 11, "middle", True)
+text((sx1 + sx2) / 2, sy1 + 12 * S + 44, "ponte de 9 terminais (beacon-chave.png) · frente virada p/ o Uno", 11.5,
+     "middle", True, "#5a3f17")
+for k in (1, 9):
+    pass
 
 # 2 W module
 mx, my, mw, mh = MODULE
@@ -169,9 +171,11 @@ mvp_x, mvp_y = m(mx + 12, my + mh)
 mvn_x, mvn_y = m(mx + 28, my + mh)
 for cx, cy, col in ((min_x, min_y, BLUE), (mout_x, mout_y, BLUE), (mvp_x, mvp_y, RED), (mvn_x, mvn_y, BLK)):
     A(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{col}" stroke="#fff"/>')
+text(mvp_x - 4, mvp_y + 18, "+", 12, "middle", True, RED)
+text(mvn_x + 4, mvn_y + 18, "−", 12, "middle", True)
 
 # right wall: power jack, RF out
-pjx, pjy = m(BOX_W, 80)
+pjx, pjy = m(BOX_W, 86)
 rect(pjx - 4, pjy - 14, 26, 28, "#333", "#000", 1.2, 4)
 text(pjx + 30, pjy - 2, "entrada 19,5 V", 12, "start", True, RED)
 text(pjx + 30, pjy + 14, "(P4 de painel ou prensa-cabo)", 11, "start", False, GREY)
@@ -236,52 +240,69 @@ cap_x = vx - 60
 A(f'<ellipse cx="{cap_x}" cy="{vy - 6}" rx="7" ry="5" fill="#e9a23b" stroke="#8a5a12"/>')
 A(f'<ellipse cx="{cap_x}" cy="{vy + 6}" rx="7" ry="5" fill="#e9a23b" stroke="#8a5a12"/>')
 
-# 1000 uF at the module supply
-cpx, cpy = m(mx + 10, my + mh + 14)
-A(f'<circle cx="{cpx}" cy="{cpy}" r="11" fill="#1f3a93" stroke="#0d1d4a"/>')
-text(cpx + 16, cpy + 4, "C6 104", 11, "start", True, "#1f3a93")
+# C6 104 right at the module supply terminals
+c6x, c6y = (mvp_x + mvn_x) / 2, mvp_y + 30
+A(f'<ellipse cx="{c6x}" cy="{c6y}" rx="9" ry="7" fill="#e9a23b" stroke="#8a5a12"/>')
+line(f"M{mvp_x} {mvp_y} L{c6x - 8} {c6y} M{mvn_x} {mvn_y} L{c6x + 8} {c6y}", "#8a8a8a", 1.5)
+text(c6x - 14, c6y + 4, "C6 104", 10.5, "end", True)
 
 # wires
-wire([(pjx - 4, pjy - 5), (pjx - 30, pjy - 5), (pjx - 30, m(0, 4)[1]), (j1p[0] + 20, m(0, 4)[1]), (j1p[0] + 20, j1p[1]), j1p], RED)
-wire([(pjx - 4, pjy + 5), (pjx - 22, pjy + 5), (pjx - 22, m(0, 7)[1]), (j1n[0] + 30, m(0, 7)[1]), (j1n[0] + 30, j1n[1]), j1n], BLK)
-wire([j2p, (j2p[0] + 40, j2p[1]), (vx - 52, vy - 40), (vx - 52, vy - 11)], RED)
-wire([j2n, (j2n[0] + 30, j2n[1]), (vx - 70, vy - 30), (vx - 70, vy), (vx - 52, vy)], BLK)
-wire([(vx - 52, vy + 11), (vx - 52, vy + 40), (j7p[0], vy + 40), j7p], ORANGE)
-wire([j3p, (cpx - 30, j3p[1]), (cpx - 30, mvp_y + 6), (mvp_x, mvp_y + 6), (mvp_x, mvp_y)], RED)
-wire([j3n, (cpx - 40, j3n[1]), (cpx - 40, mvn_y + 26), (mvn_x, mvn_y + 26), (mvn_x, mvn_y)], BLK)
-wire([j6r, (j6r[0] + 25, j6r[1]), (min_x - 20, min_y), (min_x, min_y)], BLUE, 5)
+L = LUG
+jp, jn = (pjx - 4, pjy - 6), (pjx - 4, pjy + 6)
+wire([jp, (pjx - 40, jp[1]), (pjx - 40, L[2][1] - 40), (L[2][0], L[2][1] - 40), (L[2][0], L[2][1] - 12)], RED)
+wire([jn, (pjx - 30, jn[1]), (pjx - 30, L[1][1] - 30), (L[1][0], L[1][1] - 30), (L[1][0], L[1][1] - 12)], BLK)
+wire([(pjx - 40, jp[1] + 2), (pjx - 40, vy - 30), (vx - 52, vy - 30), (vx - 52, vy - 11)], RED)
+wire([(vx - 52, vy), (vx - 64, vy), (vx - 64, L[1][1] + 50), (L[1][0] + 4, L[1][1] + 50), (L[1][0] + 4, L[1][1] + 12)], BLK)
+wire([(L[3][0], L[3][1] - 12), (L[3][0], mvp_y + 60), (mvp_x, mvp_y + 60), (mvp_x, mvp_y)], RED)
+wire([(L[1][0] - 4, L[1][1] - 12), (L[1][0] - 4, mvn_y + 48), (mvn_x, mvn_y + 48), (mvn_x, mvn_y)], BLK)
+wire([(vx - 52, vy + 11), (vx - 52, vy + 30), (u5v[0], vy + 30), u5v], ORANGE)
+wire([(vx - 64, L[1][1] + 50), (ugb[0], L[1][1] + 50), ugb], BLK)
+xr = m(UX + UW + 3, 0)[0]
+wire([d6, (d6[0], uy0 - 10), (xr + 8, uy0 - 10), (xr + 8, L[6][1] - 50), (L[6][0], L[6][1] - 50), (L[6][0], L[6][1] - 12)], GREEN, 2.5)
+wire([d7, (d7[0], uy0 - 18), (xr, uy0 - 18), (xr, L[8][1] - 58), (L[8][0], L[8][1] - 58), (L[8][0], L[8][1] - 12)], PURPLE, 2.5)
+wire([ugt, (ugt[0], uy0 - 26), (xr - 8, uy0 - 26), (xr - 8, L[7][1] - 66), (L[7][0], L[7][1] - 66), (L[7][0], L[7][1] - 12)], BLK, 2.5)
+wire([(si_pins[0], sy0 - 2), (si_pins[0], uy0 + UH * S + 30), (ua4[0], uy0 + UH * S + 30), ua4], GREY, 2, "5 3")
+# RF: Si5351 SMA -> 10 dB attenuator -> module RF in
+wire([(sma[0] + 15, sma[1]), (atx0, aty0)], BLUE, 5)
+wire([(atx0 + 16 * S, aty0), (min_x - 30, aty0), (min_x - 30, min_y), (min_x, min_y)], BLUE, 5)
 wire([(mout_x, mout_y), (rfx - 4, rfy)], BLUE, 5)
-text((j6r[0] + min_x) / 2 + 10, j6r[1] - 10, "coaxial fino", 11, "middle", True, BLUE)
+text(min_x - 36, (aty0 + min_y) / 2, "coaxial fino (SMA)", 11, "end", True, BLUE)
 
 # legend under the box
 ly = y1 + 70
-for i, (col, s) in enumerate(((RED, "19,5 V"), (ORANGE, "5 V do 7805"), (BLK, "GND"), (BLUE, "RF (coaxial)"))):
-    line(f"M{x0 + i * 170} {ly} L{x0 + i * 170 + 30} {ly}", col, 4)
-    text(x0 + i * 170 + 38, ly + 5, s, 12)
+for i, (col, s) in enumerate(((RED, "19,5 V"), (ORANGE, "5 V do 7805"), (BLK, "GND"), (BLUE, "RF (coaxial)"),
+                               (GREEN, "D6 → R2 (term. 6)"), (PURPLE, "D7 → R5 (term. 8)"))):
+    line(f"M{x0 + i * 140} {ly} L{x0 + i * 140 + 26} {ly}", col, 4)
+    text(x0 + i * 140 + 32, ly + 5, s, 11.5)
 
 # notes at the right of panel 1
 nx0 = 1320
 notes = [
     ("Arrumação", True),
-    ("• Placa nos 4 espaçadores M3 de 10 mm.", False),
-    ("• USB do Nano virado para a parede", False),
-    ("  esquerda, com um furo para o cabo.", False),
+    ("• Arduino Uno em 3 ou 4 espaçadores de", False),
+    ("  nylon M3 × 10 mm; USB para a parede", False),
+    ("  esquerda, com furo para o cabo.", False),
+    ("• O P4 do Uno não é usado: os 5 V vêm", False),
+    ("  do 7805 no pino 5V.", False),
+    ("• Si5351 em 2 espaçadores de nylon, fios", False),
+    ("  Dupont curtos: VIN→5V, GND, SDA→A4, SCL→A5.", False),
+    ("• Ponte de 9 terminais no fundo, presa", False),
+    ("  com espaçadores (terminais longe do fundo).", False),
     ("• Módulo de 2 W direto no fundo (com", False),
     ("  pasta térmica): o fundo tira o calor.", False),
-    ("• 7805 na parede direita, perto de J2.", False),
-    ("• Fios de alimentação curtos e trançados", False),
-    ("  (vermelho com preto).", False),
-    ("• RF só por coaxial: J6 → módulo →", False),
-    ("  conector de painel → filtro.", False),
-    ("• Si5351 longe do módulo de 2 W.", False),
+    ("• 7805 e entrada da fonte na parede direita.", False),
+    ("• RF só por coaxial: Si5351 → 10 dB →", False),
+    ("  módulo → conector de painel → filtro.", False),
     ("• Filtro na caixinha dele, à parte, ligado", False),
     ("  por RG-58 curto (só sai RF filtrada).", False),
+    ("• Para programar pelo USB, desligue a", False),
+    ("  fonte de 19,5 V.", False),
 ]
 for i, (s, b) in enumerate(notes):
     text(nx0, OY + 10 + i * 20, s, 14 if b else 12, "start", b)
 
 # ============================================================ 2. standoff
-panel(30, 705, 650, 360, "2. Fixação da placa (vista de lado)", "4 espaçadores M3 × 10 mm (sextavados) nos cantos")
+panel(30, 705, 650, 360, "2. Fixação do Uno, do Si5351 e da ponte (vista de lado)", "espaçadores de nylon M3 × 10 mm; as soldas nunca encostam no fundo")
 fx, fy = 120, 960
 rect(fx - 40, fy, 480, 14, "#b9c0c8", "#6b7580", 1.5, 2)
 text(fx + 450, fy + 34, "fundo da caixa", 12, "end", True, GREY)
@@ -292,14 +313,14 @@ for sxx in (fx + 40, fx + 340):
     rect(sxx - 9, fy - 90, 18, 8, "#888", "#444", 1, 2)
     rect(sxx - 3, fy - 84, 6, 14, "#999", "#444", 1, 1)
 rect(fx - 10, fy - 82, 400, 10, "#c9a36b", "#8a6a3a", 1.2, 2)
-text(fx + 190, fy - 58, "placa universal (1,6 mm)", 12, "middle", True, "#5a3f17")
+text(fx + 190, fy - 58, "Arduino Uno (ou Si5351, ou a ponte)", 12, "middle", True, "#5a3f17")
 text(fx + 60, fy - 30, "espaçador", 11.5, "start", True)
 text(fx + 60, fy - 15, "M3 × 10 mm", 11, "start", False, GREY)
 text(fx + 60, fy + 46, "parafuso M3 × 6 por baixo", 11.5, "start", True)
 text(fx + 360, fy - 112, "parafuso M3 × 6 por cima", 11.5, "middle", True)
 # ground lug
-text(fx - 30, fy - 180, "Terra: ponha um terminal olhal M3 sob o parafuso de cima do espaçador perto de J1,", 12)
-text(fx - 30, fy - 162, "ligado ao GND da placa: é o único ponto onde o GND toca a caixa.", 12)
+text(fx - 30, fy - 180, "Terra: o GND toca a caixa só pela aba do 7805 (e pelo corpo dos conectores). Por isso os", 12)
+text(fx - 30, fy - 162, "espaçadores são de nylon: os furos do Uno não podem fazer um segundo ponto de terra.", 12)
 text(fx - 30, fy + 74, "Sem espaçador? Pés de borracha + fita dupla-face não servem: a placa precisa ficar firme", 11.5, "start",
      False, GREY)
 text(fx - 30, fy + 90, "e as soldas não podem encostar no fundo metálico (curto!).", 11.5, "start", True, RED)
@@ -318,8 +339,8 @@ text(tx + 44, ty + 75, "7805", 12, "middle", True, "#fff")
 text(tx - 40, ty + 16, "parafuso", 11, "end", True)
 text(tx - 40, ty + 30, "M3 + porca", 11, "end", False, GREY)
 text(tx - 40, ty + 50, "pasta térmica", 11, "end", False, GREY)
-legs = [("IN", ty + 45, RED, "de J2 78+ (19,5 V)"), ("GND", ty + 70, BLK, "de J2 78− e J7 −"),
-        ("OUT", ty + 95, ORANGE, "para J7 5 V → pino 5V")]
+legs = [("IN", ty + 45, RED, "← + da entrada de 19,5 V"), ("GND", ty + 70, BLK, "← − da fonte · → GND do Uno"),
+        ("OUT", ty + 95, ORANGE, "→ pino 5V do Uno")]
 for name, ly_, col, s in legs:
     line(f"M{tx + 74} {ly_} L{tx + 190} {ly_}", "#9aa0a6", 4)
     text(tx + 100, ly_ - 6, name, 11.5, "start", True)
@@ -337,9 +358,9 @@ text(tx + 60, ty + 206, "Caixa plástica? Use um dissipador de clip.", 12, "star
 panel(30, 1085, 1640, 225, "4. Caixa e ferragens", "")
 rows = [
     "• Caixa metálica (alumínio ou aço) com tampa, por dentro pelo menos 22 × 13 × 6 cm. Ex.: caixa de alumínio para projetos 22 × 15 × 7 cm.",
-    "  Se for maior, tudo bem; a placa pode ser cortada para 12 × 10 cm se a caixa for menor (a parte direita da placa está livre).",
-    "• Espaçadores sextavados M3 × 10 mm: 4 (placa) + 2 a 4 (Si5351). Parafusos M3 × 6 mm: ~16. Porcas M3, 1 terminal olhal M3.",
-    "• Furação: 4 furos de 3,2 mm no fundo (placa), 4 para o módulo, 1 na parede (7805), furo do USB, entrada da fonte e conector de RF.",
+    "  Se for maior, tudo bem: o desenho é só a arrumação mínima.",
+    "• Espaçadores de nylon M3 × 10 mm: 4 (Uno) + 2 (Si5351) + 2 (ponte). Parafusos M3 × 6 mm: ~20. Porcas M3. Atenuador SMA 10 dB (≥ 1 W).",
+    "• Furação: 8 furos de 3,2 mm no fundo (Uno, Si5351, ponte), 4 para o módulo, 1 na parede (7805), furo do USB-B, entrada da fonte e conector de RF.",
     "• Entrada da fonte: P4 fêmea de painel (com o adaptador da ponta azul da HP) ou prensa-cabo PG7 passando o cabo da HP cortado.",
     "• Filtro 6 m: caixinha própria (~10 × 5 × 3 cm, beacon-filtro.png), à parte, ligada por RG-58 curto (10–30 cm) com BNC macho nas duas pontas.",
     "• Pasta térmica para o 7805 e o módulo de 2 W. Ilhós de borracha nos furos por onde passam fios.",
