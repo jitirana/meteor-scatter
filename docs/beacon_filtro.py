@@ -84,7 +84,7 @@ def inductor(x, y, length, label, sub=""):
 
 text(W / 2, 38, "Filtro passa-baixa 6 m — construção (7 polos, Chebyshev 0,1 dB, 50 Ω, corte ~58 MHz)", 21,
      "middle", True)
-text(W / 2, 61, "Serve às fases 2a (módulo de 2 W) e 2b (linear até ~50 W). Tira as harmônicas da onda quadrada do Si5351 "
+text(W / 2, 61, "Depois do módulo de 2 W (na fase 2b, antes do linear). Tira as harmônicas da onda quadrada do Si5351 "
      "(a 2ª cai em 100,13 MHz, na faixa FM).", 13, "middle", False, GREY)
 
 # ============================================================ 1. schematic
@@ -99,13 +99,13 @@ for (x1, x2), (n, v, s) in zip(zip(xs, xs[1:]), [("L2", "195 nH", "6 esp."), ("L
                                                 ("L6", "195 nH", "6 esp.")]):
     inductor(x1, fy, x2 - x1, f"{n} {v}", s)
 line(f"M{xs[-1]} {fy} L640 {fy}")
-for x, (n, v, code) in zip(xs, [("C1", "68 pF", "código 68 ou 680"), ("C3", "120 pF", "código 121"),
-                                ("C5", "120 pF", "código 121"), ("C7", "68 pF", "código 68 ou 680")]):
+for x, (n, v, code) in zip(xs, [("C1", "60 pF", "2 × 121 em série"), ("C3", "120 pF", "código 121"),
+                                ("C5", "120 pF", "código 121"), ("C7", "60 pF", "2 × 121 em série")]):
     A(f'<circle cx="{x}" cy="{fy}" r="3.5" fill="{BLK}"/>')
     cap_v(x, fy, gy - fy, f"{n} {v}", code)
-text(60, 352, "Capacitores cerâmicos NP0/C0G (ponta preta ou \"NP0\") de 500 V ou mais. Sem 120 pF: 100 pF + 22 pF", 11.5)
-text(60, 370, "(500 V) em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 120 pF; 680 = 68 pF).", 11.5)
-text(60, 392, "Bobinas de ar 1 mm + NP0 500 V: 2 W e o linear até ~50 W. Acima disso: fio 1,5 mm e cap. de 1 kV.", 11.5, "start",
+text(60, 352, "Capacitores cerâmicos classe 1 (NP0/C0G, SL ou N750) de 500 V ou mais, ex.: 121K 2KV. C1 e C7 =", 11.5)
+text(60, 370, "2 × 120 pF em série = 60 pF (54–66 pF com ±10%). Também serve 56 pF (560). Código 121 = 120 pF.", 11.5)
+text(60, 392, "Com NP0 de 500 V ele também aguenta ficar depois de um linear de até ~50 W, se o linear não tiver filtro.", 11.5, "start",
      False, GREY)
 
 # ============================================================ 2. coil detail
@@ -159,11 +159,25 @@ for i, x in enumerate(isl):
     A(f'<rect x="{x - 16}" y="{cy - 16}" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>')
     # capacitor to ground, below the island
     A(f'<rect x="{x - 13}" y="{cy + 34}" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>')
-    line(f"M{x - 5} {cy + 16} L{x - 5} {cy + 34} M{x + 5} {cy + 52} L{x + 5} {cy + 66}", "#8a8a8a", 2)
-    A(f'<circle cx="{x + 5}" cy="{cy + 68}" r="4" fill="#bbb" stroke="#555"/>')
-    n, v = [("C1", "68 pF"), ("C3", "120 pF"), ("C5", "120 pF"), ("C7", "68 pF")][i]
-    text(x + 22, cy + 48, f"{n} {v}", 11.5, "start", True)
-    text(x + 22, cy + 63, "perna ao cobre", 10, "start", False, GREY)
+    line(f"M{x - 5} {cy + 16} L{x - 5} {cy + 34}", "#8a8a8a", 2)
+    if i in (0, 3):
+        # two 120 pF in series: legs soldered together, the second one goes to the copper
+        A(f'<rect x="{x - 13}" y="{cy + 66}" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>')
+        line(f"M{x + 5} {cy + 52} L{x + 5} {cy + 59} L{x - 5} {cy + 59} L{x - 5} {cy + 66}", "#8a8a8a", 2)
+        A(f'<circle cx="{x}" cy="{cy + 59}" r="3" fill="#777"/>')
+        line(f"M{x + 5} {cy + 84} L{x + 5} {cy + 98}", "#8a8a8a", 2)
+        A(f'<circle cx="{x + 5}" cy="{cy + 100}" r="4" fill="#bbb" stroke="#555"/>')
+        n = "C1" if i == 0 else "C7"
+        tx, anc = (x + 22, "start") if i == 0 else (x - 22, "end")
+        text(tx, cy + 48, f"{n} = 2 × 120 pF", 11.5, anc, True)
+        text(tx, cy + 63, "em série (60 pF):", 10, anc, False, GREY)
+        text(tx, cy + 77, "pernas do meio soldadas", 10, anc, False, GREY)
+        text(tx, cy + 91, "juntas; a de baixo ao cobre", 10, anc, False, GREY)
+    else:
+        line(f"M{x + 5} {cy + 52} L{x + 5} {cy + 66}", "#8a8a8a", 2)
+        A(f'<circle cx="{x + 5}" cy="{cy + 68}" r="4" fill="#bbb" stroke="#555"/>')
+        text(x + 22, cy + 48, f"{'C3' if i == 1 else 'C5'} 120 pF", 11.5, "start", True)
+        text(x + 22, cy + 63, "perna ao cobre", 10, "start", False, GREY)
 for (x1, x2), n in zip(zip(isl, isl[1:]), ("L2", "L4", "L6")):
     length = 132 if n != "L4" else 108
     a = (x1 + x2) / 2 - length / 2
@@ -189,7 +203,7 @@ mat = [
     "• 2 conectores BNC (ou SO-239) fêmea de painel",
     "• placa de fenolite cobreada face simples (base + paredes),",
     "  ou caixinha de alumínio ~10 × 5 × 3 cm",
-    "• 2 cap. 68 pF + 2 cap. 120 pF (121), NP0 de 500 V (+1 de reserva de cada)",
+    "• 10 cap. 120 pF 121K 2KV, classe 1 (2 kits de 5): 2 em C3/C5, 4 em C1/C7, 4 reserva",
     "• ~40 cm de fio de cobre esmaltado 1 mm (18 AWG)",
     "• broca de 8 mm (só como forma)",
     "• cabo RG-58 curto com conectores entre módulo e filtro",

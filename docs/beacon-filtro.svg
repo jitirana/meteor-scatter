@@ -2,7 +2,7 @@
 <title>Filtro passa-baixa 6 m</title>
 <rect width="1400" height="1260" fill="#ffffff"/>
 <text x="700.0" y="38" font-size="21" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Filtro passa-baixa 6 m — construção (7 polos, Chebyshev 0,1 dB, 50 Ω, corte ~58 MHz)</text>
-<text x="700.0" y="61" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Serve às fases 2a (módulo de 2 W) e 2b (linear até ~50 W). Tira as harmônicas da onda quadrada do Si5351 (a 2ª cai em 100,13 MHz, na faixa FM).</text>
+<text x="700.0" y="61" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Depois do módulo de 2 W (na fase 2b, antes do linear). Tira as harmônicas da onda quadrada do Si5351 (a 2ª cai em 100,13 MHz, na faixa FM).</text>
 <rect x="30" y="85" width="640" height="330" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="50" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Esquema e valores</text>
 <text x="50" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">capacitores do sinal ao terra; bobinas em série</text>
@@ -22,8 +22,8 @@
 <path d="M550 200 L640 200" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="110" cy="200" r="3.5" fill="#222"/>
 <path d="M110 200 L110 256.0 M99 256.0 L121 256.0 M99 264.0 L121 264.0 M110 264.0 L110 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="126" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 68 pF</text>
-<text x="126" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 68 ou 680</text>
+<text x="126" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 60 pF</text>
+<text x="126" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">2 × 121 em série</text>
 <circle cx="250" cy="200" r="3.5" fill="#222"/>
 <path d="M250 200 L250 256.0 M239 256.0 L261 256.0 M239 264.0 L261 264.0 M250 264.0 L250 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="266" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C3 120 pF</text>
@@ -34,11 +34,11 @@
 <text x="416" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 121</text>
 <circle cx="550" cy="200" r="3.5" fill="#222"/>
 <path d="M550 200 L550 256.0 M539 256.0 L561 256.0 M539 264.0 L561 264.0 M550 264.0 L550 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="566" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 68 pF</text>
-<text x="566" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 68 ou 680</text>
-<text x="60" y="352" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Capacitores cerâmicos NP0/C0G (ponta preta ou "NP0") de 500 V ou mais. Sem 120 pF: 100 pF + 22 pF</text>
-<text x="60" y="370" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">(500 V) em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 120 pF; 680 = 68 pF).</text>
-<text x="60" y="392" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Bobinas de ar 1 mm + NP0 500 V: 2 W e o linear até ~50 W. Acima disso: fio 1,5 mm e cap. de 1 kV.</text>
+<text x="566" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 60 pF</text>
+<text x="566" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">2 × 121 em série</text>
+<text x="60" y="352" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Capacitores cerâmicos classe 1 (NP0/C0G, SL ou N750) de 500 V ou mais, ex.: 121K 2KV. C1 e C7 =</text>
+<text x="60" y="370" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">2 × 120 pF em série = 60 pF (54–66 pF com ±10%). Também serve 56 pF (560). Código 121 = 120 pF.</text>
+<text x="60" y="392" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Com NP0 de 500 V ele também aguenta ficar depois de um linear de até ~50 W, se o linear não tiver filtro.</text>
 <rect x="690" y="85" width="680" height="330" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="710" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. Bobinas (L2, L4, L6)</text>
 <text x="710" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fio de cobre esmaltado 1 mm (18 AWG), núcleo de ar</text>
@@ -101,28 +101,42 @@
 <path d="M1056 640 L1132 640" stroke="#d4a017" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="344" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
 <rect x="347" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
-<path d="M355 656 L355 674 M365 692 L365 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="365" cy="708" r="4" fill="#bbb" stroke="#555"/>
-<text x="382" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 68 pF</text>
-<text x="382" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
+<path d="M355 656 L355 674" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="347" y="706" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
+<path d="M365 692 L365 699 L355 699 L355 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="699" r="3" fill="#777"/>
+<path d="M365 724 L365 738" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365" cy="740" r="4" fill="#bbb" stroke="#555"/>
+<text x="382" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C1 = 2 × 120 pF</text>
+<text x="382" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">em série (60 pF):</text>
+<text x="382" y="717" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">pernas do meio soldadas</text>
+<text x="382" y="731" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">juntas; a de baixo ao cobre</text>
 <rect x="571" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
 <rect x="574" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
-<path d="M582 656 L582 674 M592 692 L592 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M582 656 L582 674" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M592 692 L592 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="592" cy="708" r="4" fill="#bbb" stroke="#555"/>
 <text x="609" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C3 120 pF</text>
 <text x="609" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
 <rect x="797" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
 <rect x="800" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
-<path d="M808 656 L808 674 M818 692 L818 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M808 656 L808 674" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M818 692 L818 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="818" cy="708" r="4" fill="#bbb" stroke="#555"/>
 <text x="835" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C5 120 pF</text>
 <text x="835" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
 <rect x="1024" y="624" width="32" height="32" rx="3" fill="#e0b070" stroke="#7a5b12" stroke-width="1.5"/>
 <rect x="1027" y="674" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
-<path d="M1035 656 L1035 674 M1045 692 L1045 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="1045" cy="708" r="4" fill="#bbb" stroke="#555"/>
-<text x="1062" y="688" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 68 pF</text>
-<text x="1062" y="703" font-size="10" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">perna ao cobre</text>
+<path d="M1035 656 L1035 674" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1027" y="706" width="26" height="18" rx="7" fill="#e9a23b" stroke="#8a5a12"/>
+<path d="M1045 692 L1045 699 L1035 699 L1035 706" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1040" cy="699" r="3" fill="#777"/>
+<path d="M1045 724 L1045 738" stroke="#8a8a8a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1045" cy="740" r="4" fill="#bbb" stroke="#555"/>
+<text x="1018" y="688" font-size="11.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 = 2 × 120 pF</text>
+<text x="1018" y="703" font-size="10" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">em série (60 pF):</text>
+<text x="1018" y="717" font-size="10" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">pernas do meio soldadas</text>
+<text x="1018" y="731" font-size="10" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">juntas; a de baixo ao cobre</text>
 <path d="M368 640 L407.5 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M539.5 640 L579 640" stroke="#c87533" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="418.5" cy="640" rx="10.0" ry="18" fill="none" stroke="#c87533" stroke-width="3.2"/>
@@ -170,7 +184,7 @@
 <text x="50" y="995" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 conectores BNC (ou SO-239) fêmea de painel</text>
 <text x="50" y="1017" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• placa de fenolite cobreada face simples (base + paredes),</text>
 <text x="50" y="1039" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  ou caixinha de alumínio ~10 × 5 × 3 cm</text>
-<text x="50" y="1061" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 cap. 68 pF + 2 cap. 120 pF (121), NP0 de 500 V (+1 de reserva de cada)</text>
+<text x="50" y="1061" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 10 cap. 120 pF 121K 2KV, classe 1 (2 kits de 5): 2 em C3/C5, 4 em C1/C7, 4 reserva</text>
 <text x="50" y="1083" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ~40 cm de fio de cobre esmaltado 1 mm (18 AWG)</text>
 <text x="50" y="1105" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• broca de 8 mm (só como forma)</text>
 <text x="50" y="1127" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• cabo RG-58 curto com conectores entre módulo e filtro</text>

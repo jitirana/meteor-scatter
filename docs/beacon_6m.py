@@ -221,7 +221,7 @@ line(f"M740 {gy2} L1340 {gy2}", BLK, 2)
 text(740, fy - 10, "entrada", 11.5, "start", True)
 text(1340, fy - 10, "saída", 11.5, "end", True)
 # C1, C3, C5, C7 shunt; L2, L4, L6 series
-shunts = [(785, "C1", "68 pF"), (925, "C3", "120 pF"), (1065, "C5", "120 pF"), (1205, "C7", "68 pF")]
+shunts = [(785, "C1", "60 pF"), (925, "C3", "120 pF"), (1065, "C5", "120 pF"), (1205, "C7", "60 pF")]
 series = [(785, 925, "L2", "195 nH"), (925, 1065, "L4", "215 nH"), (1065, 1205, "L6", "195 nH")]
 line(f"M740 {fy} L785 {fy}")
 for x1, x2, n, v in series:
@@ -230,7 +230,7 @@ line(f"M1205 {fy} L1340 {fy}")
 for x, n, v in shunts:
     dot(x, fy)
     cap_v(x, fy, gy2 - fy, f"{n} {v}")
-text(1040, 735, "Capacitores cerâmicos NP0/C0G (≥ 100 V). C3/C5: 100 + 22 pF em paralelo se não achar 120.",
+text(1040, 735, "Cerâmicos classe 1 (NP0, SL, N750), ≥ 500 V, ex. 121K 2KV. C1/C7 = 2 × 120 pF em série (60 pF).",
      11.5, "middle", False, GREY)
 rows = [
     ("b", "Bobinas: fio esmaltado 1 mm, 6 espiras, forma de 8 mm (broca), sem núcleo"),
