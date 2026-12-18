@@ -2,7 +2,7 @@
 <title>Filtro passa-baixa 6 m</title>
 <rect width="1400" height="1260" fill="#ffffff"/>
 <text x="700.0" y="38" font-size="21" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Filtro passa-baixa 6 m — construção (7 polos, Chebyshev 0,1 dB, 50 Ω, corte ~58 MHz)</text>
-<text x="700.0" y="61" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Entre a saída do módulo de 2 W e a antena. Tira as harmônicas da onda quadrada do Si5351 (a 2ª cai em 100,13 MHz, na faixa FM).</text>
+<text x="700.0" y="61" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Serve às fases 2a (módulo de 2 W) e 2b (linear até ~50 W). Tira as harmônicas da onda quadrada do Si5351 (a 2ª cai em 100,13 MHz, na faixa FM).</text>
 <rect x="30" y="85" width="640" height="330" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="50" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Esquema e valores</text>
 <text x="50" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">capacitores do sinal ao terra; bobinas em série</text>
@@ -36,9 +36,9 @@
 <path d="M550 200 L550 256.0 M539 256.0 L561 256.0 M539 264.0 L561 264.0 M550 264.0 L550 320" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="566" y="261.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">C7 68 pF</text>
 <text x="566" y="275.0" font-size="10.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">código 68 ou 680</text>
-<text x="60" y="352" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Capacitores cerâmicos NP0/C0G (ponta preta ou "NP0"), ≥ 100 V. Sem 120 pF: 100 pF (101) + 22 pF (22)</text>
-<text x="60" y="370" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 12 + 1 zero = 120 pF; 680 = 68 pF).</text>
-<text x="60" y="392" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Para 100 W no futuro: use o filtro do próprio linear ou capacitores mica-prata de 500 V.</text>
+<text x="60" y="352" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Capacitores cerâmicos NP0/C0G (ponta preta ou "NP0") de 500 V ou mais. Sem 120 pF: 100 pF + 22 pF</text>
+<text x="60" y="370" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">(500 V) em paralelo. Código: 2 algarismos + nº de zeros, em pF (121 = 120 pF; 680 = 68 pF).</text>
+<text x="60" y="392" font-size="11.5" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">Bobinas de ar 1 mm + NP0 500 V: 2 W e o linear até ~50 W. Acima disso: fio 1,5 mm e cap. de 1 kV.</text>
 <rect x="690" y="85" width="680" height="330" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="710" y="113" font-size="15" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. Bobinas (L2, L4, L6)</text>
 <text x="710" y="132" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">fio de cobre esmaltado 1 mm (18 AWG), núcleo de ar</text>
@@ -170,7 +170,7 @@
 <text x="50" y="995" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 conectores BNC (ou SO-239) fêmea de painel</text>
 <text x="50" y="1017" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• placa de fenolite cobreada face simples (base + paredes),</text>
 <text x="50" y="1039" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  ou caixinha de alumínio ~10 × 5 × 3 cm</text>
-<text x="50" y="1061" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 cap. 68 pF NP0 (68/680) · 2 cap. 120 pF NP0 (121)</text>
+<text x="50" y="1061" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• 2 cap. 68 pF + 2 cap. 120 pF (121), NP0 de 500 V (+1 de reserva de cada)</text>
 <text x="50" y="1083" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ~40 cm de fio de cobre esmaltado 1 mm (18 AWG)</text>
 <text x="50" y="1105" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• broca de 8 mm (só como forma)</text>
 <text x="50" y="1127" font-size="12.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• cabo RG-58 curto com conectores entre módulo e filtro</text>
