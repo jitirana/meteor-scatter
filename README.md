@@ -298,7 +298,8 @@ atenuador SMA comprado, entre o Si5351 e o módulo de 2 W:
 ![Atenuador 10 dB caseiro](docs/beacon-atenuador.png)
 
 Antena do beacon: a **delta loop de 6 m** (PU2OKE), triângulo com a ponta para baixo, alimentada na ponta
-(50 Ω, polarização horizontal). Armação de PVC, altura, choke, ajuste da ROE e para onde virar (frente em ~200°):
+(50 Ω, polarização horizontal). Mastro de PVC 50 mm com T e buchas para o cano de ¾", choke de 6 voltas no
+mastro, altura, ajuste da ROE e para onde virar (frente em ~200°):
 
 ![Delta loop 6 m](docs/antena-delta.png)
 
