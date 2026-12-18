@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1160" viewBox="0 0 1400 1160" font-family="Arial, Helvetica, sans-serif">
+<title>Delta loop 6 m do beacon</title>
+<rect width="1400" height="1160" fill="#ffffff"/>
+<text x="700.0" y="38.0" font-size="22" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Delta loop de 6 m (PU2OKE) — antena do beacon PU7NOW/B</text>
+<text x="700.0" y="62.0" font-size="13" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">triângulo isósceles com a ponta para baixo, alimentado na ponta (50 Ω, sem casador) · polarização horizontal · ~1 dB acima de um dipolo</text>
+<rect x="30.0" y="90.0" width="700.0" height="690.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50.0" y="118.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">1. Vista de frente</text>
+<text x="50.0" y="137.0" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">triângulo com a ponta para baixo, como no folheto; sem escala na altura</text>
+<rect x="373.0" y="185.0" width="14.0" height="307.8" rx="2" fill="#f2f2ee" stroke="#8a8a80" stroke-width="1.2"/>
+<rect x="372.0" y="492.8" width="16.0" height="197.2" rx="2" fill="#b9c0c8" stroke="#6b7580" stroke-width="1.2"/>
+<path d="M364.0 492.8 L396.0 492.8" stroke="#55606e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404.0" y="524.8" font-size="11.5" text-anchor="start" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">daqui para baixo pode ser metal</text>
+<text x="404.0" y="540.8" font-size="11" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">(≥ 1 m abaixo da ponta)</text>
+<text x="394.0" y="476.8" font-size="11.5" text-anchor="start" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">mastro de PVC</text>
+<path d="M60 690 L700 690 L700 706 L60 706 Z" fill="#d9c7a8" stroke="#8a7350"/>
+<text x="80.0" y="724.0" font-size="12" text-anchor="start" fill="#6b5530" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">telhado / laje</text>
+<rect x="182.0" y="208.0" width="396.0" height="14.0" rx="6" fill="#f2f2ee" stroke="#8a8a80" stroke-width="1.2"/>
+<rect x="364.0" y="203.0" width="32.0" height="24.0" rx="3" fill="#e4e4dc" stroke="#6b6b60" stroke-width="1.4"/>
+<text x="380.0" y="193.0" font-size="12" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">T de PVC ½"</text>
+<text x="380.0" y="249.0" font-size="11.5" text-anchor="middle" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">cano de PVC ½" (ou ¾", se envergar)</text>
+<path d="M212.0 215.0 L548.0 215.0 L380.0 412.8 L212.0 215.0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212.0 215.0 L186.0 215.0" stroke="#e07b00" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<circle cx="212.0" cy="215" r="5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<path d="M548.0 215.0 L574.0 215.0" stroke="#e07b00" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<circle cx="548.0" cy="215" r="5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="202.0" y="195.0" font-size="11" text-anchor="middle" fill="#e07b00" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">cordinha de nylon</text>
+<text x="202.0" y="209.0" font-size="10.5" text-anchor="middle" fill="#e07b00" stroke="#ffffff" stroke-width="4" paint-order="stroke">(nunca arame)</text>
+<text x="380.0" y="163.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">lado de cima ≈ 2,40 m</text>
+<text x="274.0" y="317.9" font-size="12.5" text-anchor="end" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">lado ≈ 1,85 m</text>
+<text x="486.0" y="317.9" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">lado ≈ 1,85 m</text>
+<text x="380.0" y="271.0" font-size="12" text-anchor="middle" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">perímetro ≈ 6,11 m</text>
+<path d="M142.0 215.0 L142.0 412.8" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136.0 215.0 L148.0 215.0" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136.0 412.8 L148.0 412.8" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134.0" y="317.9" font-size="12" text-anchor="end" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">≈ 1,41 m</text>
+<rect x="367.0" y="408.8" width="26.0" height="30.0" rx="4" fill="#2b2b2b" stroke="#000" stroke-width="1"/>
+<circle cx="380" cy="442.81861489683536" r="6" fill="#c9ced6" stroke="#555"/>
+<text x="402.0" y="418.8" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">caixinha de alimentação (SO-239)</text>
+<text x="402.0" y="434.8" font-size="11" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">abraçadeira de nylon no mastro</text>
+<path d="M380.0 448.8 L346.0 468.8 L346.0 488.8" stroke="#1f5fa8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="346" cy="506.81861489683536" rx="24" ry="8" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<ellipse cx="346" cy="513.8186148968354" rx="24" ry="8" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<ellipse cx="346" cy="520.8186148968354" rx="24" ry="8" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<ellipse cx="346" cy="527.8186148968354" rx="24" ry="8" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<ellipse cx="346" cy="534.8186148968354" rx="24" ry="8" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<ellipse cx="346" cy="541.8186148968354" rx="24" ry="8" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<path d="M346.0 548.8 L346.0 630.0 L360.0 650.0 L346.0 670.0 L346.0 690.0" stroke="#1f5fa8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="314.0" y="518.8" font-size="11.5" text-anchor="end" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">choke: 5–6 voltas</text>
+<text x="314.0" y="534.8" font-size="11" text-anchor="end" fill="#1f5fa8" stroke="#ffffff" stroke-width="4" paint-order="stroke">do coaxial, Ø ≈ 10 cm,</text>
+<text x="314.0" y="550.8" font-size="11" text-anchor="end" fill="#1f5fa8" stroke="#ffffff" stroke-width="4" paint-order="stroke">logo abaixo da ponta</text>
+<text x="334.0" y="654.0" font-size="11" text-anchor="end" fill="#1f5fa8" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">RG-58 até o filtro</text>
+<path d="M650.0 412.8 L650.0 690.0" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.0 412.8 L656.0 412.8" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.0 690.0 L656.0 690.0" stroke="#55606e" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="642.0" y="555.4" font-size="12" text-anchor="end" fill="#55606e" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">≥ 3 m (melhor 5 m)</text>
+<text x="642.0" y="571.4" font-size="11" text-anchor="end" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">da ponta ao telhado</text>
+<rect x="750.0" y="90.0" width="620.0" height="690.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="770.0" y="118.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">2. Para onde virar (vista de cima)</text>
+<text x="770.0" y="137.0" font-size="12" text-anchor="start" fill="#55606e" stroke="#ffffff" stroke-width="4" paint-order="stroke">ela irradia de frente e de costas, para fora do plano do triângulo</text>
+<circle cx="1060" cy="415" r="215.6" fill="#eef7ee" stroke="#9cc5a6"/>
+<circle cx="1060" cy="415" r="71.9" fill="#fafbfc" stroke="#9cc5a6"/>
+<text x="1064.0" y="215.4" font-size="10.5" text-anchor="middle" fill="#2f7d4f" stroke="#ffffff" stroke-width="4" paint-order="stroke">1500 km</text>
+<text x="1064.0" y="357.1" font-size="10.5" text-anchor="middle" fill="#2f7d4f" stroke="#ffffff" stroke-width="4" paint-order="stroke">500 km</text>
+<path d="M1060.0 221.5 L1063.4 219.9 L1066.9 218.3 L1070.4 216.9 L1073.9 215.7 L1077.5 214.6 L1081.2 213.6 L1084.8 212.8 L1088.5 212.1 L1092.2 211.6 L1095.9 211.2 L1099.7 211.0 L1103.4 211.0 L1107.1 211.1 L1110.8 211.3 L1114.5 211.7 L1118.1 212.3 L1121.7 213.1 L1125.3 213.9 L1128.9 215.0 L1132.4 216.2 L1135.8 217.5 L1139.2 219.0 L1142.5 220.6 L1145.8 222.4 L1148.9 224.3 L1152.0 226.3 L1155.0 228.5 L1157.9 230.8 L1160.7 233.3 L1163.5 235.8 L1166.1 238.5 L1168.6 241.2 L1171.0 244.1 L1173.2 247.1 L1175.4 250.2 L1177.4 253.3 L1179.4 256.6 L1181.2 259.9 L1182.8 263.3 L1184.4 266.8 L1185.8 270.3 L1187.0 273.9 L1188.2 277.6 L1189.2 281.2 L1190.0 285.0 L1190.8 288.7 L1191.4 292.5 L1191.8 296.3 L1192.2 300.1 L1192.4 303.9 L1192.4 307.8 L1192.3 311.6 L1192.1 315.4 L1191.8 319.2 L1191.4 323.0 L1190.8 326.8 L1190.1 330.5 L1189.3 334.2 L1188.3 337.9 L1187.3 341.5 L1186.1 345.1 L1184.9 348.6 L1183.5 352.1 L1182.0 355.5 L1180.4 358.8 L1178.7 362.1 L1177.0 365.3 L1175.1 368.5 L1173.2 371.6 L1171.1 374.5 L1169.0 377.5 L1166.8 380.3 L1164.6 383.0 L1162.3 385.7 L1159.9 388.2 L1157.4 390.7 L1154.9 393.1 L1152.3 395.4 L1149.7 397.6 L1147.1 399.6 L1144.4 401.6 L1141.6 403.5 L1138.8 405.3 L1136.0 407.0 L1133.1 408.6 L1130.3 410.1 L1127.4 411.5 L1124.4 412.8 L1121.5 413.9 L1118.5 415.0 L1115.5 416.0 L1112.6 416.8 L1109.6 417.6 L1106.6 418.3 L1103.6 418.8 L1100.6 419.3 L1097.6 419.6 L1094.6 419.9 L1091.6 420.0 L1088.6 420.0 L1085.7 420.0 L1082.7 419.8 L1079.8 419.6 L1076.9 419.2 L1074.0 418.8 L1071.2 418.2 L1068.3 417.5 L1065.5 416.8 L1062.7 415.9 L1060.0 415.0 L1062.7 416.0 L1065.4 417.2 L1068.0 418.4 L1070.6 419.7 L1073.2 421.1 L1075.7 422.6 L1078.1 424.2 L1080.5 425.9 L1082.9 427.7 L1085.2 429.5 L1087.4 431.5 L1089.6 433.5 L1091.8 435.6 L1093.8 437.8 L1095.8 440.1 L1097.8 442.4 L1099.6 444.9 L1101.4 447.4 L1103.2 450.0 L1104.8 452.6 L1106.4 455.3 L1107.9 458.1 L1109.3 461.0 L1110.7 463.9 L1111.9 466.9 L1113.1 470.0 L1114.2 473.1 L1115.1 476.2 L1116.0 479.5 L1116.8 482.7 L1117.5 486.0 L1118.1 489.4 L1118.6 492.8 L1119.0 496.2 L1119.3 499.7 L1119.5 503.2 L1119.6 506.7 L1119.5 510.3 L1119.4 513.8 L1119.1 517.4 L1118.8 521.0 L1118.3 524.6 L1117.7 528.2 L1117.0 531.8 L1116.2 535.4 L1115.2 539.0 L1114.2 542.6 L1113.0 546.1 L1111.7 549.6 L1110.3 553.1 L1108.7 556.6 L1107.1 560.0 L1105.4 563.3 L1103.5 566.7 L1101.5 569.9 L1099.4 573.1 L1097.2 576.2 L1094.9 579.3 L1092.5 582.3 L1090.0 585.1 L1087.4 588.0 L1084.7 590.7 L1081.9 593.3 L1079.0 595.8 L1076.0 598.2 L1073.0 600.5 L1069.8 602.7 L1066.6 604.7 L1063.3 606.7 L1060.0 608.5 L1056.6 610.1 L1053.1 611.7 L1049.6 613.1 L1046.1 614.3 L1042.5 615.4 L1038.8 616.4 L1035.2 617.2 L1031.5 617.9 L1027.8 618.4 L1024.1 618.8 L1020.3 619.0 L1016.6 619.0 L1012.9 618.9 L1009.2 618.7 L1005.5 618.3 L1001.9 617.7 L998.3 616.9 L994.7 616.1 L991.1 615.0 L987.6 613.8 L984.2 612.5 L980.8 611.0 L977.5 609.4 L974.2 607.6 L971.1 605.7 L968.0 603.7 L965.0 601.5 L962.1 599.2 L959.3 596.7 L956.5 594.2 L953.9 591.5 L951.4 588.8 L949.0 585.9 L946.8 582.9 L944.6 579.8 L942.6 576.7 L940.6 573.4 L938.8 570.1 L937.2 566.7 L935.6 563.2 L934.2 559.7 L933.0 556.1 L931.8 552.4 L930.8 548.8 L930.0 545.0 L929.2 541.3 L928.6 537.5 L928.2 533.7 L927.8 529.9 L927.6 526.1 L927.6 522.2 L927.7 518.4 L927.9 514.6 L928.2 510.8 L928.6 507.0 L929.2 503.2 L929.9 499.5 L930.7 495.8 L931.7 492.1 L932.7 488.5 L933.9 484.9 L935.1 481.4 L936.5 477.9 L938.0 474.5 L939.6 471.2 L941.3 467.9 L943.0 464.7 L944.9 461.5 L946.8 458.4 L948.9 455.5 L951.0 452.5 L953.2 449.7 L955.4 447.0 L957.7 444.3 L960.1 441.8 L962.6 439.3 L965.1 436.9 L967.7 434.6 L970.3 432.4 L972.9 430.4 L975.6 428.4 L978.4 426.5 L981.2 424.7 L984.0 423.0 L986.9 421.4 L989.7 419.9 L992.6 418.5 L995.6 417.2 L998.5 416.1 L1001.5 415.0 L1004.5 414.0 L1007.4 413.2 L1010.4 412.4 L1013.4 411.7 L1016.4 411.2 L1019.4 410.7 L1022.4 410.4 L1025.4 410.1 L1028.4 410.0 L1031.4 410.0 L1034.3 410.0 L1037.3 410.2 L1040.2 410.4 L1043.1 410.8 L1046.0 411.2 L1048.8 411.8 L1051.7 412.5 L1054.5 413.2 L1057.3 414.1 L1060.0 415.0 L1057.3 414.0 L1054.6 412.8 L1052.0 411.6 L1049.4 410.3 L1046.8 408.9 L1044.3 407.4 L1041.9 405.8 L1039.5 404.1 L1037.1 402.3 L1034.8 400.5 L1032.6 398.5 L1030.4 396.5 L1028.2 394.4 L1026.2 392.2 L1024.2 389.9 L1022.2 387.6 L1020.4 385.1 L1018.6 382.6 L1016.8 380.0 L1015.2 377.4 L1013.6 374.7 L1012.1 371.9 L1010.7 369.0 L1009.3 366.1 L1008.1 363.1 L1006.9 360.0 L1005.8 356.9 L1004.9 353.8 L1004.0 350.5 L1003.2 347.3 L1002.5 344.0 L1001.9 340.6 L1001.4 337.2 L1001.0 333.8 L1000.7 330.3 L1000.5 326.8 L1000.4 323.3 L1000.5 319.7 L1000.6 316.2 L1000.9 312.6 L1001.2 309.0 L1001.7 305.4 L1002.3 301.8 L1003.0 298.2 L1003.8 294.6 L1004.8 291.0 L1005.8 287.4 L1007.0 283.9 L1008.3 280.4 L1009.7 276.9 L1011.3 273.4 L1012.9 270.0 L1014.6 266.7 L1016.5 263.3 L1018.5 260.1 L1020.6 256.9 L1022.8 253.8 L1025.1 250.7 L1027.5 247.7 L1030.0 244.9 L1032.6 242.0 L1035.3 239.3 L1038.1 236.7 L1041.0 234.2 L1044.0 231.8 L1047.0 229.5 L1050.2 227.3 L1053.4 225.3 L1056.7 223.3 L1060.0 221.5 Z" fill="#1f5fa8" fill-opacity="0.12" stroke="#1f5fa8" stroke-width="1.5"/>
+<path d="M1003.6 394.5 L1116.4 435.5" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1060.0 415.0 L977.9 640.5" stroke="#d62728" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="969.9" y="656.5" font-size="12" text-anchor="end" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">frente 200° (SSO)</text>
+<path d="M1060.0 415.0 L1142.1 189.5" stroke="#d62728" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="1150.1" y="183.5" font-size="12" text-anchor="start" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">costas 20° (mar)</text>
+<circle cx="1121.2" cy="402.0" r="4" fill="#222"/>
+<text x="1128.2" y="406.0" font-size="10.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Natal 435</text>
+<circle cx="1125.9" cy="439.0" r="4" fill="#222"/>
+<text x="1132.9" y="443.0" font-size="10.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Recife 488</text>
+<circle cx="1068.9" cy="516.8" r="4" fill="#222"/>
+<text x="1075.9" y="520.8" font-size="10.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Salvador 711</text>
+<circle cx="1040.8" cy="634.0" r="4" fill="#222"/>
+<text x="1033.8" y="638.0" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Vitória 1529</text>
+<circle cx="986.4" cy="628.7" r="4" fill="#222"/>
+<text x="979.4" y="632.7" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Belo Horizonte 1572</text>
+<circle cx="922.5" cy="562.5" r="4" fill="#222"/>
+<text x="915.5" y="566.5" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Brasília 1403</text>
+<circle cx="914.1" cy="474.0" r="4" fill="#222"/>
+<text x="907.1" y="478.0" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Palmas 1095</text>
+<circle cx="1000.6" cy="391.0" r="4" fill="#222"/>
+<text x="993.6" y="395.0" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Teresina 446</text>
+<circle cx="908.6" cy="334.5" r="4" fill="#222"/>
+<text x="901.6" y="338.5" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Belém 1193</text>
+<circle cx="976.6" cy="349.9" r="4" fill="#222"/>
+<text x="969.6" y="353.9" font-size="10.5" text-anchor="end" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">São Luís 736</text>
+<circle cx="1060" cy="415" r="5" fill="#d62728"/>
+<text x="1050.0" y="435.0" font-size="11.5" text-anchor="end" fill="#d62728" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Cedro (HI03)</text>
+<path d="M1330.0 150.0 L1330.0 115.0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1330 108 L1324 122 L1336 122 Z" fill="#222"/>
+<text x="1330.0" y="166.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">N</text>
+<text x="770.0" y="702.0" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Traço preto no centro = o triângulo visto de cima (plano 110°–290°).</text>
+<text x="770.0" y="720.0" font-size="11.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Frente em ~200°: Salvador, Vitória, BH, Brasília, Goiás (o fã de ±40° cobre 160°–240°).</text>
+<text x="770.0" y="738.0" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">As costas caem no mar: não há o que fazer, é o preço do padrão bidirecional.</text>
+<text x="770.0" y="756.0" font-size="11.5" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">Achado o receptor distante, vire a frente da antena para ele (o plano fica perpendicular).</text>
+<rect x="30.0" y="800.0" width="1340.0" height="340.0" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+<text x="50.0" y="828.0" font-size="15.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">3. Montagem, ajuste e material</text>
+<text x="50.0" y="862.0" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Montagem</text>
+<text x="50.0" y="886.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Monte no chão: T no meio do cano horizontal, cantos de cima amarrados nas pontas com cordinha.</text>
+<text x="50.0" y="910.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• O fio fica num plano só, esticado, sem torcer; a ponta de baixo presa no mastro com abraçadeira.</text>
+<text x="50.0" y="934.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Topo do mastro em PVC: metal no meio do triângulo desafina a antena.</text>
+<text x="50.0" y="958.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Longe de calhas, fios, antenas de TV e do dipolo de FM (≥ 5 m; beacon e receptor na mesma casa).</text>
+<text x="50.0" y="982.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Coaxial descendo junto do mastro, com o choke logo abaixo da ponta e uma barriga</text>
+<text x="50.0" y="1006.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  (pingadeira) antes de entrar na casa. Fita de autofusão no SO-239.</text>
+<text x="50.0" y="1038.0" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Material</text>
+<text x="50.0" y="1062.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Tubo de PVC ½" ≈ 2,6 m (horizontal) + mastro de PVC ≥ 1,5 m acima do metal, T de PVC ½".</text>
+<text x="50.0" y="1086.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Cordinha de nylon, abraçadeiras de nylon (UV), fita de autofusão, RG-58 com PL-259 até o filtro.</text>
+<text x="720.0" y="862.0" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke">Ajuste e teste</text>
+<text x="720.0" y="886.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Confira com trena: perímetro ≈ 6,11 m (1,02 × λ em 50,067 MHz).</text>
+<text x="720.0" y="910.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  As medidas do desenho são típicas: vale a da sua antena.</text>
+<text x="720.0" y="934.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ROE em 50,067 MHz com o filtro já ligado, a antena no lugar:</text>
+<text x="720.0" y="958.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  abaixo de 1,5 : 1 está ótimo; até 2 : 1 o módulo de 2 W aguenta.</text>
+<text x="720.0" y="982.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ROE mínima abaixo de 50,067 (antena longa): encurte o fio igual nos dois cantos de cima.</text>
+<text x="720.0" y="1006.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">  ROE mínima acima (antena curta): emende fio igual nos dois cantos.</text>
+<text x="720.0" y="1030.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• ROE baixa mas alta em toda a faixa: mude a forma (abra ou feche o ângulo da ponta).</text>
+<text x="720.0" y="1054.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Ponta a ~5 m dá ângulo baixo (≈ 10–15°): é o que o meteor scatter de 500–1500 km quer.</text>
+<text x="720.0" y="1078.0" font-size="12" text-anchor="start" fill="#222" stroke="#ffffff" stroke-width="4" paint-order="stroke">• Polarização horizontal só com a alimentação no eixo do triângulo (a ponta de baixo).</text>
+</svg>

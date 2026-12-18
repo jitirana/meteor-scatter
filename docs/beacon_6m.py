@@ -124,7 +124,7 @@ box(460, y0, 140, 82, "Si5351", ["CLK0 50,067 MHz", "onda quadrada"])
 box(645, y0, 120, 82, "Atenuador", ["10 dB (π)", "100/68/100 Ω"])
 box(810, y0, 150, 82, "Módulo 2 W", ["1–930 MHz", "entrada ≤ 0 dBm", "15–30 V chaveado"])
 box(1005, y0, 140, 82, "Filtro PB 6 m", ["7 polos", "corte ~58 MHz"], "#eef7ee", GREEN)
-box(1190, y0, 160, 82, "Antena 6 m", ["dipolo 2 × 1,42 m", "ou Yagi 3 el."], "#f4f6f8", GREY)
+box(1190, y0, 160, 82, "Antena 6 m", ["delta loop (PU2OKE)", "antena-delta.png"], "#f4f6f8", GREY)
 for x1, x2 in ((200, 250), (410, 460), (600, 645), (765, 810), (960, 1005), (1145, 1190)):
     arrow(x1, y0 + 41, x2, y0 + 41)
 text(1167, y0 + 33, "RG-58", 10.5, "middle", False, GREY)
