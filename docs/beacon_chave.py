@@ -123,7 +123,7 @@ def check():
 
 
 # ------------------------------------------------------------------------------------------ drawing
-W, H = 1500, 1900
+W, H = 1500, 2070
 P = 26                                     # px per hole on the perfboard views
 BLK, GREY, RED, ORANGE, GREEN, PURPLE, BLUE = "#222", "#55606e", "#d62728", "#b85c00", "#2f7d4f", "#7a4ea3", "#1f5fa8"
 NET_COLOR = {"GND": "#222222", "+VIN": RED, "+VSW": "#a8322d", "GATE": GREEN, "KEY": ORANGE, "PTTIN": PURPLE,
@@ -311,97 +311,126 @@ def notes_panel():
 
 # ---------------------------------------------------------------- terminal strip
 def strip():
-    panel(30, 625, 1440, 430, "2. Montagem em ponte de terminais (barra de 11 terminais para solda)",
-          "peças soldadas direto nos terminais · fio por baixo liga o terminal 2 ao 8 (GND) · vista de frente")
-    x0, sp, by = 120, 118, 900
-    lugs = ["D6 do Nano", "GND Nano", "Q1 B", "Q1 C", "GATE", "+V saída", "+19,5 V", "GND", "Q3 B", "PTT saída",
-            "D7 do Nano"]
-    colors = [ORANGE, BLK, GREY, GREY, GREEN, "#a8322d", RED, BLK, GREY, PURPLE, PURPLE]
-    xs = [x0 + i * sp for i in range(11)]
-    A(f'<rect x="{x0 - 50}" y="{by + 4}" width="{xs[-1] - x0 + 100}" height="34" rx="4" fill="#5a4632" '
+    panel(30, 625, 1440, 600, "2. Montagem em ponte de terminais (barra de 9 terminais para solda) — vista de frente",
+          "só há solda nos terminais: nenhuma perna cruza outra · transistores na ponta de cima, resistores e "
+          "capacitores na ponta de baixo do mesmo terminal")
+    x0, sp, by = 150, 140, 925                  # first lug x, lug pitch, top of the strip base
+    xs = [x0 + i * sp for i in range(9)]
+    top, bot = by - 26, by + 52                 # tips of the upper and lower tags
+    # (name, colour, outside wire)
+    lugs = [("GND fonte", BLK, "← − fonte e − módulo"), ("+19,5 V", RED, "← + fonte"),
+            ("+V saída", "#a8322d", "→ + módulo 2 W"), ("GATE", GREEN, ""), ("Q1 C", GREY, ""),
+            ("Q1 B", GREY, ""), ("GND Nano", BLK, "← GND do Nano"), ("Q3 B", GREY, ""),
+            ("PTT", PURPLE, "→ PTT do linear")]
+    A(f'<rect x="{x0 - 60}" y="{by + 4}" width="{xs[-1] - x0 + 120}" height="34" rx="4" fill="#5a4632" '
       f'stroke="#2b2015"/>')
     for i, x in enumerate(xs):
-        A(f'<rect x="{x - 7}" y="{by - 30}" width="14" height="40" rx="3" fill="#d9dde1" stroke="#666"/>')
+        A(f'<rect x="{x - 7}" y="{by - 30}" width="14" height="{bot - by + 34}" rx="3" fill="#d9dde1" stroke="#666"/>')
         A(f'<circle cx="{x}" cy="{by - 20}" r="4" fill="#fafbfc" stroke="#666"/>')
+        A(f'<circle cx="{x}" cy="{bot - 8}" r="4" fill="#fafbfc" stroke="#666"/>')
         text(x, by + 26, str(i + 1), 13, "middle", True, "#ffffff", False)
-        text(x, by + 58, lugs[i], 11.5, "middle", True, colors[i])
-    # GND jumper under the strip, 2 <-> 8
-    line(f"M{xs[1] + 14} {by + 38} L{xs[1] + 14} {by + 76} L{xs[7] + 14} {by + 76} L{xs[7] + 14} {by + 38}", BLK, 2.5, "7 4")
-    text((xs[1] + xs[7]) / 2, by + 92, "fio por baixo: terminal 2 ↔ 8 (GND)", 11.5, "middle", True)
-    top = by - 26
 
-    def part_res(a, b, h, label, value):
-        xa, xb = xs[a], xs[b]
-        line(f"M{xa} {top} L{xa} {top - h} L{(xa + xb) / 2 - 22} {top - h}", "#8a8a8a", 2)
-        line(f"M{(xa + xb) / 2 + 22} {top - h} L{xb} {top - h} L{xb} {top}", "#8a8a8a", 2)
-        mx = (xa + xb) / 2
-        A(f'<rect x="{mx - 22}" y="{top - h - 7}" width="44" height="14" rx="5" fill="#e6d3a8" stroke="#8a7350"/>')
-        for i, col in enumerate(RES_BANDS[value]):
-            A(f'<rect x="{mx - 15 + i * 8 + (4 if i == 3 else 0)}" y="{top - h - 7}" width="4" height="14" fill="{col}"/>')
-        text(mx, top - h - 13, f"{label} {value}", 11, "middle", True)
+    def lead(pts, w=2):
+        line(pts, "#8a8a8a", w)
 
-    def part_cap(a, b, h, label, code, elec=False):
+    def arc_part(a, b, depth, ref, value, kind, polar=False):
+        """Two-lead part under the strip between lugs a and b (0-based), leads curving down from the tag tips."""
         xa, xb = xs[a], xs[b]
-        mx = (xa + xb) / 2
-        line(f"M{xa} {top} L{xa} {top - h} L{mx - 12} {top - h}", "#8a8a8a", 2)
-        line(f"M{mx + 12} {top - h} L{xb} {top - h} L{xb} {top}", "#8a8a8a", 2)
-        if elec:
-            A(f'<rect x="{mx - 26}" y="{top - h - 15}" width="52" height="30" rx="6" fill="#1f3a93" stroke="#0d1d4a"/>')
-            A(f'<rect x="{mx + 16}" y="{top - h - 15}" width="10" height="30" fill="#c9d2e8"/>')
-            text(mx - 4, top - h + 4, code, 9.5, "middle", True, "#ffffff", False)
-            text(xa + 6, top - h - 6, "+", 13, "start", True, RED)
-            text(mx, top - h - 22, label, 11, "middle", True)
+        mx, yb = (xa + xb) / 2, bot + depth
+        half = 26 if kind == "elec" else 22
+        line(f"M{xa} {bot} Q{xa} {yb} {mx - half} {yb}", "#8a8a8a", 2)
+        line(f"M{xb} {bot} Q{xb} {yb} {mx + half} {yb}", "#8a8a8a", 2)
+        if kind == "res":
+            A(f'<rect x="{mx - 22}" y="{yb - 7}" width="44" height="14" rx="5" fill="#e6d3a8" stroke="#8a7350"/>')
+            for i, col in enumerate(RES_BANDS[value]):
+                A(f'<rect x="{mx - 15 + i * 8 + (4 if i == 3 else 0)}" y="{yb - 7}" width="4" height="14" fill="{col}"/>')
+            text(mx, yb + 24, f"{ref} {value}", 11, "middle", True)
+        elif kind == "cap":
+            A(f'<ellipse cx="{mx}" cy="{yb}" rx="14" ry="10" fill="#e9a23b" stroke="#8a5a12"/>')
+            text(mx, yb + 4, value, 9, "middle", True, "#3b2507", False)
+            text(mx, yb + 25, ref, 11, "middle", True)
         else:
-            A(f'<ellipse cx="{mx}" cy="{top - h}" rx="14" ry="10" fill="#e9a23b" stroke="#8a5a12"/>')
-            text(mx, top - h + 4, code, 9, "middle", True, "#3b2507", False)
-            text(mx, top - h - 15, label, 11, "middle", True)
+            A(f'<rect x="{mx - 26}" y="{yb - 14}" width="52" height="28" rx="6" fill="#1f3a93" stroke="#0d1d4a"/>')
+            A(f'<rect x="{mx - 26}" y="{yb - 14}" width="10" height="28" fill="#c9d2e8"/>')
+            text(mx - 18, yb + 4, "−", 12, "middle", True, "#1f3a93", False)
+            text(mx + 4, yb + 4, "1000µ", 9.5, "middle", True, "#ffffff", False)
+            text(mx + 34, yb + 5, "+", 14, "start", True, RED)
+            text(mx, yb + 30, f"{ref} 1000 µF (+ no terminal 2)", 11, "middle", True)
 
-    def part_to92(a, label):
-        xa, xc = xs[a], xs[a + 2]
-        mx = (xa + xc) / 2
+    def hang_res(a, ref, value, wire, color):
+        x = xs[a]
+        lead([(x, bot), (x, bot + 40)])
+        A(f'<rect x="{x - 7}" y="{bot + 40}" width="14" height="44" rx="5" fill="#e6d3a8" stroke="#8a7350"/>')
+        for i, col in enumerate(RES_BANDS[value]):
+            A(f'<rect x="{x - 7}" y="{bot + 47 + i * 8 + (4 if i == 3 else 0)}" width="14" height="4" fill="{col}"/>')
+        lead([(x, bot + 84), (x, bot + 104)])
+        A(f'<rect x="{x - 5}" y="{bot + 100}" width="10" height="22" rx="2" fill="#444"/>')
+        line([(x, bot + 122), (x, bot + 150)], color, 3.5)
+        text(x + 14, bot + 64, f"{ref} {value}", 11, "start", True)
+        text(x + 14, bot + 114, "emenda com", 10, "start", False, GREY)
+        text(x + 14, bot + 127, "espaguete termo", 10, "start", False, GREY)
+        text(x + 14, bot + 148, wire, 11, "start", True, color)
+
+    def to92(a, ref, flat_front):
+        xa, xb, xc = xs[a], xs[a + 1], xs[a + 2]
+        yb = top - 60
+        names = ("E", "B", "C") if flat_front else ("C", "B", "E")
+        for k, (x, n) in enumerate(((xa, names[0]), (xb, names[1]), (xc, names[2]))):
+            lead([(xb - 12 + k * 12, yb), (x, top)])
+            text(x + (10 if k < 2 else -10), top - 8, n, 10, "start" if k < 2 else "end", True)
+        if flat_front:
+            A(f'<path d="M{xb - 24} {yb} L{xb + 24} {yb} L{xb + 24} {yb - 30} L{xb - 24} {yb - 30} Z" '
+              f'fill="#2b2b2b" stroke="#000"/>')
+            text(xb, yb - 11, "chato", 9, "middle", False, "#dddddd", False)
+            side = "lado chato p/ frente"
+        else:
+            A(f'<path d="M{xb - 24} {yb} L{xb + 24} {yb} L{xb + 24} {yb - 22} A 24 16 0 0 0 {xb - 24} {yb - 22} Z" '
+              f'fill="#2b2b2b" stroke="#000"/>')
+            text(xb, yb - 9, "redondo", 9, "middle", False, "#dddddd", False)
+            side = "lado chato p/ trás"
+        text(xb, yb - 52, f"{ref} 2N2222", 11.5, "middle", True)
+        text(xb, yb - 39, side, 10, "middle", False, GREY)
+
+    def to220(a):
+        xa, xb, xc = xs[a], xs[a + 1], xs[a + 2]
         yb = top - 70
-        for k, (x, n) in enumerate(((xa, "E"), (xs[a + 1], "B"), (xc, "C"))):
-            line(f"M{mx - 14 + k * 14} {yb} L{x} {top}", "#9a9a9a", 2)
-            text(x + 10, top - 10, n, 10, "start", True)
-        A(f'<path d="M{mx - 26} {yb} L{mx + 26} {yb} L{mx + 26} {yb - 22} A 26 18 0 0 0 {mx - 26} {yb - 22} Z" '
-          f'fill="#2b2b2b" stroke="#000"/>')
-        text(mx, yb - 8, "lado chato", 8.5, "middle", False, "#dddddd", False)
-        text(mx, yb - 48, label, 11.5, "middle", True)
-        text(mx, yb - 35, "chato p/ frente: E B C", 9.5, "middle", False, GREY)
+        for k, (x, n) in enumerate(((xa, "S"), (xb, "D"), (xc, "G"))):
+            lead([(xb - 16 + k * 16, yb), (x, top)], 2.5)
+            text(x + (10 if k < 2 else -10), top - 8, n, 10, "start" if k < 2 else "end", True)
+        A(f'<rect x="{xb - 30}" y="{yb - 46}" width="60" height="46" rx="2" fill="#2b2b2b" stroke="#000"/>')
+        A(f'<rect x="{xb - 30}" y="{yb - 70}" width="60" height="24" rx="3" fill="#bfc5cc" stroke="#666"/>')
+        A(f'<circle cx="{xb}" cy="{yb - 58}" r="6" fill="#fafbfc" stroke="#666"/>')
+        text(xb, yb - 20, "costas", 9.5, "middle", False, "#dddddd", False)
+        text(xb, yb - 92, "Q2 IRF9540N", 11.5, "middle", True)
+        text(xb, yb - 79, "letras p/ trás (S D G)", 10, "middle", False, GREY)
 
-    def part_to220(a, label):
-        xg, xs_ = xs[a], xs[a + 2]
-        mx = xs[a + 1]
-        yb = top - 80
-        for k, (x, n) in enumerate(((xg, "G"), (mx, "D"), (xs_, "S"))):
-            line(f"M{mx - 18 + k * 18} {yb} L{x} {top}", "#9a9a9a", 2.5)
-            text(x + 10, top - 10, n, 10, "start", True)
-        A(f'<rect x="{mx - 30}" y="{yb - 70}" width="60" height="24" rx="3" fill="#bfc5cc" stroke="#666"/>')
-        A(f'<circle cx="{mx}" cy="{yb - 58}" r="6" fill="#fafbfc" stroke="#666"/>')
-        A(f'<rect x="{mx - 30}" y="{yb - 46}" width="60" height="46" rx="2" fill="#2b2b2b" stroke="#000"/>')
-        text(mx, yb - 20, "IRF", 10, "middle", True, "#ffffff", False)
-        text(mx, yb - 8, "9540N", 10, "middle", True, "#ffffff", False)
-        text(mx, yb - 92, label, 11.5, "middle", True)
-        text(mx, yb - 79, "letras p/ frente: G D S", 9.5, "middle", False, GREY)
-
-    part_res(0, 2, 30, "R2", "4,7 kΩ")
-    part_to92(1, "Q1 2N2222")
-    part_res(3, 4, 30, "R3", "10 kΩ")
-    part_to220(4, "Q2")
-    part_cap(4, 5, 30, "C1 220 nF", "224")
-    part_res(4, 6, 205, "R4", "4,7 kΩ")
-    part_cap(6, 7, 30, "C5 100 nF", "104")
-    part_cap(6, 7, 105, "C4 1000 µF", "1000µ", True)
-    part_to92(7, "Q3 2N2222")
-    part_res(8, 10, 205, "R5", "4,7 kΩ")
-    # outside wires
-    wires = [(0, "← D6 do Nano", ORANGE), (1, "← GND do Nano", BLK), (5, "→ +V módulo", "#a8322d"),
-             (6, "← +19,5 V fonte", RED), (7, "↔ − fonte / − módulo", BLK), (9, "→ PTT linear", PURPLE),
-             (10, "← D7 do Nano", PURPLE)]
-    for i, s, col in wires:
-        text(xs[i], by + 120 + (16 if i in (6, 9) else 0), s, 11, "middle", True, col)
-    text(70, by + 150, "C6 (104) vai soldado direto nos bornes + e − do módulo de 2 W. Sem PTT agora? Deixe "
-         "Q3, R5 e os terminais 9–11 vazios.", 11.5, "start", False, GREY)
+    # top side: transistors
+    to220(1)
+    to92(4, "Q1", False)
+    to92(6, "Q3", True)
+    # GND link on top: insulated wire from lug 1 over Q2 and Q1 down to lug 7 (between Q1 and Q3)
+    jy = top - 205
+    line([(xs[0], top), (xs[0], jy), (xs[6], jy), (xs[6], top)], "#1f5fa8", 4.5)
+    text((xs[0] + xs[6]) / 2, jy + 20, "fio isolado (azul): terminal 1 ↔ terminal 7 — os dois são o GND", 11.5,
+         "middle", True, BLUE)
+    # bottom side: passives (nested, no crossings) and the two base resistors hanging down
+    arc_part(0, 1, 34, "C5", "104", "cap")
+    arc_part(0, 1, 92, "C4", "", "elec")
+    arc_part(2, 3, 34, "C1", "224", "cap")
+    arc_part(1, 3, 110, "R4", "4,7 kΩ", "res")
+    arc_part(3, 4, 34, "R3", "10 kΩ", "res")
+    hang_res(5, "R2", "4,7 kΩ", "fio do D6", ORANGE)
+    hang_res(7, "R5", "4,7 kΩ", "fio do D7", PURPLE)
+    # lug names and outside wires (no lines: only where to solder each wire)
+    ty = bot + 185
+    for i, (name, col, wire) in enumerate(lugs):
+        text(xs[i], ty, f"{i + 1}  {name}", 11.5, "middle", True, col)
+        if wire:
+            text(xs[i], ty + 16, wire, 10.5, "middle", False, col)
+    text(60, ty + 44, "Os fios de fora soldam no terminal indicado (pela ponta de baixo ou de cima, onde houver lugar). "
+         "C6 (104) vai soldado direto nos bornes + e − do módulo de 2 W.", 11.5, "start", False, GREY)
+    text(60, ty + 62, "Sem PTT agora? Deixe de fora Q3, R5 e o terminal 9 (o terminal 7 continua: é o GND do Nano "
+         "e do Q1).", 11.5, "start", False, GREY)
 
 
 # ---------------------------------------------------------------- perfboard
@@ -556,23 +585,23 @@ def board_bottom(v):
 
 
 def perfboard():
-    panel(30, 1075, 1440, 470, "3. Montagem em placa universal ilhada (≈ 6 × 3 cm, 22 × 10 furos)",
+    panel(30, 1245, 1440, 470, "3. Montagem em placa universal ilhada (≈ 6 × 3 cm, 22 × 10 furos)",
           "à esquerda o lado dos componentes; à direita o lado da solda, espelhado (coluna 1 fica à direita)")
-    top = View(110, 1190, False)
+    top = View(110, 1360, False)
     board(top, "Lado dos componentes", "coluna 1 à esquerda", letters_left=False)
     board_top(top)
-    bot = View(800, 1190, True)
+    bot = View(800, 1360, True)
     board(bot, "Lado da solda (espelhado)", "trilhas de fio estanhado; cada cor é uma ligação", letters_right=False)
     board_bottom(bot)
-    text(60, 1500, "Trilhas: fio de cobre estanhado 0,5 mm deitado sobre as ilhas, ou ponte de solda entre ilhas "
+    text(60, 1670, "Trilhas: fio de cobre estanhado 0,5 mm deitado sobre as ilhas, ou ponte de solda entre ilhas "
          "vizinhas. Cores diferentes nunca se tocam. Os transistores TO-92 ficam com o lado chato para a direita.",
          11.5, "start", False, GREY)
-    text(60, 1518, "A placa foi conferida contra o esquema pelo script (cada ligação fechada, nenhum curto).", 11.5,
+    text(60, 1688, "A placa foi conferida contra o esquema pelo script (cada ligação fechada, nenhum curto).", 11.5,
          "start", False, GREY)
 
 
 def bom():
-    panel(30, 1565, 700, 310, "4. Material desta placa")
+    panel(30, 1735, 700, 310, "4. Material desta placa")
     rows = [
         "• Q1, Q3  2N2222A ou PN2222A (TO-92). Confira E-B-C no datasheet.",
         "• Q2  IRF9540N (TO-220), sem dissipador",
@@ -581,13 +610,13 @@ def bom():
         "• C1  220 nF (224), cerâmico ou poliéster ≥ 50 V",
         "• C4  1000 µF ≥ 35 V eletrolítico (cuidado com a polaridade)",
         "• C5, C6  100 nF (104)",
-        "• Barra de 11 terminais para solda, ou placa ilhada ≈ 6 × 3 cm",
+        "• Barra de 9 terminais para solda + fio isolado, ou placa ilhada ≈ 6 × 3 cm",
         "• J1, J3  borne KRE 2 vias (na placa) · fios para o Nano",
         "• Sem PTT agora: deixe de fora Q3, R5 e J4.",
     ]
     for i, s in enumerate(rows):
-        text(50, 1620 + i * 24, s, 12.5)
-    panel(750, 1565, 720, 310, "5. Teste antes de ligar o módulo")
+        text(50, 1790 + i * 24, s, 12.5)
+    panel(750, 1735, 720, 310, "5. Teste antes de ligar o módulo")
     rows = [
         ("1. Sem o módulo, ligue os 19,5 V em J1 e o GND do Nano.", False),
         ("2. D6 em 0 V (ou fio solto): J3 + deve ficar perto de 0 V.", False),
@@ -600,7 +629,7 @@ def bom():
         ("baixo e o módulo fica sem alimentação.", False),
     ]
     for i, (s, b) in enumerate(rows):
-        text(770, 1620 + i * 24, s, 12.5, "start", b, RED if b else BLK)
+        text(770, 1790 + i * 24, s, 12.5, "start", b, RED if b else BLK)
 
 
 def main(path):
