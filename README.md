@@ -295,6 +295,9 @@ Construção do filtro passa-baixa 6 m (caixa metálica à parte):
     estiver ligado (limite o horário com um timer de tomada na fonte). Com o DS3231, troque para `TIME_RTC`.
 - **Horário:** 00-08 h local por padrão (o pico dos meteoros é de madrugada), com `TIME_RTC` ou `TIME_GPS`.
 - **Arduino:** Nano ou Uno, mesmo sketch e mesmos pinos.
+- **Alimentação:** carregador de notebook de 19,5 V (HP 65 W, 3,33 A) em J1: vai direto para o chaveamento
+  suave do módulo de 2 W e, por um **7805** fora da placa (com dissipador, 104 na entrada e na saída), para o
+  **pino 5V** do Nano (o VIN não é usado). O 7805 dissipa ~1 W: (19,5 − 5) V × ~70 mA.
 - **Saídas do Nano:** D6 `KEY` (chaveamento suave da alimentação do módulo de 2 W: sem cliques) e
   D7 `PTT` (amplificador linear: liga 50 ms antes da RF e solta 50 ms depois).
 - **Fase 2a:** Si5351 → atenuador 10 dB → módulo de 2 W → filtro passa-baixa 6 m → antena.
