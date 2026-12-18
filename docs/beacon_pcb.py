@@ -325,15 +325,14 @@ def draw_top(v):
             x1, y1 = v.xy(c1, r1)
             _, y2 = v.xy(c2, r2)
             cx = x1
-            A(f'<path d="M{cx - 7} {y1 - 12} L{cx - 7} {y2 + 12} A 30 26 0 0 0 {cx - 7} {y1 - 12} Z" '
+            A(f'<path d="M{cx + 7} {y1 - 12} L{cx + 7} {y2 + 12} A 30 26 0 0 1 {cx + 7} {y1 - 12} Z" '
               f'fill="#2b2b2b" stroke="#000"/>')
             for name, (c, r) in pins.items():
                 px, py = v.xy(c, r)
                 A(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="#cfcfcf"/>')
-                text(px - 12, py + 4, name, 9.5, "end", True)
-            text(cx + 22, y1 + 8, ref, 11, "start", True)
-            text(cx + 22, y1 + 21, value, 9.5, "start", False, GREY)
-            text(cx + 22, y1 + 33, "lado chato p/ esquerda", 8.5, "start", False, GREY)
+                text(px + 12, py + 4, name, 9.5, "start", True)
+            text(cx - 30, y2 + 30, f"{ref} {value}", 10.5, "middle", True)
+            text(cx - 30, y2 + 42, "lado chato p/ direita", 8.5, "middle", False, GREY)
             continue
         if kind == "to220":
             (c1, r1), (c3, _) = pts[0], pts[-1]
@@ -459,7 +458,7 @@ def notes(x, y):
         ("   solda entre ilhas vizinhas). Cada cor é uma ligação; trilhas de cores diferentes nunca se tocam.", False),
         ("3. Antes de encaixar o Nano: ligue a fonte, confira 4,9–5,1 V em J7 e 0 V entre J3 + e −.", False),
         ("4. Os nomes dos pinos estão escritos nas placas do Nano, do Si5351 e do DS3231: ligue pelos nomes.", False),
-        ("   2N2222A (TO-92, E-B-C de frente): lado chato p/ a esquerda, E embaixo. IRF9540N de frente: G-D-S.", False),
+        ("   2N2222A (TO-92, E-B-C de frente): lado chato p/ a direita, E embaixo. IRF9540N de frente: G-D-S.", False),
         ("   Há 2N2222 com outra ordem de pinos: confira no datasheet do que você comprar.", False),
         ("5. Área livre (colunas 1–10, linhas N–X): dá para fixar o Si5351 com espaçadores, perto de J5.", False),
         ("6. Teste com USB (sem a fonte): LED D13 pisca a ID. Depois fonte + carga fantasma de 50 Ω na saída do filtro.", False),

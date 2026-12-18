@@ -276,6 +276,11 @@ lista de material (cores dos resistores, códigos dos capacitores):
 
 ![Placa do beacon](docs/beacon-pcb.png)
 
+Chaveamento suave (+ PTT) numa plaquinha separada, para quem já montou o Nano e o Si5351 em outra placa: esquema,
+montagem em ponte de terminais e em placa universal ilhada (≈ 6 × 3 cm). O 1000 µF fica na entrada, antes do Q2:
+
+![Chaveamento suave do beacon](docs/beacon-chave.png)
+
 Construção do filtro passa-baixa 6 m (caixa metálica à parte, ligada por RG-58 curto). Bobinas de ar de fio 1 mm e
 capacitores classe 1 de 500 V ou mais (C1 e C7 = 2 × 120 pF em série). Fica depois do módulo de 2 W (na fase 2b, antes do
 linear); com esses capacitores também aguenta ficar depois de um linear de até ~50 W que não tenha filtro próprio:
@@ -319,7 +324,8 @@ Montagem na caixa metálica (placa nos espaçadores, módulo de 2 W no fundo, 78
 Desenhos: `python3 docs/beacon_6m.py docs/beacon-6m.svg`, `python3 docs/beacon_wiring.py docs/beacon-wiring.svg`,
 `python3 docs/beacon_pcb.py docs/beacon-pcb.svg` (confere a placa contra a lista de ligações antes de desenhar) e
 `python3 docs/beacon_filtro.py docs/beacon-filtro.svg` e
-`python3 docs/beacon_caixa.py docs/beacon-caixa.svg`.
+`python3 docs/beacon_caixa.py docs/beacon-caixa.svg` e
+`python3 docs/beacon_chave.py docs/beacon-chave.svg` (confere a plaquinha contra o esquema).
 
 ## Testes
 `python3 -m pytest -q` (não precisa de rádio).
